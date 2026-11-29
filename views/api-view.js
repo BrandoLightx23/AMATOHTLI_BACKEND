@@ -1,6 +1,7 @@
 // views/api-view.js
 const pool = require('../config/db');
 const { getCountryFromRegion, getCoordinatesForRegion } = require('../lib/geography');
+const { normalizeCulture } = require('../lib/cultures');
 
 // ─── URL helpers & caché ──────────────────────────────────────────────────────
 
@@ -128,11 +129,12 @@ exports.inicio = (req, res) => {
 
 // Helper para mapear una fila a objeto JSON consistente
 function mapRowToObject(f, idioma = 'es') {
-  const country = getCountryFromRegion(f.lugar_origen, f.estilo_cultura);
+  const cultura = normalizeCulture(f.estilo_cultura) || 'Desconocida';
+  const country = getCountryFromRegion(f.lugar_origen, cultura);
   const parsedYear = f.fecha ? CAST_YEAR_NATIVO(f.fecha) : null;
   const coordinates = (f.lat != null && f.lon != null)
     ? [Number(f.lon), Number(f.lat)]
-    : getCoordinatesForRegion(f.lugar_origen, f.estilo_cultura);
+    : getCoordinatesForRegion(f.lugar_origen, cultura);
   const translatedFields = ['en', 'es'].includes(idioma) ? f.translated_fields || {} : {};
   const localized = (field, source) =>
     typeof translatedFields[field] === 'string' ? translatedFields[field] : source;
@@ -152,14 +154,14 @@ function mapRowToObject(f, idioma = 'es') {
     year: parsedYear,
     yearRaw: f.fecha,
     region: f.lugar_origen ? (country && country !== 'Desconocido' ? `${f.lugar_origen}, ${country}` : f.lugar_origen) : (country || 'Desconocido'),
-    descripcion: `Cultura: ${f.estilo_cultura || 'Desconocida'}. Material/Técnica: ${material || 'N/A'}. Dimensiones: ${dimensiones || 'N/A'}. Inventario: ${f.numero_inventario || 'N/A'}. Autor: ${f.autor || 'Desconocido'}`,
+    descripcion: `Cultura: ${cultura}. Material/Técnica: ${material || 'N/A'}. Dimensiones: ${dimensiones || 'N/A'}. Inventario: ${f.numero_inventario || 'N/A'}. Autor: ${f.autor || 'Desconocido'}`,
     coordinates,
     
     // Metadatos individuales unificados
     autor: f.autor || 'Desconocido',
     lugar_origen: f.lugar_origen || '',
     pais: country,
-    estilo_cultura: f.estilo_cultura || 'Desconocida',
+    estilo_cultura: cultura,
     fecha: f.fecha || '',
     tipo_objeto: tipoObjeto || '',
     material_tecnica: material || 'N/A',
@@ -299,10 +301,10 @@ exports.obtenerFiltros = async (req, res) => {
       `SELECT estilo_cultura, material_tecnica, lugar_origen, tipo_objeto, fecha FROM objetos ${where}`,
       params
     );
-    const countBy = (key) => {
+    const countBy = (key, transform = (x) => x) => {
       const map = new Map();
       for (const f of filas) {
-        const v = (f[key] || '').trim();
+        const v = transform((f[key] || '').trim());
         if (!v) continue;
         map.set(v, (map.get(v) || 0) + 1);
       }
@@ -312,7 +314,7 @@ exports.obtenerFiltros = async (req, res) => {
     const sinFecha = filas.filter(f => CAST_YEAR_NATIVO(f.fecha) === null).length;
     res.json({
       total: filas.length,
-      culturas: countBy('estilo_cultura'),
+      culturas: countBy('estilo_cultura', normalizeCulture),
       materiales: countBy('material_tecnica'),
       regiones: countBy('lugar_origen'),
       tipos: countBy('tipo_objeto'),

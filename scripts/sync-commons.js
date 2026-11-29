@@ -41,6 +41,7 @@
 'use strict';
 
 const db = require('../config/db');
+const { normalizeCulture } = require('../lib/cultures');
 
 // ── Config ──────────────────────────────────────────────────────────────────
 const API_URL = 'https://commons.wikimedia.org/w/api.php';
@@ -1024,6 +1025,7 @@ async function ensureCollection(category) {
 }
 
 async function saveObject(pool, coleccionId, item) {
+  if (item.estilo_cultura) item.estilo_cultura = normalizeCulture(item.estilo_cultura);
   const inventario = parseInventory(item.title) || item.numero_inventario || null;
   const client = await pool.connect();
   let inTransaction = false;
