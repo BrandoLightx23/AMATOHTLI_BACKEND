@@ -4,6 +4,7 @@ const { getCountryFromRegion, getCoordinatesForRegion } = require('../lib/geogra
 const { normalizeCulture } = require('../lib/cultures');
 const { applyCorrections, isExcluded, EXCLUDED_INVENTORIES } = require('../lib/corrections');
 const { applyMuseumEnrichment, virtualRows, VIRTUAL_COLLECTION } = require('../lib/museum-enrichment');
+const { pickDescription } = require('../lib/descriptions');
 
 // ─── URL helpers & caché ──────────────────────────────────────────────────────
 
@@ -170,7 +171,12 @@ function mapRowToObject(f, idioma = 'es') {
   const material = localized('material_tecnica', f.material_tecnica);
   const tipoObjeto = localized('tipo_objeto', f.tipo_objeto);
   const dimensiones = localized('dimensiones', f.dimensiones);
-  const descripcionCompleta = localized('descripcion', f.descripcion) || null;
+  // Solo prosa que aporta información adicional; las descripciones
+  // redundantes con la tabla de metadatos se sirven como null.
+  const descripcionCompleta = pickDescription({
+    descripcionCompleta: localized('descripcion', f.descripcion),
+    descripcionMuseo: museo.descripcion_museo,
+  });
   return {
     id: f.id,
     coleccion_id: f.coleccion_id,
@@ -182,7 +188,7 @@ function mapRowToObject(f, idioma = 'es') {
     year: parsedYear,
     yearRaw: f.fecha,
     region: f.lugar_origen ? (country && country !== 'Desconocido' ? `${f.lugar_origen}, ${country}` : f.lugar_origen) : (country || 'Desconocido'),
-    descripcion: `Cultura: ${cultura}. Material/Técnica: ${material || 'N/A'}. Dimensiones: ${dimensiones || 'N/A'}. Inventario: ${f.numero_inventario || 'N/A'}. Autor: ${f.autor || 'Desconocido'}`,
+    descripcion: descripcionCompleta,
     coordinates,
     
     // Metadatos individuales unificados
