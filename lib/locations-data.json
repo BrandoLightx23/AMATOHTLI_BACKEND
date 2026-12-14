@@ -1,0 +1,1351 @@
+{
+ "generated": "2026-12-14",
+ "nota": "Overlay de ubicaciones al leer (lib/locations.js), clave = id de objeto. Coordenadas = centroides de región/estado/costa nombrada en lugar_origen o culturaMuseo (gazetteer), precisión «region»: nunca sitio exacto inventado. Sobrevive a resincronización Commons/Wikidata.",
+ "entradas": {
+  "190": {
+   "lat": 23,
+   "lon": -102,
+   "precision": "pais",
+   "fuente": "lugar_origen «México, Guatemala»: el primer componente es el origen (coords en Mexico); el segundo país es inconsistente y derivaba pais=Guatemala. Pais corregido a Mexico, precisión pais según centroide existente.",
+   "pais": "Mexico"
+  },
+  "198": {
+   "lat": 23,
+   "lon": -102,
+   "precision": "pais",
+   "fuente": "lugar_origen «México, Colombia»: el primer componente es el origen (coords en Mexico); el segundo país es inconsistente y derivaba pais=Colombia. Pais corregido a Mexico, precisión pais según centroide existente.",
+   "pais": "Mexico"
+  },
+  "199": {
+   "lat": 23,
+   "lon": -102,
+   "precision": "pais",
+   "fuente": "lugar_origen «México, Guatemala»: el primer componente es el origen (coords en Mexico); el segundo país es inconsistente y derivaba pais=Guatemala. Pais corregido a Mexico, precisión pais según centroide existente.",
+   "pais": "Mexico"
+  },
+  "224": {
+   "lat": -1,
+   "lon": -78,
+   "precision": "pais",
+   "fuente": "lugar_origen «Ecuador, Colombia»: el primer componente es el origen (coords en Ecuador); el segundo país es inconsistente y derivaba pais=Colombia. Pais corregido a Ecuador, precisión pais según centroide existente.",
+   "pais": "Ecuador"
+  },
+  "233": {
+   "lat": 19.21,
+   "lon": -101.91,
+   "precision": "region",
+   "fuente": "lugar_origen «Michoacán, Costa Rica»: el primer componente es el origen (coords en Mexico); el segundo país es inconsistente y derivaba pais=Costa Rica. Pais corregido a Mexico, precisión region según centroide existente.",
+   "pais": "Mexico"
+  },
+  "249": {
+   "lat": -1,
+   "lon": -78,
+   "precision": "pais",
+   "fuente": "lugar_origen «Ecuador, Colombia»: el primer componente es el origen (coords en Ecuador); el segundo país es inconsistente y derivaba pais=Colombia. Pais corregido a Ecuador, precisión pais según centroide existente.",
+   "pais": "Ecuador"
+  },
+  "255": {
+   "lat": -1,
+   "lon": -78,
+   "precision": "pais",
+   "fuente": "lugar_origen «Ecuador, Colombia»: el primer componente es el origen (coords en Ecuador); el segundo país es inconsistente y derivaba pais=Colombia. Pais corregido a Ecuador, precisión pais según centroide existente.",
+   "pais": "Ecuador"
+  },
+  "256": {
+   "lat": -1,
+   "lon": -78,
+   "precision": "pais",
+   "fuente": "lugar_origen «Ecuador, Colombia»: el primer componente es el origen (coords en Ecuador); el segundo país es inconsistente y derivaba pais=Colombia. Pais corregido a Ecuador, precisión pais según centroide existente.",
+   "pais": "Ecuador"
+  },
+  "265": {
+   "lat": 0.75,
+   "lon": -78.083333333333,
+   "precision": "region",
+   "fuente": "lugar_origen «Provincia de Carchi, Colombia»: el primer componente es el origen (coords en Ecuador); el segundo país es inconsistente y derivaba pais=Colombia. Pais corregido a Ecuador, precisión region según centroide existente.",
+   "pais": "Ecuador"
+  },
+  "267": {
+   "lat": 0.75,
+   "lon": -78.083333333333,
+   "precision": "region",
+   "fuente": "lugar_origen «Provincia de Carchi, Colombia»: el primer componente es el origen (coords en Ecuador); el segundo país es inconsistente y derivaba pais=Colombia. Pais corregido a Ecuador, precisión region según centroide existente.",
+   "pais": "Ecuador"
+  },
+  "291": {
+   "lat": 0.75,
+   "lon": -78.083333333333,
+   "precision": "region",
+   "fuente": "lugar_origen «Provincia de Carchi, Colombia»: el primer componente es el origen (coords en Ecuador); el segundo país es inconsistente y derivaba pais=Colombia. Pais corregido a Ecuador, precisión region según centroide existente.",
+   "pais": "Ecuador"
+  },
+  "297": {
+   "lat": 19.354166666667,
+   "lon": -99.630833333333,
+   "precision": "region",
+   "fuente": "lugar_origen «Estado de México, Colombia»: el primer componente es el origen (coords en Mexico); el segundo país es inconsistente y derivaba pais=Colombia. Pais corregido a Mexico, precisión region según centroide existente.",
+   "pais": "Mexico"
+  },
+  "384": {
+   "lat": 19.6925,
+   "lon": -98.843888888889,
+   "precision": "registrada",
+   "fuente": "lugar_origen «Teotihuacan, Michoacán»: Teotihuacán está en el Estado de México, no en Michoacán; texto corregido, coords de sitio y precisión registrada sin cambio.",
+   "lugar_origen": "Teotihuacan, Estado de México"
+  },
+  "386": {
+   "lat": 19.6925,
+   "lon": -98.843888888889,
+   "precision": "registrada",
+   "fuente": "lugar_origen «Teotihuacan, Michoacán»: Teotihuacán está en el Estado de México, no en Michoacán; texto corregido, coords de sitio y precisión registrada sin cambio.",
+   "lugar_origen": "Teotihuacan, Estado de México"
+  },
+  "399": {
+   "lat": 19.6925,
+   "lon": -98.843888888889,
+   "precision": "registrada",
+   "fuente": "lugar_origen «Teotihuacan, Michoacán»: Teotihuacán está en el Estado de México, no en Michoacán; texto corregido, coords de sitio y precisión registrada sin cambio.",
+   "lugar_origen": "Teotihuacan, Estado de México"
+  },
+  "420": {
+   "lat": 21.018888888889,
+   "lon": -101.26277777778,
+   "precision": "region",
+   "fuente": "lugar_origen «Guanajuato, Michoacán»: las coords son el centroide del estado de Guanajuato; texto corregido a «Guanajuato, México», precisión region.",
+   "lugar_origen": "Guanajuato, México"
+  },
+  "479": {
+   "lat": 23,
+   "lon": -102,
+   "precision": "pais",
+   "fuente": "lugar_origen «México, Ecuador»: el primer componente es el origen (coords en Mexico); el segundo país es inconsistente y derivaba pais=Ecuador. Pais corregido a Mexico, precisión pais según centroide existente.",
+   "pais": "Mexico"
+  },
+  "609": {
+   "lat": -1,
+   "lon": -78,
+   "precision": "pais",
+   "fuente": "lugar_origen «Ecuador, Colombia»: el primer componente es el origen (coords en Ecuador); el segundo país es inconsistente y derivaba pais=Colombia. Pais corregido a Ecuador, precisión pais según centroide existente.",
+   "pais": "Ecuador"
+  },
+  "2765": {
+   "lat": -14.83,
+   "lon": -74.93,
+   "precision": "region",
+   "fuente": "lugar_origen «the Nazca culture of Peru» -> centroide de región Nazca, costa sur del Perú (gazetteer, precisión region)."
+  },
+  "2770": {
+   "lat": 20.676389,
+   "lon": -103.345833,
+   "precision": "region",
+   "fuente": "lugar_origen «Jalisco culture of Mexico» -> centroide de región Jalisco (estado) (gazetteer, precisión region)."
+  },
+  "2772": {
+   "lat": 19.6923,
+   "lon": -98.8438,
+   "precision": "region",
+   "fuente": "lugar_origen «the Teotihuacan culture of Mexico» -> centroide de región Teotihuacán, Estado de México (gazetteer, precisión region)."
+  },
+  "2773": {
+   "lat": 10.433333,
+   "lon": -85.4,
+   "precision": "region",
+   "fuente": "lugar_origen «the Nicoya culture of Costa Rica» -> centroide de región Península de Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "2775": {
+   "lat": 20.22,
+   "lon": -90.48,
+   "precision": "region",
+   "fuente": "lugar_origen «Jaina Island, Mexico» -> centroide de región Isla Jaina, Campeche (gazetteer, precisión region)."
+  },
+  "2776": {
+   "lat": 0.85,
+   "lon": -77.85,
+   "precision": "region",
+   "fuente": "lugar_origen «the Piartal culture of Colombia» -> centroide de región Piartal, frontera Nariño/Carchi (gazetteer, precisión region)."
+  },
+  "2777": {
+   "lat": 20.22,
+   "lon": -90.48,
+   "precision": "region",
+   "fuente": "culturaMuseo «Mexico, Campeche, Jaina Island, Maya» -> centroide de región Isla Jaina, Campeche (gazetteer, precisión region)."
+  },
+  "2779": {
+   "lat": 17.05,
+   "lon": -91.05,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala or Mexico, Usumacinta River region» -> centroide de región Región del río Usumacinta (frontera Guatemala/México) (gazetteer, precisión region)."
+  },
+  "2781": {
+   "lat": 19.95,
+   "lon": -89.05,
+   "precision": "region",
+   "fuente": "lugar_origen «Mexico, Yucatán Peninsula» -> centroide de región Península de Yucatán (gazetteer, precisión region)."
+  },
+  "2783": {
+   "lat": 20.75,
+   "lon": -89.8,
+   "precision": "region",
+   "fuente": "culturaMuseo «Mexico, Yucatán, Maya (Chocholá) style (250-900)» -> centroide de región Chocholá, Yucatán (gazetteer, precisión region)."
+  },
+  "2784": {
+   "lat": 17.55,
+   "lon": -90.0,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala, Northern Peten or Mexico, Southern Campeche» -> centroide de región Norte del Petén / sur de Campeche (gazetteer, precisión region)."
+  },
+  "2785": {
+   "lat": 15.45,
+   "lon": -87.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Northwest Honduras» -> centroide de región Valle de Ulúa, noroeste de Honduras (gazetteer, precisión region)."
+  },
+  "2789": {
+   "lat": 15.41,
+   "lon": -91.15,
+   "precision": "region",
+   "fuente": "lugar_origen «Mesoamerica, Nebaj region» -> centroide de región Nebaj, Quiché (gazetteer, precisión region)."
+  },
+  "2790": {
+   "lat": 15.35,
+   "lon": -90.65,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala, Kixpek» -> centroide de región Kixpek/Chamá, Alta Verapaz (gazetteer, precisión region)."
+  },
+  "2791": {
+   "lat": 15.41,
+   "lon": -91.15,
+   "precision": "region",
+   "fuente": "lugar_origen «Mesoamerica, Nebaj region» -> centroide de región Nebaj, Quiché (gazetteer, precisión region)."
+  },
+  "2793": {
+   "lat": 16.95,
+   "lon": -90.2,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala, Petén region» -> centroide de región Petén (gazetteer, precisión region)."
+  },
+  "2794": {
+   "lat": 16.95,
+   "lon": -90.2,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala, Petén region» -> centroide de región Petén (gazetteer, precisión region)."
+  },
+  "2795": {
+   "lat": 17.05,
+   "lon": -91.05,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala or Mexico, Usumacinta River region» -> centroide de región Región del río Usumacinta (frontera Guatemala/México) (gazetteer, precisión region)."
+  },
+  "2796": {
+   "lat": 14.84,
+   "lon": -89.14,
+   "precision": "region",
+   "fuente": "lugar_origen «Honduras, Copan» -> centroide de región Copán (gazetteer, precisión region)."
+  },
+  "2797": {
+   "lat": 20.68,
+   "lon": -88.57,
+   "precision": "region",
+   "fuente": "lugar_origen «The Sacred Well of Chichinitza» -> centroide de región Chichén Itzá, Yucatán (gazetteer, precisión region). El Cenote Sagrado de Chichén Itzá está en Yucatán, México; culturaMuseo dice «Honduras, Copan» (atribución de estilo), pero el lugar de hallazgo manda para la ubicación.",
+   "pais": "Mexico"
+  },
+  "2798": {
+   "lat": 15.45,
+   "lon": -87.9,
+   "precision": "region",
+   "fuente": "culturaMuseo «Honduras, Maya, Ulúa Valley» -> centroide de región Valle de Ulúa, noroeste de Honduras (gazetteer, precisión region)."
+  },
+  "2799": {
+   "lat": 16.95,
+   "lon": -90.2,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala, Petén region» -> centroide de región Petén (gazetteer, precisión region)."
+  },
+  "2800": {
+   "lat": 16.95,
+   "lon": -90.2,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala, Petén region» -> centroide de región Petén (gazetteer, precisión region)."
+  },
+  "2801": {
+   "lat": 17.05,
+   "lon": -91.05,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala or Mexico, Usumacinta River region» -> centroide de región Región del río Usumacinta (frontera Guatemala/México) (gazetteer, precisión region)."
+  },
+  "2804": {
+   "lat": 17.55,
+   "lon": -90.0,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala, Northern Peten or Mexico, Southern Campeche» -> centroide de región Norte del Petén / sur de Campeche (gazetteer, precisión region)."
+  },
+  "2806": {
+   "lat": 15.27,
+   "lon": -89.04,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala, Quirigua» -> centroide de región Quiriguá (gazetteer, precisión region)."
+  },
+  "2810": {
+   "lat": 17.5,
+   "lon": -97.8,
+   "precision": "region",
+   "fuente": "lugar_origen «Mexico, Mixtec?» -> centroide de región Mixteca, Oaxaca (gazetteer, precisión region)."
+  },
+  "2812": {
+   "lat": 19.95,
+   "lon": -89.05,
+   "precision": "region",
+   "fuente": "lugar_origen «Mexico, Yucatán Peninsula» -> centroide de región Península de Yucatán (gazetteer, precisión region)."
+  },
+  "2813": {
+   "lat": 20.75,
+   "lon": -89.8,
+   "precision": "region",
+   "fuente": "culturaMuseo «Mexico, Yucatán, Maya (Chocholá) style (250-900)» -> centroide de región Chocholá, Yucatán (gazetteer, precisión region)."
+  },
+  "2814": {
+   "lat": 20.22,
+   "lon": -90.48,
+   "precision": "region",
+   "fuente": "culturaMuseo «Mexico, Yucatán, Jaina Island region, Campeche, Maya style (250-900)» -> centroide de región Isla Jaina, Campeche (gazetteer, precisión region)."
+  },
+  "2815": {
+   "lat": 20.22,
+   "lon": -90.48,
+   "precision": "region",
+   "fuente": "culturaMuseo «Mexico, Yucatán, Jaina Island region, Campeche, Maya style (250-900)» -> centroide de región Isla Jaina, Campeche (gazetteer, precisión region)."
+  },
+  "2816": {
+   "lat": 20.22,
+   "lon": -90.48,
+   "precision": "region",
+   "fuente": "lugar_origen «Mesoamerica, probably Jaina Island» -> centroide de región Isla Jaina, Campeche (gazetteer, precisión region).",
+   "pais": "Mexico"
+  },
+  "2817": {
+   "lat": 19.05,
+   "lon": -90.35,
+   "precision": "region",
+   "fuente": "culturaMuseo «Mexico, Campeche, Maya» -> centroide de región Campeche (gazetteer, precisión region)."
+  },
+  "2818": {
+   "lat": 20.75,
+   "lon": -89.8,
+   "precision": "region",
+   "fuente": "culturaMuseo «Mexico, Campeche, Maya, Chocholá Style» -> centroide de región Chocholá, Yucatán (gazetteer, precisión region)."
+  },
+  "2819": {
+   "lat": 20.22,
+   "lon": -90.48,
+   "precision": "region",
+   "fuente": "culturaMuseo «Mexico, Yucatán, Jaina Island region, Campeche, Maya style (250-900)» -> centroide de región Isla Jaina, Campeche (gazetteer, precisión region)."
+  },
+  "2820": {
+   "lat": 20.22,
+   "lon": -90.48,
+   "precision": "region",
+   "fuente": "culturaMuseo «Mexico, Yucatán, Jaina Island region, Campeche, Maya style (250-900)» -> centroide de región Isla Jaina, Campeche (gazetteer, precisión region)."
+  },
+  "2821": {
+   "lat": 15.41,
+   "lon": -91.15,
+   "precision": "region",
+   "fuente": "lugar_origen «Mesoamerica, Nebaj region» -> centroide de región Nebaj, Quiché (gazetteer, precisión region)."
+  },
+  "2822": {
+   "lat": 15.41,
+   "lon": -91.15,
+   "precision": "region",
+   "fuente": "lugar_origen «Mesoamerica, Nebaj region» -> centroide de región Nebaj, Quiché (gazetteer, precisión region)."
+  },
+  "2823": {
+   "lat": 20.22,
+   "lon": -90.48,
+   "precision": "region",
+   "fuente": "lugar_origen «Mesoamerica, probably Jaina Island» -> centroide de región Isla Jaina, Campeche (gazetteer, precisión region).",
+   "pais": "Mexico"
+  },
+  "2824": {
+   "lat": -6.65,
+   "lon": -79.85,
+   "precision": "region",
+   "fuente": "culturaMuseo «Central Andes (Peru), Lambayeque (Sicán) people, 10th century-12th century» -> centroide de región Lambayeque, costa norte del Perú (gazetteer, precisión region).",
+   "pais": "Peru"
+  },
+  "2825": {
+   "lat": -6.65,
+   "lon": -79.85,
+   "precision": "region",
+   "fuente": "culturaMuseo «Central Andes (Peru), Lambayeque (Sicán) people, 10th century-12th century» -> centroide de región Lambayeque, costa norte del Perú (gazetteer, precisión region).",
+   "pais": "Peru"
+  },
+  "2826": {
+   "lat": -6.65,
+   "lon": -79.85,
+   "precision": "region",
+   "fuente": "culturaMuseo «Central Andes (Peru), Lambayeque (Sicán) people, 10th century-12th century» -> centroide de región Lambayeque, costa norte del Perú (gazetteer, precisión region).",
+   "pais": "Peru"
+  },
+  "2827": {
+   "lat": -6.65,
+   "lon": -79.85,
+   "precision": "region",
+   "fuente": "culturaMuseo «Central Andes (Peru), Lambayeque (Sicán) people, 10th century-12th century» -> centroide de región Lambayeque, costa norte del Perú (gazetteer, precisión region).",
+   "pais": "Peru"
+  },
+  "2828": {
+   "lat": -14.55,
+   "lon": -75.45,
+   "precision": "region",
+   "fuente": "lugar_origen «Peru, South Coast» -> centroide de región Costa sur del Perú (gazetteer, precisión region)."
+  },
+  "2829": {
+   "lat": -14.55,
+   "lon": -75.45,
+   "precision": "region",
+   "fuente": "lugar_origen «Peru, South Coast» -> centroide de región Costa sur del Perú (gazetteer, precisión region)."
+  },
+  "2830": {
+   "lat": -13.2,
+   "lon": -72.4,
+   "precision": "region",
+   "fuente": "lugar_origen «Central Andes» -> centroide de región Andes centrales (gazetteer, precisión region)."
+  },
+  "2831": {
+   "lat": 8.6,
+   "lon": -80.0,
+   "precision": "region",
+   "fuente": "lugar_origen «Central Panama» -> centroide de región Panamá central (gazetteer, precisión region)."
+  },
+  "2832": {
+   "lat": -14.55,
+   "lon": -75.45,
+   "precision": "region",
+   "fuente": "lugar_origen «Peru, South Coast» -> centroide de región Costa sur del Perú (gazetteer, precisión region)."
+  },
+  "2834": {
+   "lat": 8.748,
+   "lon": -75.8814,
+   "precision": "region",
+   "fuente": "culturaMuseo «Colombia, Sinú style, 5th-11th century» -> centroide de región Sinú, Caribe colombiano (gazetteer, precisión region)."
+  },
+  "2835": {
+   "lat": 8.748,
+   "lon": -75.8814,
+   "precision": "region",
+   "fuente": "culturaMuseo «Colombia, Sinú style, 5th-11th century» -> centroide de región Sinú, Caribe colombiano (gazetteer, precisión region)."
+  },
+  "2836": {
+   "lat": 8.35,
+   "lon": -80.61,
+   "precision": "region",
+   "fuente": "culturaMuseo «Panama, Conte style, 5th - 10th century» -> centroide de región Sitio Conte, Coclé (gazetteer, precisión region)."
+  },
+  "2837": {
+   "lat": 8.42,
+   "lon": -80.35,
+   "precision": "region",
+   "fuente": "culturaMuseo «Isthmian Region (Panama), Coclé, 5th century-12th century» -> centroide de región Coclé (gazetteer, precisión region).",
+   "pais": "Panama"
+  },
+  "2840": {
+   "lat": 3.95,
+   "lon": -76.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Isthmian Region (Colombia), Calima, Yotoco period» -> centroide de región Región Calima, Valle del Cauca (gazetteer, precisión region)."
+  },
+  "2841": {
+   "lat": -6.65,
+   "lon": -79.85,
+   "precision": "region",
+   "fuente": "culturaMuseo «Central Andes, Lambayeque or Chimú people» -> centroide de región Lambayeque, costa norte del Perú (gazetteer, precisión region).",
+   "pais": "Peru"
+  },
+  "2842": {
+   "lat": 17.055,
+   "lon": -96.653889,
+   "precision": "region",
+   "fuente": "lugar_origen «Oaxaca» -> centroide de región Oaxaca (estado) (gazetteer, precisión region)."
+  },
+  "2843": {
+   "lat": 8.42,
+   "lon": -80.35,
+   "precision": "region",
+   "fuente": "culturaMuseo «Isthmian Region (Panama), Coclé, 5th century-12th century» -> centroide de región Coclé (gazetteer, precisión region).",
+   "pais": "Panama"
+  },
+  "2844": {
+   "lat": -8.1331,
+   "lon": -79.0094,
+   "precision": "region",
+   "fuente": "lugar_origen «Peru, North Coast, late Chimú Culture» -> centroide de región Costa norte del Perú (gazetteer, precisión region)."
+  },
+  "2845": {
+   "lat": -8.1331,
+   "lon": -79.0094,
+   "precision": "region",
+   "fuente": "lugar_origen «Peru, North Coast» -> centroide de región Costa norte del Perú (gazetteer, precisión region)."
+  },
+  "2849": {
+   "lat": 3.95,
+   "lon": -76.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Isthmian Region (Colombia), Calima, Yotoco period» -> centroide de región Región Calima, Valle del Cauca (gazetteer, precisión region)."
+  },
+  "2850": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Mexico, probably Guerrero» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "2861": {
+   "lat": -8.1331,
+   "lon": -79.0094,
+   "precision": "region",
+   "fuente": "lugar_origen «Peru, Chimú (?)» -> centroide de región Costa norte del Perú (gazetteer, precisión region)."
+  },
+  "2863": {
+   "lat": 8.92,
+   "lon": -79.55,
+   "precision": "region",
+   "fuente": "lugar_origen «Panama, Venado Beach, Coclé» -> centroide de región Venado Beach, Panamá (gazetteer, precisión region)."
+  },
+  "2867": {
+   "lat": 19.6923,
+   "lon": -98.8438,
+   "precision": "region",
+   "fuente": "lugar_origen «Mexico, Teotihuacán» -> centroide de región Teotihuacán, Estado de México (gazetteer, precisión region)."
+  },
+  "2869": {
+   "lat": 19.05,
+   "lon": -98.0,
+   "precision": "region",
+   "fuente": "lugar_origen «Mexico, Puebla» -> centroide de región Puebla (estado) (gazetteer, precisión region)."
+  },
+  "2871": {
+   "lat": 17.9,
+   "lon": -97.6,
+   "precision": "region",
+   "fuente": "lugar_origen «Mexico, Western Oaxaca or Puebla» -> centroide de región Oaxaca occidental / Puebla (gazetteer, precisión region)."
+  },
+  "2872": {
+   "lat": -8.1331,
+   "lon": -79.0094,
+   "precision": "region",
+   "fuente": "lugar_origen «Peru, North Coast» -> centroide de región Costa norte del Perú (gazetteer, precisión region)."
+  },
+  "2873": {
+   "lat": 17.6,
+   "lon": -97.7,
+   "precision": "region",
+   "fuente": "lugar_origen «Mexico, Western Oaxaca» -> centroide de región Oaxaca occidental (gazetteer, precisión region)."
+  },
+  "2876": {
+   "lat": -9.2,
+   "lon": -78.6,
+   "precision": "region",
+   "fuente": "lugar_origen «Peru, North Central Coast, Chimú» -> centroide de región Costa norcentral del Perú (gazetteer, precisión region)."
+  },
+  "2881": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Mexico, Guerrero» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "2883": {
+   "lat": 3.95,
+   "lon": -76.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Isthmian Region (Colombia), Calima, Yotoco period» -> centroide de región Región Calima, Valle del Cauca (gazetteer, precisión region)."
+  },
+  "2891": {
+   "lat": 37.5,
+   "lon": -94.28,
+   "precision": "region",
+   "fuente": "lugar_origen «Lamar area, Missouri (?), United States» -> centroide de región Área de Lamar, Missouri (gazetteer, precisión region)."
+  },
+  "2892": {
+   "lat": -18.48,
+   "lon": -70.31,
+   "precision": "region",
+   "fuente": "lugar_origen «Central Andes, Chile» -> centroide de región Arica, norte de Chile (gazetteer, precisión region)."
+  },
+  "2897": {
+   "lat": 10.05,
+   "lon": -83.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Atlantic Watershed» -> centroide de región Vertiente Atlántica, Costa Rica (gazetteer, precisión region)."
+  },
+  "2902": {
+   "lat": -24.6,
+   "lon": -65.6,
+   "precision": "region",
+   "fuente": "lugar_origen «Northwest Argentina, Argentina» -> centroide de región Noroeste argentino (gazetteer, precisión region)."
+  },
+  "2909": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "2910": {
+   "lat": 10.05,
+   "lon": -83.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Atlantic Watershed» -> centroide de región Vertiente Atlántica, Costa Rica (gazetteer, precisión region)."
+  },
+  "2911": {
+   "lat": 20.2,
+   "lon": -96.85,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Nautla region(?), Mexico» -> centroide de región Nautla, Veracruz (gazetteer, precisión region)."
+  },
+  "2912": {
+   "lat": 9.95,
+   "lon": -84.05,
+   "precision": "region",
+   "fuente": "lugar_origen «Central Region, Costa Rica» -> centroide de región Región Central, Costa Rica (gazetteer, precisión region)."
+  },
+  "2913": {
+   "lat": 10.35,
+   "lon": -85.45,
+   "precision": "region",
+   "fuente": "culturaMuseo «Guanacaste-Nicoya» -> centroide de región Guanacaste-Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "2914": {
+   "lat": 10.05,
+   "lon": -83.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Atlantic Watershed» -> centroide de región Vertiente Atlántica, Costa Rica (gazetteer, precisión region)."
+  },
+  "2915": {
+   "lat": 10.35,
+   "lon": -85.45,
+   "precision": "region",
+   "fuente": "culturaMuseo «Guanacaste-Nicoya» -> centroide de región Guanacaste-Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "2916": {
+   "lat": 10.35,
+   "lon": -85.45,
+   "precision": "region",
+   "fuente": "culturaMuseo «Guanacaste-Nicoya» -> centroide de región Guanacaste-Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "2920": {
+   "lat": 3.95,
+   "lon": -76.55,
+   "precision": "region",
+   "fuente": "lugar_origen «Calima, Colombia» -> centroide de región Región Calima, Valle del Cauca (gazetteer, precisión region)."
+  },
+  "2921": {
+   "lat": 64.0,
+   "lon": -152.0,
+   "precision": "region",
+   "fuente": "lugar_origen «Alaska, United States» -> centroide de región Alaska (gazetteer, precisión region)."
+  },
+  "2926": {
+   "lat": -22.91,
+   "lon": -68.2,
+   "precision": "region",
+   "fuente": "lugar_origen «San Pedro de Atacama desert, Chile» -> centroide de región San Pedro de Atacama, Antofagasta (gazetteer, precisión region)."
+  },
+  "2927": {
+   "lat": -22.91,
+   "lon": -68.2,
+   "precision": "region",
+   "fuente": "lugar_origen «San Pedro de Atacama desert, Chile» -> centroide de región San Pedro de Atacama, Antofagasta (gazetteer, precisión region)."
+  },
+  "2928": {
+   "lat": -22.91,
+   "lon": -68.2,
+   "precision": "region",
+   "fuente": "lugar_origen «San Pedro de Atacama desert, Chile» -> centroide de región San Pedro de Atacama, Antofagasta (gazetteer, precisión region)."
+  },
+  "2929": {
+   "lat": -22.91,
+   "lon": -68.2,
+   "precision": "region",
+   "fuente": "lugar_origen «San Pedro de Atacama desert, Chile» -> centroide de región San Pedro de Atacama, Antofagasta (gazetteer, precisión region)."
+  },
+  "2930": {
+   "lat": -22.91,
+   "lon": -68.2,
+   "precision": "region",
+   "fuente": "lugar_origen «San Pedro de Atacama desert, Chile» -> centroide de región San Pedro de Atacama, Antofagasta (gazetteer, precisión region)."
+  },
+  "2933": {
+   "lat": 10.35,
+   "lon": -85.45,
+   "precision": "region",
+   "fuente": "culturaMuseo «Guanacaste-Nicoya» -> centroide de región Guanacaste-Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "2934": {
+   "lat": 10.35,
+   "lon": -85.45,
+   "precision": "region",
+   "fuente": "culturaMuseo «Guanacaste-Nicoya» -> centroide de región Guanacaste-Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "2936": {
+   "lat": 19.1,
+   "lon": -103.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Colima, Mesoamerica, Mexico» -> centroide de región Colima (estado) (gazetteer, precisión region)."
+  },
+  "2939": {
+   "lat": 10.35,
+   "lon": -85.45,
+   "precision": "region",
+   "fuente": "culturaMuseo «Guanacaste-Nicoya» -> centroide de región Guanacaste-Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "2940": {
+   "lat": 10.35,
+   "lon": -85.45,
+   "precision": "region",
+   "fuente": "culturaMuseo «Guanacaste-Nicoya» -> centroide de región Guanacaste-Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "2941": {
+   "lat": 10.05,
+   "lon": -83.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Atlantic Watershed» -> centroide de región Vertiente Atlántica, Costa Rica (gazetteer, precisión region)."
+  },
+  "2943": {
+   "lat": 10.35,
+   "lon": -85.45,
+   "precision": "region",
+   "fuente": "culturaMuseo «Guanacaste-Nicoya» -> centroide de región Guanacaste-Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "2945": {
+   "lat": 45.6,
+   "lon": -65.3,
+   "precision": "region",
+   "fuente": "lugar_origen «New Brunswick or Nova Scotia, Canada» -> centroide de región New Brunswick / Nova Scotia (gazetteer, precisión region)."
+  },
+  "2946": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "2947": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "2948": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero, Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "2949": {
+   "lat": 19.1,
+   "lon": -103.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Colima, Mesoamerica, Mexico» -> centroide de región Colima (estado) (gazetteer, precisión region)."
+  },
+  "2950": {
+   "lat": 19.1,
+   "lon": -103.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Colima, Mesoamerica, Mexico» -> centroide de región Colima (estado) (gazetteer, precisión region)."
+  },
+  "2951": {
+   "lat": -8.1331,
+   "lon": -79.0094,
+   "precision": "region",
+   "fuente": "lugar_origen «North Coast, Peru» -> centroide de región Costa norte del Perú (gazetteer, precisión region)."
+  },
+  "2954": {
+   "lat": 63.7,
+   "lon": -170.0,
+   "precision": "region",
+   "fuente": "lugar_origen «Alaska, St. Lawrence Island, United States» -> centroide de región Isla St. Lawrence, Alaska (gazetteer, precisión region)."
+  },
+  "2955": {
+   "lat": 18.46,
+   "lon": -97.39,
+   "precision": "region",
+   "fuente": "lugar_origen «Tehuacan Valley, Mexico» -> centroide de región Valle de Tehuacán, Puebla (gazetteer, precisión region)."
+  },
+  "2958": {
+   "lat": 17.055,
+   "lon": -96.653889,
+   "precision": "region",
+   "fuente": "lugar_origen «Oaxaca, Mesoamerica, Mexico» -> centroide de región Oaxaca (estado) (gazetteer, precisión region)."
+  },
+  "2965": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero, Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "2984": {
+   "lat": 19.1,
+   "lon": -103.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Colima, Mesoamerica, Mexico» -> centroide de región Colima (estado) (gazetteer, precisión region)."
+  },
+  "2985": {
+   "lat": 19.1,
+   "lon": -103.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Colima, Mesoamerica, Mexico» -> centroide de región Colima (estado) (gazetteer, precisión region)."
+  },
+  "2986": {
+   "lat": 19.1,
+   "lon": -103.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Colima, Mesoamerica, Mexico» -> centroide de región Colima (estado) (gazetteer, precisión region)."
+  },
+  "2987": {
+   "lat": 19.1,
+   "lon": -103.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Colima, Mesoamerica, Mexico» -> centroide de región Colima (estado) (gazetteer, precisión region)."
+  },
+  "2988": {
+   "lat": 19.1,
+   "lon": -103.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Colima, Mesoamerica, Mexico» -> centroide de región Colima (estado) (gazetteer, precisión region)."
+  },
+  "2989": {
+   "lat": 19.1,
+   "lon": -103.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Colima, Mesoamerica, Mexico» -> centroide de región Colima (estado) (gazetteer, precisión region)."
+  },
+  "2992": {
+   "lat": 64.0,
+   "lon": -152.0,
+   "precision": "region",
+   "fuente": "lugar_origen «Alaska, United States» -> centroide de región Alaska (gazetteer, precisión region)."
+  },
+  "2994": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "2995": {
+   "lat": 10.05,
+   "lon": -83.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Atlantic Watershed» -> centroide de región Vertiente Atlántica, Costa Rica (gazetteer, precisión region)."
+  },
+  "2999": {
+   "lat": 10.05,
+   "lon": -83.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Atlantic Watershed» -> centroide de región Vertiente Atlántica, Costa Rica (gazetteer, precisión region)."
+  },
+  "3000": {
+   "lat": 9.95,
+   "lon": -84.05,
+   "precision": "region",
+   "fuente": "lugar_origen «Central Region, Costa Rica» -> centroide de región Región Central, Costa Rica (gazetteer, precisión region)."
+  },
+  "3011": {
+   "lat": -15.83,
+   "lon": -72.65,
+   "precision": "region",
+   "fuente": "lugar_origen «Chuquibamba, Peru» -> centroide de región Chuquibamba, Arequipa (gazetteer, precisión region)."
+  },
+  "3012": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero, Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "3013": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero, Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "3014": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero, Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "3015": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3017": {
+   "lat": -24.6,
+   "lon": -65.6,
+   "precision": "region",
+   "fuente": "lugar_origen «Northwest Argentina, Argentina» -> centroide de región Noroeste argentino (gazetteer, precisión region)."
+  },
+  "3018": {
+   "lat": -24.6,
+   "lon": -65.6,
+   "precision": "region",
+   "fuente": "lugar_origen «Northwest Argentina, Argentina» -> centroide de región Noroeste argentino (gazetteer, precisión region)."
+  },
+  "3020": {
+   "lat": 10.35,
+   "lon": -85.45,
+   "precision": "region",
+   "fuente": "culturaMuseo «Guanacaste-Nicoya» -> centroide de región Guanacaste-Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "3021": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3022": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3023": {
+   "lat": 64.0,
+   "lon": -152.0,
+   "precision": "region",
+   "fuente": "lugar_origen «Alaska, United States» -> centroide de región Alaska (gazetteer, precisión region)."
+  },
+  "3024": {
+   "lat": 35.85,
+   "lon": -86.35,
+   "precision": "region",
+   "fuente": "lugar_origen «Tennessee, United States» -> centroide de región Tennessee (gazetteer, precisión region)."
+  },
+  "3025": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3027": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero (?), Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "3030": {
+   "lat": 64.0,
+   "lon": -152.0,
+   "precision": "region",
+   "fuente": "lugar_origen «Alaska, United States» -> centroide de región Alaska (gazetteer, precisión region)."
+  },
+  "3031": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3033": {
+   "lat": -15.83,
+   "lon": -72.65,
+   "precision": "region",
+   "fuente": "lugar_origen «Chuquibamba, Peru» -> centroide de región Chuquibamba, Arequipa (gazetteer, precisión region)."
+  },
+  "3034": {
+   "lat": 10.05,
+   "lon": -83.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Atlantic Watershed» -> centroide de región Vertiente Atlántica, Costa Rica (gazetteer, precisión region)."
+  },
+  "3041": {
+   "lat": 35.03,
+   "lon": -85.35,
+   "precision": "region",
+   "fuente": "lugar_origen «Tennessee, Williams Island reportedly, United States» -> centroide de región Williams Island, Tennessee (gazetteer, precisión region)."
+  },
+  "3048": {
+   "lat": 35.03,
+   "lon": -85.35,
+   "precision": "region",
+   "fuente": "lugar_origen «Tennessee, Williams Island reportedly, United States» -> centroide de región Williams Island, Tennessee (gazetteer, precisión region)."
+  },
+  "3049": {
+   "lat": 34.95,
+   "lon": -85.72,
+   "precision": "region",
+   "fuente": "lugar_origen «Bridgeport area, Alabama, United States» -> centroide de región Área de Bridgeport, Alabama (gazetteer, precisión region)."
+  },
+  "3050": {
+   "lat": 35.85,
+   "lon": -86.35,
+   "precision": "region",
+   "fuente": "lugar_origen «Tennessee, United States» -> centroide de región Tennessee (gazetteer, precisión region)."
+  },
+  "3051": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero, Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "3054": {
+   "lat": 19.1,
+   "lon": -103.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Colima, Mesoamerica, Mexico» -> centroide de región Colima (estado) (gazetteer, precisión region)."
+  },
+  "3055": {
+   "lat": 10.05,
+   "lon": -83.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Atlantic Watershed» -> centroide de región Vertiente Atlántica, Costa Rica (gazetteer, precisión region)."
+  },
+  "3056": {
+   "lat": 10.05,
+   "lon": -83.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Atlantic Watershed» -> centroide de región Vertiente Atlántica, Costa Rica (gazetteer, precisión region)."
+  },
+  "3059": {
+   "lat": 10.35,
+   "lon": -85.45,
+   "precision": "region",
+   "fuente": "culturaMuseo «Guanacaste-Nicoya» -> centroide de región Guanacaste-Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "3066": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero, Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "3072": {
+   "lat": 1.15,
+   "lon": -77.15,
+   "precision": "region",
+   "fuente": "lugar_origen «Cocha or Chaco, Colombia» -> centroide de región Sur de Colombia (Cocha/Chaco, texto ambiguo) (gazetteer, precisión region)."
+  },
+  "3074": {
+   "lat": 4.05,
+   "lon": -75.25,
+   "precision": "region",
+   "fuente": "lugar_origen «Tolima, Colombia» -> centroide de región Tolima (gazetteer, precisión region)."
+  },
+  "3082": {
+   "lat": 19.25,
+   "lon": -103.72,
+   "precision": "region",
+   "fuente": "lugar_origen «El Chanal area, Mexico» -> centroide de región El Chanal, Colima (gazetteer, precisión region)."
+  },
+  "3083": {
+   "lat": 21.04,
+   "lon": -104.37,
+   "precision": "region",
+   "fuente": "lugar_origen «Iztlan del Río, Nayarit, Mesoamerica, Mexico» -> centroide de región Ixtlán del Río, Nayarit (gazetteer, precisión region)."
+  },
+  "3084": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3085": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3086": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3087": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3088": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3089": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3090": {
+   "lat": 20.2,
+   "lon": -96.85,
+   "precision": "region",
+   "fuente": "lugar_origen «Nautla region (?), Veracruz, Mesoamerica, Mexico» -> centroide de región Nautla, Veracruz (gazetteer, precisión region)."
+  },
+  "3091": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3092": {
+   "lat": 19.1,
+   "lon": -103.9,
+   "precision": "region",
+   "fuente": "lugar_origen «Colima, Mesoamerica, Mexico» -> centroide de región Colima (estado) (gazetteer, precisión region)."
+  },
+  "3093": {
+   "lat": 18.45,
+   "lon": -69.68,
+   "precision": "region",
+   "fuente": "lugar_origen «Distrito Nacional, La Caleta, reportedly, Caribbean, Dominican Republic» -> centroide de región La Caleta, Distrito Nacional (gazetteer, precisión region)."
+  },
+  "3097": {
+   "lat": 9.95,
+   "lon": -84.05,
+   "precision": "region",
+   "fuente": "culturaMuseo «Central Region» -> centroide de región Región Central, Costa Rica (gazetteer, precisión region)."
+  },
+  "3098": {
+   "lat": 40.05,
+   "lon": -89.2,
+   "precision": "region",
+   "fuente": "lugar_origen «Illinois, United States» -> centroide de región Illinois (gazetteer, precisión region)."
+  },
+  "3099": {
+   "lat": 40.3,
+   "lon": -82.8,
+   "precision": "region",
+   "fuente": "lugar_origen «Ohio, United States» -> centroide de región Ohio (gazetteer, precisión region)."
+  },
+  "3101": {
+   "lat": 27.85,
+   "lon": -81.7,
+   "precision": "region",
+   "fuente": "lugar_origen «Florida, United States» -> centroide de región Florida (gazetteer, precisión region)."
+  },
+  "3108": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero, Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "3109": {
+   "lat": 19.8,
+   "lon": -102.5,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero or Nayarit, Mesoamerica, Mexico» -> centroide de región Guerrero/Nayarit (occidente de México) (gazetteer, precisión region)."
+  },
+  "3110": {
+   "lat": 20.0,
+   "lon": -101.5,
+   "precision": "region",
+   "fuente": "lugar_origen «central or west Mexico» -> centroide de región México central/occidental (gazetteer, precisión region)."
+  },
+  "3112": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3116": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero, Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "3117": {
+   "lat": 10.35,
+   "lon": -85.45,
+   "precision": "region",
+   "fuente": "culturaMuseo «Guanacaste-Nicoya» -> centroide de región Guanacaste-Nicoya, Costa Rica (gazetteer, precisión region)."
+  },
+  "3121": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero, Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "3123": {
+   "lat": 17.613056,
+   "lon": -99.95,
+   "precision": "region",
+   "fuente": "lugar_origen «Guerrero, Mesoamerica, Mexico» -> centroide de región Guerrero (estado) (gazetteer, precisión region)."
+  },
+  "3124": {
+   "lat": 10.05,
+   "lon": -83.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Atlantic Watershed» -> centroide de región Vertiente Atlántica, Costa Rica (gazetteer, precisión region)."
+  },
+  "3125": {
+   "lat": 18.81,
+   "lon": -71.23,
+   "precision": "region",
+   "fuente": "lugar_origen «San Juan de la Maguana, reportedly, Caribbean, Dominican Republic» -> centroide de región San Juan de la Maguana (gazetteer, precisión region)."
+  },
+  "3131": {
+   "lat": -8.1331,
+   "lon": -79.0094,
+   "precision": "region",
+   "fuente": "lugar_origen «North Coast, Peru» -> centroide de región Costa norte del Perú (gazetteer, precisión region)."
+  },
+  "3134": {
+   "lat": 19.839364,
+   "lon": -96.055621,
+   "precision": "region",
+   "fuente": "lugar_origen «Veracruz, Mesoamerica, Mexico» -> centroide de región Veracruz (estado) (gazetteer, precisión region)."
+  },
+  "3137": {
+   "lat": -14.07,
+   "lon": -75.73,
+   "precision": "region",
+   "fuente": "lugar_origen «Ica Valley, Peru» -> centroide de región Valle de Ica (gazetteer, precisión region)."
+  },
+  "cma-1998.1": {
+   "lat": 8.3,
+   "lon": -81.5,
+   "precision": "region",
+   "fuente": "culturaMuseo «Panama, Veraguas or Parita style, c. 1000-1550» -> centroide de región Veraguas/Chiriquí (gazetteer, precisión region); sustituye centroide anterior [-80.7821, 8.538]."
+  },
+  "cma-2015.1": {
+   "lat": 4.05,
+   "lon": -75.25,
+   "precision": "region",
+   "fuente": "culturaMuseo «Isthmian Region (Colombia), Tolima» -> centroide de región Tolima (gazetteer, precisión region); sustituye centroide anterior [-74.2973, 4.5709].",
+   "pais": "Colombia"
+  },
+  "cma-2015.3": {
+   "lat": 8.748,
+   "lon": -75.8814,
+   "precision": "region",
+   "fuente": "culturaMuseo «Isthmian Region (Colombia), Sinú (Zenú), 5th century-11th century» -> centroide de región Sinú, Caribe colombiano (gazetteer, precisión region); sustituye centroide anterior [-75.8814, 8.748].",
+   "pais": "Colombia"
+  },
+  "cma-2015.4": {
+   "lat": 8.748,
+   "lon": -75.8814,
+   "precision": "region",
+   "fuente": "culturaMuseo «Isthmian Region (Colombia), Sinú (Zenú), 5th century-11th century» -> centroide de región Sinú, Caribe colombiano (gazetteer, precisión region); sustituye centroide anterior [-75.8814, 8.748].",
+   "pais": "Colombia"
+  },
+  "cma-2015.5": {
+   "lat": 8.748,
+   "lon": -75.8814,
+   "precision": "region",
+   "fuente": "culturaMuseo «Isthmian Region (Colombia), Sinú (Zenú), 5th century-11th century» -> centroide de región Sinú, Caribe colombiano (gazetteer, precisión region); sustituye centroide anterior [-75.8814, 8.748].",
+   "pais": "Colombia"
+  },
+  "cma-1946.80": {
+   "lat": 8.7,
+   "lon": -79.8,
+   "precision": "region",
+   "fuente": "lugar_origen «Panama, Darién or Venado Beach region» -> centroide de región Istmo central de Panamá (Darién o Venado Beach) (gazetteer, precisión region); sustituye centroide anterior [-80.7821, 8.538]."
+  },
+  "cma-1947.15": {
+   "lat": 4.65,
+   "lon": -75.75,
+   "precision": "region",
+   "fuente": "culturaMuseo «Colombia, Quimbaya or Yotoco style» -> centroide de región Quimbaya/Yotoco, eje cafetero (gazetteer, precisión region); sustituye centroide anterior [-74.2973, 4.5709].",
+   "pais": "Colombia"
+  },
+  "cma-1947.30": {
+   "lat": 3.95,
+   "lon": -76.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Colombia, Calima region, Yotoco style» -> centroide de región Región Calima, Valle del Cauca (gazetteer, precisión region); sustituye centroide anterior [-74.2973, 4.5709]."
+  },
+  "cma-1957.22": {
+   "lat": 3.95,
+   "lon": -76.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Colombia, Calima region, Yotoco style» -> centroide de región Región Calima, Valle del Cauca (gazetteer, precisión region); sustituye centroide anterior [-74.2973, 4.5709]."
+  },
+  "cma-1967.29": {
+   "lat": 16.9256,
+   "lon": -89.8988,
+   "precision": "region",
+   "fuente": "lugar_origen «Guatemala, Department of the Petén, El Perú (also known as Waka')»: El Perú es el sitio, no el país Perú; pais corregido a Guatemala, coords y precisión region sin cambio.",
+   "pais": "Guatemala"
+  },
+  "cma-1984.37": {
+   "lat": 19.51,
+   "lon": -98.88,
+   "precision": "region",
+   "fuente": "lugar_origen «Central Mexico, Tetzcoco?» -> centroide de región Texcoco, Estado de México (gazetteer, precisión region); sustituye centroide anterior [-102.5528, 23.6345]."
+  },
+  "cma-1995.72": {
+   "lat": 9.95,
+   "lon": -85.25,
+   "precision": "region",
+   "fuente": "lugar_origen «Southern Nicoya region» -> centroide de región Nicoya sur, Costa Rica (gazetteer, precisión region); sustituye centroide anterior [-83.7534, 9.7489].",
+   "pais": "Costa Rica"
+  },
+  "cma-2015.10": {
+   "lat": 3.95,
+   "lon": -76.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Isthmian Region (Colombia), Calima, Yotoco period» -> centroide de región Región Calima, Valle del Cauca (gazetteer, precisión region); sustituye centroide anterior [-74.2973, 4.5709]."
+  },
+  "cma-2015.11": {
+   "lat": 8.3,
+   "lon": -81.5,
+   "precision": "region",
+   "fuente": "culturaMuseo «Isthmian Region, Panama-Costa Rica, Veraguas-Chiriquí style, 11th century-16th century» -> centroide de región Veraguas/Chiriquí (gazetteer, precisión region); sustituye centroide anterior [-83.7534, 9.7489].",
+   "pais": "Panama"
+  },
+  "cma-1938.431": {
+   "lat": -6.64,
+   "lon": -79.38,
+   "precision": "region",
+   "fuente": "lugar_origen «Peru, North Coast, Chongoyape» -> centroide de región Chongoyape, Lambayeque (gazetteer, precisión region); sustituye centroide anterior [-77.1778, -9.5936]."
+  },
+  "cma-1939.514": {
+   "lat": 4.65,
+   "lon": -75.75,
+   "precision": "region",
+   "fuente": "culturaMuseo «Colombia, Quimbaya or Yotoco style» -> centroide de región Quimbaya/Yotoco, eje cafetero (gazetteer, precisión region); sustituye centroide anterior [-74.2973, 4.5709].",
+   "pais": "Colombia"
+  },
+  "cma-1943.289": {
+   "lat": 8.3,
+   "lon": -81.5,
+   "precision": "region",
+   "fuente": "culturaMuseo «Panama, Veraguas-Chiriquí style, 10th-16th century» -> centroide de región Veraguas/Chiriquí (gazetteer, precisión region); sustituye centroide anterior [-80.7821, 8.538]."
+  },
+  "cma-1946.461": {
+   "lat": 3.95,
+   "lon": -76.55,
+   "precision": "region",
+   "fuente": "culturaMuseo «Colombia, Calima region, Yotoco style» -> centroide de región Región Calima, Valle del Cauca (gazetteer, precisión region); sustituye centroide anterior [-74.2973, 4.5709]."
+  },
+  "cma-1949.555": {
+   "lat": 19.55,
+   "lon": -99.45,
+   "precision": "region",
+   "fuente": "lugar_origen «Central Mexico» -> centroide de región México central (gazetteer, precisión region); sustituye centroide anterior [-102.5528, 23.6345]."
+  },
+  "cma-1951.155": {
+   "lat": 8.35,
+   "lon": -80.61,
+   "precision": "region",
+   "fuente": "culturaMuseo «Panama, Conte style, 5th - 10th century» -> centroide de región Sitio Conte, Coclé (gazetteer, precisión region); sustituye centroide anterior [-80.7821, 8.538]."
+  },
+  "cma-1952.459": {
+   "lat": 8.35,
+   "lon": -80.61,
+   "precision": "region",
+   "fuente": "lugar_origen «Sitio Conte, Panama» -> centroide de región Sitio Conte, Coclé (gazetteer, precisión region); sustituye centroide anterior [-80.7821, 8.538]."
+  },
+  "cma-1990.160": {
+   "lat": 7.65,
+   "lon": -80.6,
+   "precision": "region",
+   "fuente": "lugar_origen «Panama, Azuero Peninsula» -> centroide de región Península de Azuero (gazetteer, precisión region); sustituye centroide anterior [-80.7821, 8.538]."
+  },
+  "cma-2007.193": {
+   "lat": -13.2,
+   "lon": -72.4,
+   "precision": "region",
+   "fuente": "culturaMuseo «Central Andes, Wari style (600-1000)» -> centroide de región Andes centrales (gazetteer, precisión region); sustituye centroide anterior [-75.0152, -9.19]."
+  }
+ }
+}

@@ -4,6 +4,7 @@ const { getCountryFromRegion, getCoordinatesForRegion } = require('../lib/geogra
 const { normalizeCulture } = require('../lib/cultures');
 const { applyCorrections, isExcluded, EXCLUDED_INVENTORIES } = require('../lib/corrections');
 const { applyMuseumEnrichment, virtualRows, VIRTUAL_COLLECTION } = require('../lib/museum-enrichment');
+const { applyLocations } = require('../lib/locations');
 const { pickDescription } = require('../lib/descriptions');
 
 // ─── URL helpers & caché ──────────────────────────────────────────────────────
@@ -130,12 +131,13 @@ exports.inicio = (req, res) => {
   res.json({ mensaje: 'API funcionando con Base de Datos SQL Real' });
 };
 
-// Catálogo publicado = BD + enriquecimiento de museos + importaciones
-// virtuales Cleveland; correcciones curadas se aplican al final (ganan).
+// Catálogo publicado = BD + enriquecimiento de museos + ubicaciones
+// (lib/locations.js: geocodificación a región + precisión honesta) +
+// importaciones virtuales Cleveland; correcciones curadas al final (ganan).
 function withCatalog(rows, idioma = 'es', includeVirtual = true) {
-  const enriched = applyCorrections(applyMuseumEnrichment(rows));
+  const enriched = applyCorrections(applyLocations(applyMuseumEnrichment(rows)));
   if (!includeVirtual) return enriched;
-  return [...enriched, ...applyCorrections(virtualRows(idioma))];
+  return [...enriched, ...applyCorrections(applyLocations(virtualRows(idioma)))];
 }
 
 function matchesTextFilters(f, { cultura, material, region, q } = {}) {
@@ -155,7 +157,8 @@ function matchesTextFilters(f, { cultura, material, region, q } = {}) {
 // Helper para mapear una fila a objeto JSON consistente
 function mapRowToObject(f, idioma = 'es') {
   const cultura = normalizeCulture(f.estilo_cultura) || 'Desconocida';
-  const country = getCountryFromRegion(f.lugar_origen, cultura);
+  const culturaRaw = typeof f.estilo_cultura === 'string' ? f.estilo_cultura.trim() : null;
+  const country = f.pais_override || getCountryFromRegion(f.lugar_origen, cultura);
   const parsedYear = f.fecha ? CAST_YEAR_NATIVO(f.fecha) : null;
   const hasOwnCoordinates = f.lat != null && f.lon != null;
   const coordinates = hasOwnCoordinates
@@ -196,6 +199,9 @@ function mapRowToObject(f, idioma = 'es') {
     lugar_origen: f.lugar_origen || '',
     pais: country,
     estilo_cultura: cultura,
+    // Valor tal como viene de BD/museo cuando la canonicalización lo cambió
+    // (p. ej. «Cultura Maya» -> «Maya», «Aztec» -> «Mexica»); null si igual.
+    culturaOriginal: culturaRaw && culturaRaw !== cultura ? culturaRaw : null,
     fecha: f.fecha || '',
     tipo_objeto: tipoObjeto || '',
     material_tecnica: material || 'N/A',
@@ -230,6 +236,9 @@ function mapRowToObject(f, idioma = 'es') {
     licenciaMuseo: museo.licencia_museo || null,
     fuenteMetadatos: museo.fuente_metadatos || null,
     claveMuseo: museo.clave_museo || museo.numero_inventario || null,
+    // Fuente de la geocodificación a región / corrección de país, si la hay
+    // (lib/locations-data.json); null para coordenadas heredadas de BD.
+    ubicacionFuente: f.ubicacion_fuente || null,
     ubicacionPrecision
   };
 }
