@@ -42,6 +42,7 @@
 
 const db = require('../config/db');
 const { normalizeCulture } = require('../lib/cultures');
+const { correctionFor } = require('../lib/corrections');
 
 // ── Config ──────────────────────────────────────────────────────────────────
 const API_URL = 'https://commons.wikimedia.org/w/api.php';
@@ -1027,6 +1028,12 @@ async function ensureCollection(category) {
 async function saveObject(pool, coleccionId, item) {
   if (item.estilo_cultura) item.estilo_cultura = normalizeCulture(item.estilo_cultura);
   const inventario = parseInventory(item.title) || item.numero_inventario || null;
+  // Correcciones curadas (lib/corrections.js): las excluidas no se
+  // reinsertan y los campos curados no se pisan con datos de Wikidata.
+  const curated = correctionFor(inventario);
+  if (curated?.excluido) return 'unchanged';
+  if (curated?.fecha) item.fecha = curated.fecha;
+  if (curated?.estilo_cultura) item.estilo_cultura = curated.estilo_cultura;
   const client = await pool.connect();
   let inTransaction = false;
   try {

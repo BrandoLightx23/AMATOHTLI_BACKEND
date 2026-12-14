@@ -2,6 +2,7 @@
 const pool = require('../config/db');
 const { getCountryFromRegion, getCoordinatesForRegion } = require('../lib/geography');
 const { normalizeCulture } = require('../lib/cultures');
+const { applyCorrections, isExcluded, EXCLUDED_INVENTORIES } = require('../lib/corrections');
 
 // ─── URL helpers & caché ──────────────────────────────────────────────────────
 
@@ -194,12 +195,13 @@ exports.obtenerColecciones = async (req, res) => {
       SELECT c.id, COALESCE(t.nombre, c.nombre) AS nombre, c.slug, COUNT(o.id)::int AS total
       FROM colecciones c
       LEFT JOIN objetos o ON o.coleccion_id = c.id
+        AND NOT (o.numero_inventario = ANY($2::varchar[]))
       LEFT JOIN coleccion_traducciones t
         ON t.coleccion_id = c.id AND t.idioma = $1
       GROUP BY c.id, c.nombre, c.slug, t.nombre
       ORDER BY c.id
     `;
-    const { rows } = await pool.query(query, [idioma]);
+    const { rows } = await pool.query(query, [idioma, EXCLUDED_INVENTORIES]);
     res.json(rows.map(({ id, nombre, slug, total }) => ({ id, nombre, slug, total })));
   } catch (e) {
     console.error('Error al obtener las colecciones:', e);
@@ -248,7 +250,8 @@ exports.obtenerTodos = async (req, res) => {
         ON t.objeto_id = o.id AND t.idioma = $${params.length + 1}
       ${where}
     `;
-    const { rows: filas } = await pool.query(query, [...params, idioma]);
+    const { rows } = await pool.query(query, [...params, idioma]);
+    const filas = applyCorrections(rows);
 
     let filtrados = filas;
     const yMin = year_min !== undefined ? Number(year_min) : null;
@@ -297,10 +300,11 @@ exports.obtenerFiltros = async (req, res) => {
     }
     const where = hasCollectionId ? 'WHERE coleccion_id = $1' : '';
     const params = hasCollectionId ? [collectionId] : [];
-    const { rows: filas } = await pool.query(
-      `SELECT estilo_cultura, material_tecnica, lugar_origen, tipo_objeto, fecha FROM objetos ${where}`,
+    const { rows } = await pool.query(
+      `SELECT numero_inventario, estilo_cultura, material_tecnica, lugar_origen, tipo_objeto, fecha FROM objetos ${where}`,
       params
     );
+    const filas = applyCorrections(rows);
     const countBy = (key, transform = (x) => x) => {
       const map = new Map();
       for (const f of filas) {
@@ -348,7 +352,8 @@ exports.obtenerPorAnio = async (req, res) => {
       LEFT JOIN objeto_traducciones t
         ON t.objeto_id = o.id AND t.idioma = $1
     `;
-    const { rows: filas } = await pool.query(query, [idioma]);
+    const { rows } = await pool.query(query, [idioma]);
+    const filas = applyCorrections(rows);
 
     const filtrados = filas.filter(f => {
       const parsedYear = CAST_YEAR_NATIVO(f.fecha);
@@ -379,7 +384,8 @@ exports.obtenerDesconocidos = async (req, res) => {
       LEFT JOIN objeto_traducciones t
         ON t.objeto_id = o.id AND t.idioma = $1
     `;
-    const { rows: filas } = await pool.query(query, [idioma]);
+    const { rows } = await pool.query(query, [idioma]);
+    const filas = applyCorrections(rows);
 
     const filtrados = filas.filter(f => {
       return CAST_YEAR_NATIVO(f.fecha) === null;
@@ -417,7 +423,8 @@ exports.buscar = async (req, res) => {
          OR LOWER(COALESCE(o.material_tecnica, '')) LIKE LOWER($4)
     `;
     const patronBusqueda = `%${q}%`;
-    const { rows: filas } = await pool.query(query, [patronBusqueda, patronBusqueda, patronBusqueda, patronBusqueda, idioma]);
+    const { rows } = await pool.query(query, [patronBusqueda, patronBusqueda, patronBusqueda, patronBusqueda, idioma]);
+    const filas = applyCorrections(rows);
 
     const archivos = filas.map(f => mapRowToObject(f, idioma));
 
@@ -435,6 +442,7 @@ exports.wiki = async (req, res) => {
   try {
     const title = req.params.title;
     if (!title) return res.status(400).json({ message: 'Se requiere identificador/inventario' });
+    if (isExcluded(title)) return res.status(404).json({ message: 'Imagen no encontrada con el inventario provisto' });
 
     const query = `SELECT imagen_url, imagen_local, thumbnail_local FROM objetos WHERE numero_inventario = $1 OR titulo = $2 LIMIT 1`;
     const { rows: filas } = await pool.query(query, [title, title]);
@@ -630,8 +638,8 @@ exports.checkUrls = async (req, res) => {
 // ------------------------------------------------------------
 exports.regions = async (req, res) => {
   try {
-    const query = `SELECT DISTINCT lugar_origen FROM objetos WHERE lugar_origen IS NOT NULL AND lugar_origen != 'NULL'`;
-    const { rows: filas } = await pool.query(query);
+    const query = `SELECT DISTINCT lugar_origen FROM objetos WHERE lugar_origen IS NOT NULL AND lugar_origen != 'NULL' AND NOT (numero_inventario = ANY($1::varchar[]))`;
+    const { rows: filas } = await pool.query(query, [EXCLUDED_INVENTORIES]);
     const listaRegiones = filas.map(f => f.lugar_origen);
     
     res.json({ regions: listaRegiones });
