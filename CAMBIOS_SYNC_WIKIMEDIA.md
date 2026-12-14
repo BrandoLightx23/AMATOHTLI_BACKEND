@@ -122,3 +122,18 @@ node scripts/sync-commons.js --category "Category:Anne-Marie und Caspar Reinhart
 npm run audit-cultures
 npm run audit-cultures -- --culture Calima
 ```
+
+---
+
+## 10. Mejora de datos y búsqueda (2026-12-14)
+
+Catálogo final del día: **1,080 piezas en 9 colecciones** (Rietberg 680, Met 251, Cleveland amplia 34, LACMA 33, Cleveland Maya 29, Cleveland Metalurgia 25, Birmingham 12, Bern 9, Museo Chileno 7). Todo se aplicó como capas de lectura reversibles sobre la BD (ranking: correcciones curadas > fuente del museo > Wikidata/Commons), respetadas por la resincronización de Commons; los scripts de materialización en BD son opcionales y no se han corrido.
+
+- **Auditoría Byte:** catálogo propio 1,064 vs Byte 752; traslape exacto 699; neto nuevo 53 (38 Cleveland + 15 Museo Chileno).
+- **Correcciones verificadas** (`lib/corrections.js`, `b1e5d3f`): Valdivia 2025.614/616 a 2300–2000 a.C., taza Kuba 2025.336 excluida de forma reversible, casos T-076 y 26 fechas recuperadas con etiqueta del museo.
+- **APIs de museos** (`lib/museum-enrichment.js`, `f4b75b7`, `1ca1c4c`): Cleveland CC0 (73/74 existentes enriquecidas + 34 importadas en colección id 44) y Met (248/255). Rietberg no tiene API pública; Commons/Wikidata es la ruta oficial. Campos nuevos: `fechaInicio/Fin`, `culturaMuseo`, `descripcionMuseo`, `procedencia`, `wikidataQid`, `imagenesAlternas`, `ubicacionPrecision`, entre otros.
+- **Descripciones** (`lib/descriptions.js`, `fe92dac`): se dejó de generar la descripción templada que repetía metadatos; 105 piezas con descripción sustantiva, 992 solo metadatos.
+- **Ubicaciones y culturas** (`lib/locations.js`): culturas 161→125 valores canónicos (`culturaOriginal` expuesto); precisión honesta registrada 10 / región 347 / país 705 / sin ubicación 35, sin inventar sitios exactos.
+- **Duplicados** (`lib/duplicates.js`): 18 grupos fusionados con segundas fotos en `imagenesAlternas`, 2 fotos de sala del Met excluidas, foto de dos figurines dividida (1955.374 + 1945.31).
+- **Museos manuales** (`lib/manual-museums.js`): LACMA 15/33 y Birmingham 11/12 desde fichas oficiales; Museo Chileno 7 importadas (colección id 45, crédito «MCHAP + código», fotos Commons CC BY-SA), quipu 0780 y coatí 2077 confirmados por cotejo visual.
+- **Búsqueda** (`lib/search.js`, `617ac2c`): `/buscar` indexa metadatos (título, cultura, material, inventario, colección, origen, fecha, créditos) sin acentos y con tokens AND.
