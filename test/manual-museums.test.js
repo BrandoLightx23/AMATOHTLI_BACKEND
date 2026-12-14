@@ -24,7 +24,7 @@ test('applyManualMuseums aplica campos sin mutar la fila original', () => {
 });
 
 test('importaciones MCHAP: 5 piezas con código y crédito MCHAP', () => {
-  assert.equal(IMPORTS.length, 5);
+  assert.equal(IMPORTS.length, 7);
   assert.equal(VIRTUAL_COLLECTION.id, 45);
   for (const row of IMPORTS) {
     assert.match(row.numero_inventario, /^MCHAP \d{4}$/);
@@ -37,7 +37,7 @@ test('importaciones MCHAP: 5 piezas con código y crédito MCHAP', () => {
 test('virtual rows ES/EN y guardas de sync', () => {
   const es = manualVirtualRows('es');
   const en = manualVirtualRows('en');
-  assert.equal(es.length, 5);
+  assert.equal(es.length, 7);
   assert.equal(es[0].coleccion_nombre, es[0].coleccion_nombre_es);
   assert.notEqual(en[0].translated_fields.titulo, '');
   assert.ok(isManualImportedAccession('MCHAP 1640'));
