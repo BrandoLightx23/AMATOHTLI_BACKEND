@@ -44,6 +44,9 @@ const COLLECTION_LANGUAGE_HINTS = {
   'pre-columbian-art-in-the-metropolitan-museum-of-art': {
     default: 'en',
   },
+  'cleveland-museum-of-art': {
+    default: 'en',
+  },
   'pre-columbian-art-in-the-historisches-museum-bern': {
     default: 'it',
     fields: { material_tecnica: 'en' },

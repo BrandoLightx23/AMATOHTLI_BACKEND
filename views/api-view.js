@@ -3,6 +3,7 @@ const pool = require('../config/db');
 const { getCountryFromRegion, getCoordinatesForRegion } = require('../lib/geography');
 const { normalizeCulture } = require('../lib/cultures');
 const { applyCorrections, isExcluded, EXCLUDED_INVENTORIES } = require('../lib/corrections');
+const { applyMuseumEnrichment, virtualRows, VIRTUAL_COLLECTION } = require('../lib/museum-enrichment');
 
 // ─── URL helpers & caché ──────────────────────────────────────────────────────
 
@@ -128,14 +129,40 @@ exports.inicio = (req, res) => {
   res.json({ mensaje: 'API funcionando con Base de Datos SQL Real' });
 };
 
+// Catálogo publicado = BD + enriquecimiento de museos + importaciones
+// virtuales Cleveland; correcciones curadas se aplican al final (ganan).
+function withCatalog(rows, idioma = 'es', includeVirtual = true) {
+  const enriched = applyCorrections(applyMuseumEnrichment(rows));
+  if (!includeVirtual) return enriched;
+  return [...enriched, ...applyCorrections(virtualRows(idioma))];
+}
+
+function matchesTextFilters(f, { cultura, material, region, q } = {}) {
+  const low = (v) => String(v || '').toLowerCase();
+  if (cultura && low(normalizeCulture(f.estilo_cultura)) !== low(normalizeCulture(cultura))) return false;
+  if (material && !low(f.material_tecnica).includes(low(material))) return false;
+  if (region && !low(f.lugar_origen).includes(low(region))) return false;
+  if (q) {
+    const needle = low(String(q).trim());
+    const haystack = [f.titulo, f.lugar_origen, f.estilo_cultura, f.material_tecnica, f.numero_inventario]
+      .map(low).join(' ');
+    if (!haystack.includes(needle)) return false;
+  }
+  return true;
+}
+
 // Helper para mapear una fila a objeto JSON consistente
 function mapRowToObject(f, idioma = 'es') {
   const cultura = normalizeCulture(f.estilo_cultura) || 'Desconocida';
   const country = getCountryFromRegion(f.lugar_origen, cultura);
   const parsedYear = f.fecha ? CAST_YEAR_NATIVO(f.fecha) : null;
-  const coordinates = (f.lat != null && f.lon != null)
+  const hasOwnCoordinates = f.lat != null && f.lon != null;
+  const coordinates = hasOwnCoordinates
     ? [Number(f.lon), Number(f.lat)]
     : getCoordinatesForRegion(f.lugar_origen, cultura);
+  const ubicacionPrecision = f.ubicacion_precision
+    || (hasOwnCoordinates ? 'region' : (coordinates ? 'pais' : null));
+  const museo = f.museum_enrichment || {};
   const translatedFields = ['en', 'es'].includes(idioma) ? f.translated_fields || {} : {};
   const localized = (field, source) =>
     typeof translatedFields[field] === 'string' ? translatedFields[field] : source;
@@ -181,7 +208,23 @@ function mapRowToObject(f, idioma = 'es') {
     coleccion_id: f.coleccion_id ?? null,
     coleccion_nombre: f.coleccion_nombre || null,
     coleccion_slug: f.coleccion_slug || null,
-    imagenAltaRes: f.imagen_url || null
+    imagenAltaRes: f.imagen_url || null,
+    // Enriquecimiento de API del museo (CC0), campos aditivos
+    fechaInicio: museo.fecha_inicio ?? null,
+    fechaFin: museo.fecha_fin ?? null,
+    fechaMuseo: museo.fecha_museo || null,
+    culturaMuseo: museo.cultura_museo || null,
+    lugarHallazgo: museo.lugar_hallazgo || null,
+    descripcionMuseo: museo.descripcion_museo || null,
+    procedencia: museo.procedencia || [],
+    citas: museo.citas || [],
+    wikidataQid: museo.wikidata_qid || null,
+    imagenMuseo: museo.imagen_museo || null,
+    imagenesAlternas: museo.imagenes_alternas || [],
+    licenciaMuseo: museo.licencia_museo || null,
+    fuenteMetadatos: museo.fuente_metadatos || null,
+    claveMuseo: museo.clave_museo || museo.numero_inventario || null,
+    ubicacionPrecision
   };
 }
 
@@ -195,14 +238,26 @@ exports.obtenerColecciones = async (req, res) => {
       SELECT c.id, COALESCE(t.nombre, c.nombre) AS nombre, c.slug, COUNT(o.id)::int AS total
       FROM colecciones c
       LEFT JOIN objetos o ON o.coleccion_id = c.id
-        AND NOT (o.numero_inventario = ANY($2::varchar[]))
+        AND (o.numero_inventario IS NULL OR NOT (o.numero_inventario = ANY($2::varchar[])))
       LEFT JOIN coleccion_traducciones t
         ON t.coleccion_id = c.id AND t.idioma = $1
       GROUP BY c.id, c.nombre, c.slug, t.nombre
       ORDER BY c.id
     `;
     const { rows } = await pool.query(query, [idioma, EXCLUDED_INVENTORIES]);
-    res.json(rows.map(({ id, nombre, slug, total }) => ({ id, nombre, slug, total })));
+    const colecciones = rows.map(({ id, nombre, slug, total }) => ({ id, nombre, slug, total }));
+    const virtual = virtualRows(idioma);
+    if (virtual.length) {
+      const existing = colecciones.find((c) => c.slug === VIRTUAL_COLLECTION.slug);
+      if (existing) existing.total += virtual.length;
+      else colecciones.push({
+        id: VIRTUAL_COLLECTION.id,
+        nombre: idioma === 'en' ? VIRTUAL_COLLECTION.nombre_en : VIRTUAL_COLLECTION.nombre_es,
+        slug: VIRTUAL_COLLECTION.slug,
+        total: virtual.length,
+      });
+    }
+    res.json(colecciones);
   } catch (e) {
     console.error('Error al obtener las colecciones:', e);
     res.status(500).json({ message: 'Error al obtener las colecciones desde SQL' });
@@ -227,15 +282,8 @@ exports.obtenerTodos = async (req, res) => {
     const params = [];
     const add = (sql, val) => { params.push(val); conditions.push(sql.replace('$?', '$' + params.length)); };
     if (hasCollectionId) add('o.coleccion_id = $?', collectionId);
-    if (cultura) add('LOWER(COALESCE(o.estilo_cultura, \'\')) = LOWER($?)', String(cultura));
-    if (material) add('LOWER(COALESCE(o.material_tecnica, \'\')) LIKE LOWER($?)', '%' + String(material) + '%');
-    if (region) add('LOWER(COALESCE(o.lugar_origen, \'\')) LIKE LOWER($?)', '%' + String(region) + '%');
-    if (q) {
-      const pat = '%' + String(q).trim() + '%';
-      params.push(pat, pat, pat, pat);
-      const n = params.length;
-      conditions.push(`(LOWER(COALESCE(o.titulo,'')) LIKE LOWER($${n-3}) OR LOWER(COALESCE(o.lugar_origen,'')) LIKE LOWER($${n-2}) OR LOWER(COALESCE(o.estilo_cultura,'')) LIKE LOWER($${n-1}) OR LOWER(COALESCE(o.material_tecnica,'')) LIKE LOWER($${n}))`);
-    }
+    // cultura/material/region/q se filtran en JS tras el enriquecimiento,
+    // para que los valores de la API del museo también sean buscables.
     const where = conditions.length ? ' WHERE ' + conditions.join(' AND ') : '';
     const query = `
       SELECT o.id, o.coleccion_id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
@@ -251,7 +299,9 @@ exports.obtenerTodos = async (req, res) => {
       ${where}
     `;
     const { rows } = await pool.query(query, [...params, idioma]);
-    const filas = applyCorrections(rows);
+    const includeVirtual = !hasCollectionId || collectionId === VIRTUAL_COLLECTION.id;
+    const filas = withCatalog(rows, idioma, includeVirtual)
+      .filter((f) => matchesTextFilters(f, { cultura, material, region, q }));
 
     let filtrados = filas;
     const yMin = year_min !== undefined ? Number(year_min) : null;
@@ -301,10 +351,11 @@ exports.obtenerFiltros = async (req, res) => {
     const where = hasCollectionId ? 'WHERE coleccion_id = $1' : '';
     const params = hasCollectionId ? [collectionId] : [];
     const { rows } = await pool.query(
-      `SELECT numero_inventario, estilo_cultura, material_tecnica, lugar_origen, tipo_objeto, fecha FROM objetos ${where}`,
+      `SELECT id, coleccion_id, numero_inventario, estilo_cultura, material_tecnica, lugar_origen, tipo_objeto, fecha FROM objetos ${where}`,
       params
     );
-    const filas = applyCorrections(rows);
+    const includeVirtual = !hasCollectionId || collectionId === VIRTUAL_COLLECTION.id;
+    const filas = withCatalog(rows, 'es', includeVirtual);
     const countBy = (key, transform = (x) => x) => {
       const map = new Map();
       for (const f of filas) {
@@ -344,16 +395,17 @@ exports.obtenerPorAnio = async (req, res) => {
 
     const idioma = req.query.idioma === 'en' ? 'en' : 'es';
     const query = `
-      SELECT o.id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
+      SELECT o.id, o.coleccion_id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
              o.tipo_objeto, o.material_tecnica, o.numero_inventario, o.dimensiones, o.creditos,
              o.otras_denominaciones, o.imagen_url, o.imagen_local, o.thumbnail_local, o.thumb_url, o.lat, o.lon,
+             o.descripcion, o.commons_title,
              t.campos AS translated_fields
       FROM objetos o
       LEFT JOIN objeto_traducciones t
         ON t.objeto_id = o.id AND t.idioma = $1
     `;
     const { rows } = await pool.query(query, [idioma]);
-    const filas = applyCorrections(rows);
+    const filas = withCatalog(rows, idioma);
 
     const filtrados = filas.filter(f => {
       const parsedYear = CAST_YEAR_NATIVO(f.fecha);
@@ -376,16 +428,17 @@ exports.obtenerDesconocidos = async (req, res) => {
   try {
     const idioma = req.query.idioma === 'en' ? 'en' : 'es';
     const query = `
-      SELECT o.id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
+      SELECT o.id, o.coleccion_id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
              o.tipo_objeto, o.material_tecnica, o.numero_inventario, o.dimensiones, o.creditos,
              o.otras_denominaciones, o.imagen_url, o.imagen_local, o.thumbnail_local, o.thumb_url, o.lat, o.lon,
+             o.descripcion, o.commons_title,
              t.campos AS translated_fields
       FROM objetos o
       LEFT JOIN objeto_traducciones t
         ON t.objeto_id = o.id AND t.idioma = $1
     `;
     const { rows } = await pool.query(query, [idioma]);
-    const filas = applyCorrections(rows);
+    const filas = withCatalog(rows, idioma);
 
     const filtrados = filas.filter(f => {
       return CAST_YEAR_NATIVO(f.fecha) === null;
@@ -410,21 +463,17 @@ exports.buscar = async (req, res) => {
 
     const idioma = req.query.idioma === 'en' ? 'en' : 'es';
     const query = `
-      SELECT o.id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
+      SELECT o.id, o.coleccion_id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
              o.tipo_objeto, o.material_tecnica, o.numero_inventario, o.dimensiones, o.creditos,
              o.otras_denominaciones, o.imagen_url, o.imagen_local, o.thumbnail_local, o.thumb_url, o.lat, o.lon,
+             o.descripcion, o.commons_title,
              t.campos AS translated_fields
       FROM objetos o
       LEFT JOIN objeto_traducciones t
-        ON t.objeto_id = o.id AND t.idioma = $5
-      WHERE LOWER(COALESCE(o.titulo, '')) LIKE LOWER($1)
-         OR LOWER(COALESCE(o.lugar_origen, '')) LIKE LOWER($2)
-         OR LOWER(COALESCE(o.estilo_cultura, '')) LIKE LOWER($3)
-         OR LOWER(COALESCE(o.material_tecnica, '')) LIKE LOWER($4)
+        ON t.objeto_id = o.id AND t.idioma = $1
     `;
-    const patronBusqueda = `%${q}%`;
-    const { rows } = await pool.query(query, [patronBusqueda, patronBusqueda, patronBusqueda, patronBusqueda, idioma]);
-    const filas = applyCorrections(rows);
+    const { rows } = await pool.query(query, [idioma]);
+    const filas = withCatalog(rows, idioma).filter((f) => matchesTextFilters(f, { q }));
 
     const archivos = filas.map(f => mapRowToObject(f, idioma));
 
@@ -444,6 +493,17 @@ exports.wiki = async (req, res) => {
     if (!title) return res.status(400).json({ message: 'Se requiere identificador/inventario' });
     if (isExcluded(title)) return res.status(404).json({ message: 'Imagen no encontrada con el inventario provisto' });
 
+    const virtual = virtualRows('es').find(
+      (row) => row.numero_inventario === title || row.titulo === title || row.titulo_en === title
+    );
+    if (virtual) {
+      return res.json({
+        url: virtual.imagen_url,
+        image: virtual.imagen_url,
+        localImage: null,
+        thumbnail: virtual.thumb_url || null,
+      });
+    }
     const query = `SELECT imagen_url, imagen_local, thumbnail_local FROM objetos WHERE numero_inventario = $1 OR titulo = $2 LIMIT 1`;
     const { rows: filas } = await pool.query(query, [title, title]);
 
@@ -638,9 +698,11 @@ exports.checkUrls = async (req, res) => {
 // ------------------------------------------------------------
 exports.regions = async (req, res) => {
   try {
-    const query = `SELECT DISTINCT lugar_origen FROM objetos WHERE lugar_origen IS NOT NULL AND lugar_origen != 'NULL' AND NOT (numero_inventario = ANY($1::varchar[]))`;
-    const { rows: filas } = await pool.query(query, [EXCLUDED_INVENTORIES]);
-    const listaRegiones = filas.map(f => f.lugar_origen);
+    const query = `SELECT id, coleccion_id, numero_inventario, lugar_origen, estilo_cultura FROM objetos WHERE lugar_origen IS NOT NULL AND lugar_origen != 'NULL'`;
+    const { rows } = await pool.query(query);
+    const listaRegiones = [...new Set(
+      withCatalog(rows, 'es').map((f) => f.lugar_origen).filter(Boolean)
+    )];
     
     res.json({ regions: listaRegiones });
   } catch (e) {

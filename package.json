@@ -15,7 +15,9 @@
     "sync-aiven": "node scripts/syncToAiven.js",
     "migrate-colecciones": "node scripts/migrate-colecciones.js",
     "sync-commons": "node scripts/sync-commons.js",
-    "audit-cultures": "node scripts/audit-cultures.js"
+    "audit-cultures": "node scripts/audit-cultures.js",
+    "enrich-museum-apis": "node scripts/enrich-museum-apis.js",
+    "migrate-museum-enrichment": "node scripts/migrate-museum-enrichment-2026-12-14.js"
   },
   "keywords": [],
   "author": "",

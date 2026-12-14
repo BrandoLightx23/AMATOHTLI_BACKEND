@@ -43,6 +43,7 @@
 const db = require('../config/db');
 const { normalizeCulture } = require('../lib/cultures');
 const { correctionFor } = require('../lib/corrections');
+const { isImportedAccession } = require('../lib/museum-enrichment');
 
 // ── Config ──────────────────────────────────────────────────────────────────
 const API_URL = 'https://commons.wikimedia.org/w/api.php';
@@ -1032,6 +1033,9 @@ async function saveObject(pool, coleccionId, item) {
   // reinsertan y los campos curados no se pisan con datos de Wikidata.
   const curated = correctionFor(inventario);
   if (curated?.excluido) return 'unchanged';
+  // Piezas Cleveland importadas vía API del museo: no duplicarlas si una
+  // categoría Commons las trae en otra colección.
+  if (isImportedAccession(inventario) && process.env.MUSEUM_IMPORTS_IN_DB !== '1') return 'unchanged';
   if (curated?.fecha) item.fecha = curated.fecha;
   if (curated?.estilo_cultura) item.estilo_cultura = curated.estilo_cultura;
   const client = await pool.connect();
