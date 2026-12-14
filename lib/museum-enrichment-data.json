@@ -112,7 +112,7 @@
    "2015.4",
    "2015.5"
   ],
-  "diff_count": 1884,
+  "diff_count": 1863,
   "conflicts": [
    {
     "id": "2807",
@@ -121,24 +121,6 @@
     "field": "fecha",
     "before": "250–900 d. C.",
     "after": "250–550 d. C.",
-    "filled_missing": false
-   },
-   {
-    "id": "2807",
-    "museum": "cleveland",
-    "key": "1950.377",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
-    "filled_missing": false
-   },
-   {
-    "id": "2809",
-    "museum": "cleveland",
-    "key": "1993.7",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
     "filled_missing": false
    },
    {
@@ -166,24 +148,6 @@
     "field": "fecha",
     "before": "250 d. C.",
     "after": "250–550 d. C.",
-    "filled_missing": false
-   },
-   {
-    "id": "2778",
-    "museum": "cleveland",
-    "key": "1950.377",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
-    "filled_missing": false
-   },
-   {
-    "id": "2792",
-    "museum": "cleveland",
-    "key": "1967.203",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
     "filled_missing": false
    },
    {
@@ -223,24 +187,6 @@
     "filled_missing": false
    },
    {
-    "id": "2802",
-    "museum": "cleveland",
-    "key": "1997.170",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
-    "filled_missing": false
-   },
-   {
-    "id": "2803",
-    "museum": "cleveland",
-    "key": "1997.60",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica",
-    "filled_missing": false
-   },
-   {
     "id": "2804",
     "museum": "cleveland",
     "key": "1990.181",
@@ -250,48 +196,12 @@
     "filled_missing": false
    },
    {
-    "id": "2805",
-    "museum": "cleveland",
-    "key": "1996.400",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
-    "filled_missing": false
-   },
-   {
-    "id": "2821",
-    "museum": "cleveland",
-    "key": "2012.32",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica",
-    "filled_missing": false
-   },
-   {
-    "id": "2822",
-    "museum": "cleveland",
-    "key": "2012.32",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica",
-    "filled_missing": false
-   },
-   {
     "id": "2823",
     "museum": "cleveland",
     "key": "2012.33",
     "field": "fecha",
     "before": "600–900 d. C.",
     "after": "600–800 d. C.",
-    "filled_missing": false
-   },
-   {
-    "id": "2823",
-    "museum": "cleveland",
-    "key": "2012.33",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica",
     "filled_missing": false
    },
    {
@@ -313,15 +223,6 @@
     "filled_missing": false
    },
    {
-    "id": "2780",
-    "museum": "cleveland",
-    "key": "1967.203",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
-    "filled_missing": false
-   },
-   {
     "id": "2781",
     "museum": "cleveland",
     "key": "1970.35",
@@ -340,15 +241,6 @@
     "filled_missing": false
    },
    {
-    "id": "2782",
-    "museum": "cleveland",
-    "key": "1972.3",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
-    "filled_missing": false
-   },
-   {
     "id": "2786",
     "museum": "cleveland",
     "key": "1993.7",
@@ -358,30 +250,12 @@
     "filled_missing": false
    },
    {
-    "id": "2786",
-    "museum": "cleveland",
-    "key": "1993.7",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
-    "filled_missing": false
-   },
-   {
     "id": "2787",
     "museum": "cleveland",
     "key": "1996.400",
     "field": "fecha",
     "before": "250 d. C.",
     "after": "250–600 d. C.",
-    "filled_missing": false
-   },
-   {
-    "id": "2787",
-    "museum": "cleveland",
-    "key": "1996.400",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
     "filled_missing": false
    },
    {
@@ -409,15 +283,6 @@
     "field": "fecha",
     "before": "250 d. C.",
     "after": "250–600 d. C.",
-    "filled_missing": false
-   },
-   {
-    "id": "2788",
-    "museum": "cleveland",
-    "key": "1997.60",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica",
     "filled_missing": false
    },
    {
@@ -610,15 +475,6 @@
     "filled_missing": false
    },
    {
-    "id": "2842",
-    "museum": "cleveland",
-    "key": "1947.290",
-    "field": "estilo_cultura",
-    "before": "Mixtec",
-    "after": "Mexica",
-    "filled_missing": false
-   },
-   {
     "id": "2843",
     "museum": "cleveland",
     "key": "2015.12",
@@ -700,30 +556,12 @@
     "filled_missing": false
    },
    {
-    "id": "2789",
-    "museum": "cleveland",
-    "key": "2012.32",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica",
-    "filled_missing": false
-   },
-   {
     "id": "2791",
     "museum": "cleveland",
     "key": "2012.32",
     "field": "fecha",
     "before": "600–900",
     "after": "600–900 d. C.",
-    "filled_missing": false
-   },
-   {
-    "id": "2791",
-    "museum": "cleveland",
-    "key": "2012.32",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica",
     "filled_missing": false
    },
    {
@@ -760,15 +598,6 @@
     "field": "fecha",
     "before": "250–900 d. C.",
     "after": "250–550 d. C.",
-    "filled_missing": false
-   },
-   {
-    "id": "2808",
-    "museum": "cleveland",
-    "key": "1972.3",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
     "filled_missing": false
    },
    {
@@ -844,15 +673,6 @@
     "filled_missing": false
    },
    {
-    "id": "2816",
-    "museum": "cleveland",
-    "key": "2012.33",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica",
-    "filled_missing": false
-   },
-   {
     "id": "2818",
     "museum": "cleveland",
     "key": "1990.173",
@@ -898,15 +718,6 @@
     "filled_missing": false
    },
    {
-    "id": "2811",
-    "museum": "cleveland",
-    "key": "1965.550",
-    "field": "estilo_cultura",
-    "before": "Maya",
-    "after": "Ica o Maya",
-    "filled_missing": false
-   },
-   {
     "id": "2812",
     "museum": "cleveland",
     "key": "1970.35",
@@ -921,7 +732,7 @@
     "key": "313385",
     "field": "fecha",
     "before": "10th–15th century",
-    "after": "siglos 10–15 d. hacia ",
+    "after": "siglos 10–15 d. C.",
     "filled_missing": false
    },
    {
@@ -939,7 +750,7 @@
     "key": "314585",
     "field": "fecha",
     "before": "10th–15th century",
-    "after": "siglos 10–15 d. hacia ",
+    "after": "siglos 10–15 d. C.",
     "filled_missing": false
    },
    {
@@ -957,7 +768,7 @@
     "key": "316717",
     "field": "fecha",
     "before": "5th–4th century B.C. (?)",
-    "after": "siglos 5–4 a. hacia (?)",
+    "after": "siglos 5–4 a. C. (?)",
     "filled_missing": false
    },
    {
@@ -966,7 +777,7 @@
     "key": "317784",
     "field": "fecha",
     "before": "12th–9th century B.C.",
-    "after": "siglos 12–9 a. hacia ",
+    "after": "siglos 12–9 a. C.",
     "filled_missing": false
    },
    {
@@ -975,7 +786,7 @@
     "key": "317889",
     "field": "fecha",
     "before": "12th–9th century B.C.",
-    "after": "siglos 12–9 a. hacia ",
+    "after": "siglos 12–9 a. C.",
     "filled_missing": false
    },
    {
@@ -1002,7 +813,7 @@
     "key": "315427",
     "field": "fecha",
     "before": "7th–10th century",
-    "after": "siglos 7–10 d. hacia ",
+    "after": "siglos 7–10 d. C.",
     "filled_missing": false
    },
    {
@@ -1011,7 +822,7 @@
     "key": "315733",
     "field": "fecha",
     "before": "12th–5th century B.C.",
-    "after": "siglos 12–5 a. hacia ",
+    "after": "siglos 12–5 a. C.",
     "filled_missing": false
    },
    {
@@ -1020,7 +831,7 @@
     "key": "314610",
     "field": "fecha",
     "before": "10th–15th century",
-    "after": "siglos 10–15 d. hacia ",
+    "after": "siglos 10–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1038,7 +849,7 @@
     "key": "312768",
     "field": "fecha",
     "before": "11th–16th century",
-    "after": "siglos 11–16 d. hacia ",
+    "after": "siglos 11–16 d. C.",
     "filled_missing": false
    },
    {
@@ -1047,7 +858,7 @@
     "key": "308217",
     "field": "fecha",
     "before": "12th–15th century",
-    "after": "siglos 12–15 d. hacia ",
+    "after": "siglos 12–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1056,7 +867,7 @@
     "key": "314897",
     "field": "fecha",
     "before": "14th–15th century",
-    "after": "siglos 14–15 d. hacia ",
+    "after": "siglos 14–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1074,7 +885,7 @@
     "key": "318955",
     "field": "fecha",
     "before": "7th–10th century",
-    "after": "siglos 7–10 d. hacia ",
+    "after": "siglos 7–10 d. C.",
     "filled_missing": false
    },
    {
@@ -1083,7 +894,7 @@
     "key": "318956",
     "field": "fecha",
     "before": "6th–11th century",
-    "after": "siglos 6–11 d. hacia ",
+    "after": "siglos 6–11 d. C.",
     "filled_missing": false
    },
    {
@@ -1092,7 +903,7 @@
     "key": "313347",
     "field": "fecha",
     "before": "12th–14th century",
-    "after": "siglos 12–14 d. hacia ",
+    "after": "siglos 12–14 d. C.",
     "filled_missing": false
    },
    {
@@ -1110,7 +921,7 @@
     "key": "313038",
     "field": "fecha",
     "before": "4th–8th century",
-    "after": "siglos 4–8 d. hacia ",
+    "after": "siglos 4–8 d. C.",
     "filled_missing": false
    },
    {
@@ -1119,7 +930,7 @@
     "key": "315766",
     "field": "fecha",
     "before": "14th–15th century",
-    "after": "siglos 14–15 d. hacia ",
+    "after": "siglos 14–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1137,7 +948,7 @@
     "key": "315765",
     "field": "fecha",
     "before": "14th–15th century",
-    "after": "siglos 14–15 d. hacia ",
+    "after": "siglos 14–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1155,7 +966,7 @@
     "key": "315764",
     "field": "fecha",
     "before": "14th–15th century",
-    "after": "siglos 14–15 d. hacia ",
+    "after": "siglos 14–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1200,7 +1011,7 @@
     "key": "318479",
     "field": "fecha",
     "before": "3rd century B.C.–A.D. 4th century",
-    "after": "siglo 3 a. hacia –siglo 4 d. hacia ",
+    "after": "siglo 3 a. C.–siglo 4 d. C.",
     "filled_missing": false
    },
    {
@@ -1209,7 +1020,7 @@
     "key": "318480",
     "field": "fecha",
     "before": "3rd century B.C.–A.D. 4th century",
-    "after": "siglo 3 a. hacia –siglo 4 d. hacia ",
+    "after": "siglo 3 a. C.–siglo 4 d. C.",
     "filled_missing": false
    },
    {
@@ -1218,7 +1029,7 @@
     "key": "318481",
     "field": "fecha",
     "before": "3rd century B.C.–A.D. 4th century",
-    "after": "siglo 3 a. hacia –siglo 4 d. hacia ",
+    "after": "siglo 3 a. C.–siglo 4 d. C.",
     "filled_missing": false
    },
    {
@@ -1227,7 +1038,7 @@
     "key": "318476",
     "field": "fecha",
     "before": "3rd century B.C.–A.D. 4th century",
-    "after": "siglo 3 a. hacia –siglo 4 d. hacia ",
+    "after": "siglo 3 a. C.–siglo 4 d. C.",
     "filled_missing": false
    },
    {
@@ -1236,7 +1047,7 @@
     "key": "315594",
     "field": "fecha",
     "before": "3rd century B.C.–A.D. 2nd century",
-    "after": "siglo 3 a. hacia –siglo 2 d. hacia ",
+    "after": "siglo 3 a. C.–siglo 2 d. C.",
     "filled_missing": false
    },
    {
@@ -1245,7 +1056,7 @@
     "key": "319547",
     "field": "fecha",
     "before": "10th–16th century",
-    "after": "siglos 10–16 d. hacia ",
+    "after": "siglos 10–16 d. C.",
     "filled_missing": false
    },
    {
@@ -1254,7 +1065,7 @@
     "key": "312591",
     "field": "fecha",
     "before": "7th–9th century",
-    "after": "siglos 7–9 d. hacia ",
+    "after": "siglos 7–9 d. C.",
     "filled_missing": false
    },
    {
@@ -1263,7 +1074,7 @@
     "key": "313046",
     "field": "fecha",
     "before": "11th–16th century",
-    "after": "siglos 11–16 d. hacia ",
+    "after": "siglos 11–16 d. C.",
     "filled_missing": false
    },
    {
@@ -1308,7 +1119,7 @@
     "key": "313329",
     "field": "fecha",
     "before": "4th–8th century",
-    "after": "siglos 4–8 d. hacia ",
+    "after": "siglos 4–8 d. C.",
     "filled_missing": false
    },
    {
@@ -1326,7 +1137,7 @@
     "key": "313017",
     "field": "fecha",
     "before": "5th–12th century",
-    "after": "siglos 5–12 d. hacia ",
+    "after": "siglos 5–12 d. C.",
     "filled_missing": false
    },
    {
@@ -1335,7 +1146,7 @@
     "key": "317288",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -1344,7 +1155,7 @@
     "key": "317289",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -1353,7 +1164,7 @@
     "key": "317368",
     "field": "fecha",
     "before": "10th–4th century B.C.",
-    "after": "siglos 10–4 a. hacia ",
+    "after": "siglos 10–4 a. C.",
     "filled_missing": false
    },
    {
@@ -1362,7 +1173,7 @@
     "key": "503796",
     "field": "fecha",
     "before": "2nd–5th century",
-    "after": "siglos 2–5 d. hacia ",
+    "after": "siglos 2–5 d. C.",
     "filled_missing": false
    },
    {
@@ -1380,7 +1191,7 @@
     "key": "314036",
     "field": "fecha",
     "before": "10th century",
-    "after": "siglo 10 d. hacia ",
+    "after": "siglo 10 d. C.",
     "filled_missing": false
    },
    {
@@ -1389,7 +1200,7 @@
     "key": "309977",
     "field": "fecha",
     "before": "10th–16th century",
-    "after": "siglos 10–16 d. hacia ",
+    "after": "siglos 10–16 d. C.",
     "filled_missing": false
    },
    {
@@ -1407,7 +1218,7 @@
     "key": "315642",
     "field": "fecha",
     "before": "4th–7th century",
-    "after": "siglos 4–7 d. hacia ",
+    "after": "siglos 4–7 d. C.",
     "filled_missing": false
    },
    {
@@ -1425,7 +1236,7 @@
     "key": "316956",
     "field": "fecha",
     "before": "10th–14th century",
-    "after": "siglos 10–14 d. hacia ",
+    "after": "siglos 10–14 d. C.",
     "filled_missing": false
    },
    {
@@ -1434,7 +1245,7 @@
     "key": "316957",
     "field": "fecha",
     "before": "10th–14th century",
-    "after": "siglos 10–14 d. hacia ",
+    "after": "siglos 10–14 d. C.",
     "filled_missing": false
    },
    {
@@ -1443,7 +1254,7 @@
     "key": "316959",
     "field": "fecha",
     "before": "10th–14th century",
-    "after": "siglos 10–14 d. hacia ",
+    "after": "siglos 10–14 d. C.",
     "filled_missing": false
    },
    {
@@ -1452,7 +1263,7 @@
     "key": "316960",
     "field": "fecha",
     "before": "10th–14th century",
-    "after": "siglos 10–14 d. hacia ",
+    "after": "siglos 10–14 d. C.",
     "filled_missing": false
    },
    {
@@ -1461,7 +1272,7 @@
     "key": "316958",
     "field": "fecha",
     "before": "10th–14th century",
-    "after": "siglos 10–14 d. hacia ",
+    "after": "siglos 10–14 d. C.",
     "filled_missing": false
    },
    {
@@ -1470,7 +1281,7 @@
     "key": "317296",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -1479,7 +1290,7 @@
     "key": "317299",
     "field": "fecha",
     "before": "10th–4th century B.C.",
-    "after": "siglos 10–4 a. hacia ",
+    "after": "siglos 10–4 a. C.",
     "filled_missing": false
    },
    {
@@ -1488,7 +1299,7 @@
     "key": "313012",
     "field": "fecha",
     "before": "5th–12th century",
-    "after": "siglos 5–12 d. hacia ",
+    "after": "siglos 5–12 d. C.",
     "filled_missing": false
    },
    {
@@ -1506,7 +1317,7 @@
     "key": "319131",
     "field": "fecha",
     "before": "mid-19th century",
-    "after": "mid-siglo 19 d. hacia ",
+    "after": "mid-siglo 19 d. C.",
     "filled_missing": false
    },
    {
@@ -1524,7 +1335,7 @@
     "key": "314176",
     "field": "fecha",
     "before": "6th–11th century",
-    "after": "siglos 6–11 d. hacia ",
+    "after": "siglos 6–11 d. C.",
     "filled_missing": false
    },
    {
@@ -1542,7 +1353,7 @@
     "key": "313069",
     "field": "fecha",
     "before": "2nd century B.C.–A.D. 3rd century",
-    "after": "siglo 2 a. hacia –siglo 3 d. hacia ",
+    "after": "siglo 2 a. C.–siglo 3 d. C.",
     "filled_missing": false
    },
    {
@@ -1551,7 +1362,7 @@
     "key": "317312",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -1560,7 +1371,7 @@
     "key": "313325",
     "field": "fecha",
     "before": "7th–9th century",
-    "after": "siglos 7–9 d. hacia ",
+    "after": "siglos 7–9 d. C.",
     "filled_missing": false
    },
    {
@@ -1578,7 +1389,7 @@
     "key": "312649",
     "field": "fecha",
     "before": "4th–8th century",
-    "after": "siglos 4–8 d. hacia ",
+    "after": "siglos 4–8 d. C.",
     "filled_missing": false
    },
    {
@@ -1587,7 +1398,7 @@
     "key": "310546",
     "field": "fecha",
     "before": "10th–11th century",
-    "after": "siglos 10–11 d. hacia ",
+    "after": "siglos 10–11 d. C.",
     "filled_missing": false
    },
    {
@@ -1596,7 +1407,7 @@
     "key": "313091",
     "field": "fecha",
     "before": "10th–11th century",
-    "after": "siglos 10–11 d. hacia ",
+    "after": "siglos 10–11 d. C.",
     "filled_missing": false
    },
    {
@@ -1614,7 +1425,7 @@
     "key": "312692",
     "field": "fecha",
     "before": "4th–8th century",
-    "after": "siglos 4–8 d. hacia ",
+    "after": "siglos 4–8 d. C.",
     "filled_missing": false
    },
    {
@@ -1623,7 +1434,7 @@
     "key": "317313",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -1650,7 +1461,7 @@
     "key": "309557",
     "field": "fecha",
     "before": "4th–7th century",
-    "after": "siglos 4–7 d. hacia ",
+    "after": "siglos 4–7 d. C.",
     "filled_missing": false
    },
    {
@@ -1659,7 +1470,7 @@
     "key": "317557",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -1668,7 +1479,7 @@
     "key": "310683",
     "field": "fecha",
     "before": "2nd century B.C.–A.D. 3rd century",
-    "after": "siglo 2 a. hacia –siglo 3 d. hacia ",
+    "after": "siglo 2 a. C.–siglo 3 d. C.",
     "filled_missing": false
    },
    {
@@ -1677,7 +1488,7 @@
     "key": "310685",
     "field": "fecha",
     "before": "3rd century B.C.–A.D. 2nd century",
-    "after": "siglo 3 a. hacia –siglo 2 d. hacia ",
+    "after": "siglo 3 a. C.–siglo 2 d. C.",
     "filled_missing": false
    },
    {
@@ -1704,7 +1515,7 @@
     "key": "312611",
     "field": "fecha",
     "before": "12th–15th century",
-    "after": "siglos 12–15 d. hacia ",
+    "after": "siglos 12–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1713,7 +1524,7 @@
     "key": "310587",
     "field": "fecha",
     "before": "10th century",
-    "after": "siglo 10 d. hacia ",
+    "after": "siglo 10 d. C.",
     "filled_missing": false
    },
    {
@@ -1758,7 +1569,7 @@
     "key": "312590",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1767,7 +1578,7 @@
     "key": "316645",
     "field": "fecha",
     "before": "5th–6th century",
-    "after": "siglos 5–6 d. hacia ",
+    "after": "siglos 5–6 d. C.",
     "filled_missing": false
    },
    {
@@ -1776,7 +1587,7 @@
     "key": "307773",
     "field": "fecha",
     "before": "10th–13th century",
-    "after": "siglos 10–13 d. hacia ",
+    "after": "siglos 10–13 d. C.",
     "filled_missing": false
    },
    {
@@ -1812,7 +1623,7 @@
     "key": "312746",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -1839,7 +1650,7 @@
     "key": "320631",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1857,7 +1668,7 @@
     "key": "314512",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1875,7 +1686,7 @@
     "key": "313136",
     "field": "fecha",
     "before": "1st century B.C.–A.D. 4th century",
-    "after": "siglo 1 a. hacia –siglo 4 d. hacia ",
+    "after": "siglo 1 a. C.–siglo 4 d. C.",
     "filled_missing": false
    },
    {
@@ -1884,7 +1695,7 @@
     "key": "313081",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1893,7 +1704,7 @@
     "key": "314511",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1911,7 +1722,7 @@
     "key": "314513",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1929,7 +1740,7 @@
     "key": "314315",
     "field": "fecha",
     "before": "10th–15th century",
-    "after": "siglos 10–15 d. hacia ",
+    "after": "siglos 10–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1956,7 +1767,7 @@
     "key": "314586",
     "field": "fecha",
     "before": "10th–15th century",
-    "after": "siglos 10–15 d. hacia ",
+    "after": "siglos 10–15 d. C.",
     "filled_missing": false
    },
    {
@@ -1974,7 +1785,7 @@
     "key": "316420",
     "field": "fecha",
     "before": "3rd–7th century",
-    "after": "siglos 3–7 d. hacia ",
+    "after": "siglos 3–7 d. C.",
     "filled_missing": false
    },
    {
@@ -2001,7 +1812,7 @@
     "key": "317413",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2010,7 +1821,7 @@
     "key": "317414",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2019,7 +1830,7 @@
     "key": "317415",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2028,7 +1839,7 @@
     "key": "317416",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2037,7 +1848,7 @@
     "key": "317417",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2055,7 +1866,7 @@
     "key": "317418",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2073,7 +1884,7 @@
     "key": "317419",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2091,7 +1902,7 @@
     "key": "317420",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2109,7 +1920,7 @@
     "key": "317421",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2127,7 +1938,7 @@
     "key": "317422",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2145,7 +1956,7 @@
     "key": "317423",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2154,7 +1965,7 @@
     "key": "317113",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2163,7 +1974,7 @@
     "key": "312153",
     "field": "fecha",
     "before": "10th century",
-    "after": "siglo 10 d. hacia ",
+    "after": "siglo 10 d. C.",
     "filled_missing": false
    },
    {
@@ -2199,7 +2010,7 @@
     "key": "313369",
     "field": "fecha",
     "before": "5th–6th century",
-    "after": "siglos 5–6 d. hacia ",
+    "after": "siglos 5–6 d. C.",
     "filled_missing": false
    },
    {
@@ -2208,7 +2019,7 @@
     "key": "316446",
     "field": "fecha",
     "before": "8th–12th century",
-    "after": "siglos 8–12 d. hacia ",
+    "after": "siglos 8–12 d. C.",
     "filled_missing": false
    },
    {
@@ -2226,7 +2037,7 @@
     "key": "316821",
     "field": "fecha",
     "before": "7th–2nd century B.C.",
-    "after": "siglos 7–2 a. hacia ",
+    "after": "siglos 7–2 a. C.",
     "filled_missing": false
    },
    {
@@ -2235,7 +2046,7 @@
     "key": "307741",
     "field": "fecha",
     "before": "10th–15th century",
-    "after": "siglos 10–15 d. hacia ",
+    "after": "siglos 10–15 d. C.",
     "filled_missing": false
    },
    {
@@ -2244,7 +2055,7 @@
     "key": "314952",
     "field": "fecha",
     "before": "1st–5th century",
-    "after": "siglos 1–5 d. hacia ",
+    "after": "siglos 1–5 d. C.",
     "filled_missing": false
    },
    {
@@ -2271,7 +2082,7 @@
     "key": "315730",
     "field": "fecha",
     "before": "14th–15th century (?)",
-    "after": "siglos 14–15 d. hacia (?)",
+    "after": "siglos 14–15 d. C.(?)",
     "filled_missing": false
    },
    {
@@ -2289,7 +2100,7 @@
     "key": "316984",
     "field": "fecha",
     "before": "4th–8th century",
-    "after": "siglos 4–8 d. hacia ",
+    "after": "siglos 4–8 d. C.",
     "filled_missing": false
    },
    {
@@ -2298,7 +2109,7 @@
     "key": "314625",
     "field": "fecha",
     "before": "7th–9th century",
-    "after": "siglos 7–9 d. hacia ",
+    "after": "siglos 7–9 d. C.",
     "filled_missing": false
    },
    {
@@ -2307,7 +2118,7 @@
     "key": "316979",
     "field": "fecha",
     "before": "5th–9th century",
-    "after": "siglos 5–9 d. hacia ",
+    "after": "siglos 5–9 d. C.",
     "filled_missing": false
    },
    {
@@ -2316,7 +2127,7 @@
     "key": "316980",
     "field": "fecha",
     "before": "7th–9th century",
-    "after": "siglos 7–9 d. hacia ",
+    "after": "siglos 7–9 d. C.",
     "filled_missing": false
    },
    {
@@ -2325,7 +2136,7 @@
     "key": "316981",
     "field": "fecha",
     "before": "7th–9th century",
-    "after": "siglos 7–9 d. hacia ",
+    "after": "siglos 7–9 d. C.",
     "filled_missing": false
    },
    {
@@ -2334,7 +2145,7 @@
     "key": "316982",
     "field": "fecha",
     "before": "7th–9th century",
-    "after": "siglos 7–9 d. hacia ",
+    "after": "siglos 7–9 d. C.",
     "filled_missing": false
    },
    {
@@ -2343,7 +2154,7 @@
     "key": "316983",
     "field": "fecha",
     "before": "4th–8th century",
-    "after": "siglos 4–8 d. hacia ",
+    "after": "siglos 4–8 d. C.",
     "filled_missing": false
    },
    {
@@ -2352,7 +2163,7 @@
     "key": "316986",
     "field": "fecha",
     "before": "10th–12th century",
-    "after": "siglos 10–12 d. hacia ",
+    "after": "siglos 10–12 d. C.",
     "filled_missing": false
    },
    {
@@ -2361,7 +2172,7 @@
     "key": "316987",
     "field": "fecha",
     "before": "7th–9th century",
-    "after": "siglos 7–9 d. hacia ",
+    "after": "siglos 7–9 d. C.",
     "filled_missing": false
    },
    {
@@ -2370,7 +2181,7 @@
     "key": "318771",
     "field": "fecha",
     "before": "12th–16th century",
-    "after": "siglos 12–16 d. hacia ",
+    "after": "siglos 12–16 d. C.",
     "filled_missing": false
    },
    {
@@ -2379,7 +2190,7 @@
     "key": "307750",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -2388,7 +2199,7 @@
     "key": "307751",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -2406,7 +2217,7 @@
     "key": "307753",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -2424,7 +2235,7 @@
     "key": "312800",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -2451,7 +2262,7 @@
     "key": "317569",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2469,7 +2280,7 @@
     "key": "310474",
     "field": "fecha",
     "before": "7th–9th century",
-    "after": "siglos 7–9 d. hacia ",
+    "after": "siglos 7–9 d. C.",
     "filled_missing": false
    },
    {
@@ -2487,7 +2298,7 @@
     "key": "309708",
     "field": "fecha",
     "before": "4th–6th century",
-    "after": "siglos 4–6 d. hacia ",
+    "after": "siglos 4–6 d. C.",
     "filled_missing": false
    },
    {
@@ -2496,7 +2307,7 @@
     "key": "313331",
     "field": "fecha",
     "before": "13th–14th century",
-    "after": "siglos 13–14 d. hacia ",
+    "after": "siglos 13–14 d. C.",
     "filled_missing": false
    },
    {
@@ -2514,7 +2325,7 @@
     "key": "312816",
     "field": "fecha",
     "before": "6th–9th century",
-    "after": "siglos 6–9 d. hacia ",
+    "after": "siglos 6–9 d. C.",
     "filled_missing": false
    },
    {
@@ -2523,7 +2334,7 @@
     "key": "307648",
     "field": "fecha",
     "before": "12th–early 16th century",
-    "after": "12th–early siglo 16 d. hacia ",
+    "after": "12th–early siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2541,7 +2352,7 @@
     "key": "316185",
     "field": "fecha",
     "before": "6th–2nd century B.C.",
-    "after": "siglos 6–2 a. hacia ",
+    "after": "siglos 6–2 a. C.",
     "filled_missing": false
    },
    {
@@ -2559,7 +2370,7 @@
     "key": "316643",
     "field": "fecha",
     "before": "2nd–4th century",
-    "after": "siglos 2–4 d. hacia ",
+    "after": "siglos 2–4 d. C.",
     "filled_missing": false
    },
    {
@@ -2568,7 +2379,7 @@
     "key": "312783",
     "field": "fecha",
     "before": "6th–9th century",
-    "after": "siglos 6–9 d. hacia ",
+    "after": "siglos 6–9 d. C.",
     "filled_missing": false
    },
    {
@@ -2577,7 +2388,7 @@
     "key": "309268",
     "field": "fecha",
     "before": "8th–mid-16th century",
-    "after": "8th–mid-siglo 16 d. hacia ",
+    "after": "8th–mid-siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2595,7 +2406,7 @@
     "key": "318769",
     "field": "fecha",
     "before": "12th–early 16th century",
-    "after": "12th–early siglo 16 d. hacia ",
+    "after": "12th–early siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2604,7 +2415,7 @@
     "key": "313338",
     "field": "fecha",
     "before": "5th–12th century",
-    "after": "siglos 5–12 d. hacia ",
+    "after": "siglos 5–12 d. C.",
     "filled_missing": false
    },
    {
@@ -2613,7 +2424,7 @@
     "key": "318529",
     "field": "fecha",
     "before": "15th–early 16th century (?)",
-    "after": "15th–early siglo 16 d. hacia ",
+    "after": "15th–early siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2667,7 +2478,7 @@
     "key": "312910",
     "field": "fecha",
     "before": "13th–14th century",
-    "after": "siglos 13–14 d. hacia ",
+    "after": "siglos 13–14 d. C.",
     "filled_missing": false
    },
    {
@@ -2676,7 +2487,7 @@
     "key": "313266",
     "field": "fecha",
     "before": "12th–9th century B.C.",
-    "after": "siglos 12–9 a. hacia ",
+    "after": "siglos 12–9 a. C.",
     "filled_missing": false
    },
    {
@@ -2694,7 +2505,7 @@
     "key": "317783",
     "field": "fecha",
     "before": "12th–9th century B.C.",
-    "after": "siglos 12–9 a. hacia ",
+    "after": "siglos 12–9 a. C.",
     "filled_missing": false
    },
    {
@@ -2703,7 +2514,7 @@
     "key": "312736",
     "field": "fecha",
     "before": "3rd–7th century",
-    "after": "siglos 3–7 d. hacia ",
+    "after": "siglos 3–7 d. C.",
     "filled_missing": false
    },
    {
@@ -2712,7 +2523,7 @@
     "key": "312907",
     "field": "fecha",
     "before": "13th–14th century",
-    "after": "siglos 13–14 d. hacia ",
+    "after": "siglos 13–14 d. C.",
     "filled_missing": false
    },
    {
@@ -2721,7 +2532,7 @@
     "key": "312908",
     "field": "fecha",
     "before": "13th–14th century",
-    "after": "siglos 13–14 d. hacia ",
+    "after": "siglos 13–14 d. C.",
     "filled_missing": false
    },
    {
@@ -2730,7 +2541,7 @@
     "key": "312909",
     "field": "fecha",
     "before": "13th–14th century",
-    "after": "siglos 13–14 d. hacia ",
+    "after": "siglos 13–14 d. C.",
     "filled_missing": false
    },
    {
@@ -2739,7 +2550,7 @@
     "key": "314592",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -2748,7 +2559,7 @@
     "key": "316445",
     "field": "fecha",
     "before": "1st–5th century",
-    "after": "siglos 1–5 d. hacia ",
+    "after": "siglos 1–5 d. C.",
     "filled_missing": false
    },
    {
@@ -2757,7 +2568,7 @@
     "key": "317707",
     "field": "fecha",
     "before": "1st–5th century",
-    "after": "siglos 1–5 d. hacia ",
+    "after": "siglos 1–5 d. C.",
     "filled_missing": false
    },
    {
@@ -2766,7 +2577,7 @@
     "key": "312817",
     "field": "fecha",
     "before": "2nd century B.C.–A.D. 3rd century",
-    "after": "siglo 2 a. hacia –siglo 3 d. hacia ",
+    "after": "siglo 2 a. C.–siglo 3 d. C.",
     "filled_missing": false
    },
    {
@@ -2775,7 +2586,7 @@
     "key": "317715",
     "field": "fecha",
     "before": "4th–8th century",
-    "after": "siglos 4–8 d. hacia ",
+    "after": "siglos 4–8 d. C.",
     "filled_missing": false
    },
    {
@@ -2784,7 +2595,7 @@
     "key": "313032",
     "field": "fecha",
     "before": "4th–8th century",
-    "after": "siglos 4–8 d. hacia ",
+    "after": "siglos 4–8 d. C.",
     "filled_missing": false
    },
    {
@@ -2793,7 +2604,7 @@
     "key": "316766",
     "field": "fecha",
     "before": "1st–5th century",
-    "after": "siglos 1–5 d. hacia ",
+    "after": "siglos 1–5 d. C.",
     "filled_missing": false
    },
    {
@@ -2802,7 +2613,7 @@
     "key": "316878",
     "field": "fecha",
     "before": "3rd–8th century",
-    "after": "siglos 3–8 d. hacia ",
+    "after": "siglos 3–8 d. C.",
     "filled_missing": false
    },
    {
@@ -2811,7 +2622,7 @@
     "key": "318521",
     "field": "fecha",
     "before": "2nd–7th century",
-    "after": "siglos 2–7 d. hacia ",
+    "after": "siglos 2–7 d. C.",
     "filled_missing": false
    },
    {
@@ -2829,7 +2640,7 @@
     "key": "307738",
     "field": "fecha",
     "before": "10th–13th century",
-    "after": "siglos 10–13 d. hacia ",
+    "after": "siglos 10–13 d. C.",
     "filled_missing": false
    },
    {
@@ -2847,7 +2658,7 @@
     "key": "313383",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -2865,7 +2676,7 @@
     "key": "309252",
     "field": "fecha",
     "before": "1st–mid-16th century",
-    "after": "1st–mid-siglo 16 d. hacia ",
+    "after": "1st–mid-siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2883,7 +2694,7 @@
     "key": "318615",
     "field": "fecha",
     "before": "1st–mid-16th century",
-    "after": "1st–mid-siglo 16 d. hacia ",
+    "after": "1st–mid-siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2892,7 +2703,7 @@
     "key": "307487",
     "field": "fecha",
     "before": "13th–16th century",
-    "after": "siglos 13–16 d. hacia ",
+    "after": "siglos 13–16 d. C.",
     "filled_missing": false
    },
    {
@@ -2901,7 +2712,7 @@
     "key": "307488",
     "field": "fecha",
     "before": "13th–16th century",
-    "after": "siglos 13–16 d. hacia ",
+    "after": "siglos 13–16 d. C.",
     "filled_missing": false
    },
    {
@@ -2910,7 +2721,7 @@
     "key": "307501",
     "field": "fecha",
     "before": "13th–16th century",
-    "after": "siglos 13–16 d. hacia ",
+    "after": "siglos 13–16 d. C.",
     "filled_missing": false
    },
    {
@@ -2919,7 +2730,7 @@
     "key": "307594",
     "field": "fecha",
     "before": "13th–16th century",
-    "after": "siglos 13–16 d. hacia ",
+    "after": "siglos 13–16 d. C.",
     "filled_missing": false
    },
    {
@@ -2928,7 +2739,7 @@
     "key": "318214",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2955,7 +2766,7 @@
     "key": "316708",
     "field": "fecha",
     "before": "2nd century B.C.–A.D. 2nd century",
-    "after": "siglo 2 a. hacia –siglo 2 d. hacia ",
+    "after": "siglo 2 a. C.–siglo 2 d. C.",
     "filled_missing": false
    },
    {
@@ -2973,7 +2784,7 @@
     "key": "317577",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -2982,7 +2793,7 @@
     "key": "320319",
     "field": "fecha",
     "before": "10th–15th century",
-    "after": "siglos 10–15 d. hacia ",
+    "after": "siglos 10–15 d. C.",
     "filled_missing": false
    },
    {
@@ -2991,7 +2802,7 @@
     "key": "320331",
     "field": "fecha",
     "before": "14th–16th century",
-    "after": "siglos 14–16 d. hacia ",
+    "after": "siglos 14–16 d. C.",
     "filled_missing": false
    },
    {
@@ -3054,7 +2865,7 @@
     "key": "319860",
     "field": "fecha",
     "before": "7th–10th century",
-    "after": "siglos 7–10 d. hacia ",
+    "after": "siglos 7–10 d. C.",
     "filled_missing": false
    },
    {
@@ -3063,7 +2874,7 @@
     "key": "319241",
     "field": "fecha",
     "before": "7th–10th century",
-    "after": "siglos 7–10 d. hacia ",
+    "after": "siglos 7–10 d. C.",
     "filled_missing": false
    },
    {
@@ -3072,7 +2883,7 @@
     "key": "319242",
     "field": "fecha",
     "before": "7th–10th century",
-    "after": "siglos 7–10 d. hacia ",
+    "after": "siglos 7–10 d. C.",
     "filled_missing": false
    },
    {
@@ -3099,7 +2910,7 @@
     "key": "318675",
     "field": "fecha",
     "before": "7th–10th century",
-    "after": "siglos 7–10 d. hacia ",
+    "after": "siglos 7–10 d. C.",
     "filled_missing": false
    },
    {
@@ -3126,7 +2937,7 @@
     "key": "317647",
     "field": "fecha",
     "before": "10th–12th century",
-    "after": "siglos 10–12 d. hacia ",
+    "after": "siglos 10–12 d. C.",
     "filled_missing": false
    },
    {
@@ -3135,7 +2946,7 @@
     "key": "314837",
     "field": "fecha",
     "before": "2nd century B.C.–A.D. 3rd century",
-    "after": "siglo 2 a. hacia –siglo 3 d. hacia ",
+    "after": "siglo 2 a. C.–siglo 3 d. C.",
     "filled_missing": false
    },
    {
@@ -3144,7 +2955,7 @@
     "key": "317827",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -3162,7 +2973,7 @@
     "key": "312666",
     "field": "fecha",
     "before": "10th–13th century",
-    "after": "siglos 10–13 d. hacia ",
+    "after": "siglos 10–13 d. C.",
     "filled_missing": false
    },
    {
@@ -3180,7 +2991,7 @@
     "key": "310267",
     "field": "fecha",
     "before": "4th–10th century",
-    "after": "siglos 4–10 d. hacia ",
+    "after": "siglos 4–10 d. C.",
     "filled_missing": false
    },
    {
@@ -3225,7 +3036,7 @@
     "key": "312251",
     "field": "fecha",
     "before": "before 15th century",
-    "after": "antes de siglo 15 d. hacia ",
+    "after": "antes de siglo 15 d. C.",
     "filled_missing": false
    },
    {
@@ -3252,7 +3063,7 @@
     "key": "317283",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -3270,7 +3081,7 @@
     "key": "317636",
     "field": "fecha",
     "before": "before 16th century (?)",
-    "after": "antes de siglo 16 d. hacia (?)",
+    "after": "antes de siglo 16 d. C.(?)",
     "filled_missing": false
    },
    {
@@ -3288,7 +3099,7 @@
     "key": "307638",
     "field": "fecha",
     "before": "15th–early 16th century",
-    "after": "15th–early siglo 16 d. hacia ",
+    "after": "15th–early siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -3306,7 +3117,7 @@
     "key": "317378",
     "field": "fecha",
     "before": "2nd century B.C.–A.D. 5th century",
-    "after": "siglo 2 a. hacia –siglo 5 d. hacia ",
+    "after": "siglo 2 a. C.–siglo 5 d. C.",
     "filled_missing": false
    },
    {
@@ -3315,7 +3126,7 @@
     "key": "317464",
     "field": "fecha",
     "before": "before 16th century",
-    "after": "antes de siglo 16 d. hacia ",
+    "after": "antes de siglo 16 d. C.",
     "filled_missing": false
    },
    {
@@ -3324,7 +3135,7 @@
     "key": "313005",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -3333,7 +3144,7 @@
     "key": "317556",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -3351,7 +3162,7 @@
     "key": "314510",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -3369,7 +3180,7 @@
     "key": "317771",
     "field": "fecha",
     "before": "3rd–7th century",
-    "after": "siglos 3–7 d. hacia ",
+    "after": "siglos 3–7 d. C.",
     "filled_missing": false
    },
    {
@@ -3378,7 +3189,7 @@
     "key": "307733",
     "field": "fecha",
     "before": "5th–10th century",
-    "after": "siglos 5–10 d. hacia ",
+    "after": "siglos 5–10 d. C.",
     "filled_missing": false
    },
    {
@@ -3396,7 +3207,7 @@
     "key": "315801",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -3414,7 +3225,7 @@
     "key": "312255",
     "field": "fecha",
     "before": "1st–5th century",
-    "after": "siglos 1–5 d. hacia ",
+    "after": "siglos 1–5 d. C.",
     "filled_missing": false
    },
    {
@@ -3423,7 +3234,7 @@
     "key": "315808",
     "field": "fecha",
     "before": "9th–15th century",
-    "after": "siglos 9–15 d. hacia ",
+    "after": "siglos 9–15 d. C.",
     "filled_missing": false
    },
    {
@@ -3432,7 +3243,7 @@
     "key": "315809",
     "field": "fecha",
     "before": "9th–15th century",
-    "after": "siglos 9–15 d. hacia ",
+    "after": "siglos 9–15 d. C.",
     "filled_missing": false
    },
    {
@@ -3441,7 +3252,7 @@
     "key": "315813",
     "field": "fecha",
     "before": "9th–15th century",
-    "after": "siglos 9–15 d. hacia ",
+    "after": "siglos 9–15 d. C.",
     "filled_missing": false
    },
    {
@@ -3450,7 +3261,7 @@
     "key": "317554",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -3468,7 +3279,7 @@
     "key": "315067",
     "field": "fecha",
     "before": "1st–8th century",
-    "after": "siglos 1–8 d. hacia ",
+    "after": "siglos 1–8 d. C.",
     "filled_missing": false
    },
    {
@@ -3477,7 +3288,7 @@
     "key": "313037",
     "field": "fecha",
     "before": "4th–8th century",
-    "after": "siglos 4–8 d. hacia ",
+    "after": "siglos 4–8 d. C.",
     "filled_missing": false
    },
    {
@@ -3504,7 +3315,7 @@
     "key": "314309",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -3522,7 +3333,7 @@
     "key": "312730",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -3531,7 +3342,7 @@
     "key": "315699",
     "field": "fecha",
     "before": "12th–14th century",
-    "after": "siglos 12–14 d. hacia ",
+    "after": "siglos 12–14 d. C.",
     "filled_missing": false
    },
    {
@@ -3540,7 +3351,7 @@
     "key": "312647",
     "field": "fecha",
     "before": "15th–16th century",
-    "after": "siglos 15–16 d. hacia ",
+    "after": "siglos 15–16 d. C.",
     "filled_missing": false
    },
    {
@@ -3549,7 +3360,7 @@
     "key": "315731",
     "field": "fecha",
     "before": "10th–13th century",
-    "after": "siglos 10–13 d. hacia ",
+    "after": "siglos 10–13 d. C.",
     "filled_missing": false
    },
    {
@@ -3585,7 +3396,7 @@
     "key": "313141",
     "field": "fecha",
     "before": "11th–15th century",
-    "after": "siglos 11–15 d. hacia ",
+    "after": "siglos 11–15 d. C.",
     "filled_missing": false
    },
    {
@@ -3603,7 +3414,7 @@
     "key": "314814",
     "field": "fecha",
     "before": "13th–15th century",
-    "after": "siglos 13–15 d. hacia ",
+    "after": "siglos 13–15 d. C.",
     "filled_missing": false
    },
    {
@@ -3621,20 +3432,20 @@
     "key": "312559",
     "field": "fecha",
     "before": "5th century B.C.–A.D. 13th century",
-    "after": "siglo 5 a. hacia –siglo 13 d. hacia ",
+    "after": "siglo 5 a. C.–siglo 13 d. C.",
     "filled_missing": false
    }
   ],
   "diffs_by_field": {
    "numero_inventario": 245,
    "fecha": 312,
-   "estilo_cultura": 101,
    "lugar_origen": 296,
    "tipo_objeto": 201,
    "material_tecnica": 208,
    "dimensiones": 152,
    "creditos": 321,
-   "url_objeto": 48
+   "url_objeto": 48,
+   "estilo_cultura": 80
   },
   "filled_missing_by_field": {
    "numero_inventario": 244,
@@ -3702,7 +3513,7 @@
    "fecha_museo": "250–550 CE",
    "fecha_inicio": 250,
    "fecha_fin": 550,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -3741,7 +3552,7 @@
    "fecha_museo": "250–900 CE",
    "fecha_inicio": 250,
    "fecha_fin": 900,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -3856,7 +3667,7 @@
    "fecha_museo": "250–550 CE",
    "fecha_inicio": 250,
    "fecha_fin": 550,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -3895,7 +3706,7 @@
    "fecha_museo": "600–900",
    "fecha_inicio": 600,
    "fecha_fin": 900,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -4129,7 +3940,7 @@
    "fecha_museo": "c. 250–900 CE",
    "fecha_inicio": 250,
    "fecha_fin": 900,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -4163,7 +3974,7 @@
    "fecha_museo": "250–600 CE",
    "fecha_inicio": 250,
    "fecha_fin": 600,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mesoamerica, Maya style, Classic Period (250-900)",
    "lugar_origen": "Mesoamerica",
    "lugar_hallazgo": null,
@@ -4247,7 +4058,7 @@
    "fecha_museo": "250–600 CE",
    "fecha_inicio": 250,
    "fecha_fin": 600,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -4352,7 +4163,7 @@
    "fecha_museo": "600–900",
    "fecha_inicio": 600,
    "fecha_fin": 900,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mesoamerica, Maya, Nebaj region, Late Classic Period, 7th-10th century",
    "lugar_origen": "Mesoamerica, Nebaj region",
    "lugar_hallazgo": null,
@@ -4389,7 +4200,7 @@
    "fecha_museo": "600–900",
    "fecha_inicio": 600,
    "fecha_fin": 900,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mesoamerica, Maya, Nebaj region, Late Classic Period, 7th-10th century",
    "lugar_origen": "Mesoamerica, Nebaj region",
    "lugar_hallazgo": null,
@@ -4426,7 +4237,7 @@
    "fecha_museo": "600–800",
    "fecha_inicio": 600,
    "fecha_fin": 800,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mesoamerica, Maya, probably Jaina Island, Late Classical period, 7th-9th century",
    "lugar_origen": "Mesoamerica, probably Jaina Island",
    "lugar_hallazgo": null,
@@ -4537,7 +4348,7 @@
    "fecha_museo": "600–900",
    "fecha_inicio": 600,
    "fecha_fin": 900,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -4617,7 +4428,7 @@
    "fecha_museo": "250–550 CE",
    "fecha_inicio": 250,
    "fecha_fin": 550,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -4650,7 +4461,7 @@
    "fecha_museo": "250–900 CE",
    "fecha_inicio": 250,
    "fecha_fin": 900,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -4681,7 +4492,7 @@
    "fecha_museo": "250–600 CE",
    "fecha_inicio": 250,
    "fecha_fin": 600,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -4772,7 +4583,7 @@
    "fecha_museo": "250–600 CE",
    "fecha_inicio": 250,
    "fecha_fin": 600,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mesoamerica, Maya style, Classic Period (250-900)",
    "lugar_origen": "Mesoamerica",
    "lugar_hallazgo": null,
@@ -5567,7 +5378,7 @@
    "fecha_museo": "c. 1200–1519",
    "fecha_inicio": 1200,
    "fecha_fin": 1519,
-   "estilo_cultura": "Mexica",
+   "estilo_cultura": "Mixtec",
    "cultura_museo": "Mexican, Oaxaca, Mixtec style",
    "lugar_origen": "Oaxaca",
    "lugar_hallazgo": null,
@@ -5936,7 +5747,7 @@
    "fecha_museo": "600–900",
    "fecha_inicio": 600,
    "fecha_fin": 900,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mesoamerica, Maya, Nebaj region, Late Classic Period, 7th-10th century",
    "lugar_origen": "Mesoamerica, Nebaj region",
    "lugar_hallazgo": null,
@@ -5973,7 +5784,7 @@
    "fecha_museo": "600–900",
    "fecha_inicio": 600,
    "fecha_fin": 900,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mesoamerica, Maya, Nebaj region, Late Classic Period, 7th-10th century",
    "lugar_origen": "Mesoamerica, Nebaj region",
    "lugar_hallazgo": null,
@@ -6236,7 +6047,7 @@
    "fecha_museo": "250–550 CE",
    "fecha_inicio": 250,
    "fecha_fin": 550,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -6449,7 +6260,7 @@
    "fecha_museo": "600–800",
    "fecha_inicio": 600,
    "fecha_fin": 800,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mesoamerica, Maya, probably Jaina Island, Late Classical period, 7th-9th century",
    "lugar_origen": "Mesoamerica, probably Jaina Island",
    "lugar_hallazgo": null,
@@ -6576,7 +6387,7 @@
    "fecha_museo": "600–900",
    "fecha_inicio": 600,
    "fecha_fin": 900,
-   "estilo_cultura": "Ica o Maya",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mexico or Central America, Maya",
    "lugar_origen": "Mexico or Central America",
    "lugar_hallazgo": null,
@@ -6673,7 +6484,7 @@
   "2888": {
    "numero_inventario": "1979.206.1210",
    "titulo_museo": "Axe",
-   "fecha": "siglos 10–15 d. hacia ",
+   "fecha": "siglos 10–15 d. C.",
    "fecha_museo": "10th–15th century",
    "fecha_inicio": 900,
    "fecha_fin": 1500,
@@ -6705,7 +6516,7 @@
   "2889": {
    "numero_inventario": "1982.486.1",
    "titulo_museo": "Axe, Human Form",
-   "fecha": "siglos 10–15 d. hacia ",
+   "fecha": "siglos 10–15 d. C.",
    "fecha_museo": "10th–15th century",
    "fecha_inicio": 900,
    "fecha_fin": 1500,
@@ -6739,7 +6550,7 @@
   "2923": {
    "numero_inventario": "1992.60.5",
    "titulo_museo": "Bowl",
-   "fecha": "siglos 5–4 a. hacia (?)",
+   "fecha": "siglos 5–4 a. C. (?)",
    "fecha_museo": "5th–4th century BCE (?)",
    "fecha_inicio": -500,
    "fecha_fin": -300,
@@ -6775,7 +6586,7 @@
   "3045": {
    "numero_inventario": "1996.73.2",
    "titulo_museo": "Mask",
-   "fecha": "siglos 12–9 a. hacia ",
+   "fecha": "siglos 12–9 a. C.",
    "fecha_museo": "12th–9th century BCE",
    "fecha_inicio": -1200,
    "fecha_fin": -800,
@@ -6807,7 +6618,7 @@
   "3046": {
    "numero_inventario": "1998.384",
    "titulo_museo": "Mask",
-   "fecha": "siglos 12–9 a. hacia ",
+   "fecha": "siglos 12–9 a. C.",
    "fecha_museo": "12th–9th century BCE",
    "fecha_inicio": -1200,
    "fecha_fin": -800,
@@ -6909,7 +6720,7 @@
   "2886": {
    "numero_inventario": "1987.394.578",
    "titulo_museo": "Aquilla, Warrior (?)",
-   "fecha": "siglos 7–10 d. hacia ",
+   "fecha": "siglos 7–10 d. C.",
    "fecha_museo": "7th–10th century",
    "fecha_inicio": 600,
    "fecha_fin": 1000,
@@ -6941,7 +6752,7 @@
   "2887": {
    "numero_inventario": "1989.314.28",
    "titulo_museo": "Axe Head",
-   "fecha": "siglos 12–5 a. hacia ",
+   "fecha": "siglos 12–5 a. C.",
    "fecha_museo": "12th–5th century BCE",
    "fecha_inicio": -1200,
    "fecha_fin": -400,
@@ -6975,7 +6786,7 @@
   "2890": {
    "numero_inventario": "1983.447.1",
    "titulo_museo": "Axe, Zoomorphic Form",
-   "fecha": "siglos 10–15 d. hacia ",
+   "fecha": "siglos 10–15 d. C.",
    "fecha_museo": "10th–15th century",
    "fecha_inicio": 900,
    "fecha_fin": 1500,
@@ -7007,7 +6818,7 @@
   "2891": {
    "numero_inventario": "1979.206.572",
    "titulo_museo": "Badger Vessel",
-   "fecha": "siglos 11–16 d. hacia ",
+   "fecha": "siglos 11–16 d. C.",
    "fecha_museo": "11th–16th century",
    "fecha_inicio": 1000,
    "fecha_fin": 1600,
@@ -7039,7 +6850,7 @@
   "2892": {
    "numero_inventario": "44.94",
    "titulo_museo": "Bag",
-   "fecha": "siglos 12–15 d. hacia ",
+   "fecha": "siglos 12–15 d. C.",
    "fecha_museo": "12th–15th century",
    "fecha_inicio": 1100,
    "fecha_fin": 1500,
@@ -7073,7 +6884,7 @@
   "2893": {
    "numero_inventario": "1987.394.659",
    "titulo_museo": "Bag with Shell Beads",
-   "fecha": "siglos 14–15 d. hacia ",
+   "fecha": "siglos 14–15 d. C.",
    "fecha_museo": "14th–15th century",
    "fecha_inicio": 1300,
    "fecha_fin": 1500,
@@ -7107,7 +6918,7 @@
   "2894": {
    "numero_inventario": "2002.138",
    "titulo_museo": "Basket Bowl",
-   "fecha": "siglos 7–10 d. hacia ",
+   "fecha": "siglos 7–10 d. C.",
    "fecha_museo": "7th–10th century",
    "fecha_inicio": 575,
    "fecha_fin": 1025,
@@ -7142,7 +6953,7 @@
   "2895": {
    "numero_inventario": "2002.139",
    "titulo_museo": "Basket",
-   "fecha": "siglos 6–11 d. hacia ",
+   "fecha": "siglos 6–11 d. C.",
    "fecha_museo": "6th–11th century",
    "fecha_inicio": 475,
    "fecha_fin": 1125,
@@ -7177,7 +6988,7 @@
   "2896": {
    "numero_inventario": "1979.206.1155",
    "titulo_museo": "Bat-Nosed Figure Pendant",
-   "fecha": "siglos 12–14 d. hacia ",
+   "fecha": "siglos 12–14 d. C.",
    "fecha_museo": "12th–14th century",
    "fecha_inicio": 1100,
    "fecha_fin": 1400,
@@ -7209,7 +7020,7 @@
   "2897": {
    "numero_inventario": "1979.206.861",
    "titulo_museo": "Bead with Faces",
-   "fecha": "siglos 4–8 d. hacia ",
+   "fecha": "siglos 4–8 d. C.",
    "fecha_museo": "4th–8th century",
    "fecha_inicio": 300,
    "fecha_fin": 800,
@@ -7241,7 +7052,7 @@
   "2898": {
    "numero_inventario": "1987.394.686",
    "titulo_museo": "Beaded Bag",
-   "fecha": "siglos 14–15 d. hacia ",
+   "fecha": "siglos 14–15 d. C.",
    "fecha_museo": "14th–15th century",
    "fecha_inicio": 1300,
    "fecha_fin": 1500,
@@ -7275,7 +7086,7 @@
   "2899": {
    "numero_inventario": "1987.394.685",
    "titulo_museo": "Beaded Pillow",
-   "fecha": "siglos 14–15 d. hacia ",
+   "fecha": "siglos 14–15 d. C.",
    "fecha_museo": "14th–15th century",
    "fecha_inicio": 1300,
    "fecha_fin": 1500,
@@ -7310,7 +7121,7 @@
   "2900": {
    "numero_inventario": "1987.394.684",
    "titulo_museo": "Beaded Wrist Ornament",
-   "fecha": "siglos 14–15 d. hacia ",
+   "fecha": "siglos 14–15 d. C.",
    "fecha_museo": "14th–15th century",
    "fecha_inicio": 1300,
    "fecha_fin": 1500,
@@ -7416,7 +7227,7 @@
   "2903": {
    "numero_inventario": "2014.244.23",
    "titulo_museo": "Bed Figure",
-   "fecha": "siglo 3 a. hacia –siglo 4 d. hacia ",
+   "fecha": "siglo 3 a. C.–siglo 4 d. C.",
    "fecha_museo": "3rd century BCE–4th century CE",
    "fecha_inicio": -299,
    "fecha_fin": 400,
@@ -7450,7 +7261,7 @@
   "2904": {
    "numero_inventario": "2014.244.24",
    "titulo_museo": "Bed Figure",
-   "fecha": "siglo 3 a. hacia –siglo 4 d. hacia ",
+   "fecha": "siglo 3 a. C.–siglo 4 d. C.",
    "fecha_museo": "3rd century BCE–4th century CE",
    "fecha_inicio": -300,
    "fecha_fin": 400,
@@ -7485,7 +7296,7 @@
   "2905": {
    "numero_inventario": "2014.244.25",
    "titulo_museo": "Bed Figure",
-   "fecha": "siglo 3 a. hacia –siglo 4 d. hacia ",
+   "fecha": "siglo 3 a. C.–siglo 4 d. C.",
    "fecha_museo": "3rd century BCE–4th century CE",
    "fecha_inicio": -299,
    "fecha_fin": 400,
@@ -7521,7 +7332,7 @@
   "2906": {
    "numero_inventario": "2014.244.20",
    "titulo_museo": "Bed Figure",
-   "fecha": "siglo 3 a. hacia –siglo 4 d. hacia ",
+   "fecha": "siglo 3 a. C.–siglo 4 d. C.",
    "fecha_museo": "3rd century BCE–4th century CE",
    "fecha_inicio": -299,
    "fecha_fin": 400,
@@ -7555,7 +7366,7 @@
   "2907": {
    "numero_inventario": "1987.394.519",
    "titulo_museo": "Bell-Shaped Copper Dangle",
-   "fecha": "siglo 3 a. hacia –siglo 2 d. hacia ",
+   "fecha": "siglo 3 a. C.–siglo 2 d. C.",
    "fecha_museo": "3rd century BCE–2nd century CE",
    "fecha_inicio": -300,
    "fecha_fin": 200,
@@ -7590,7 +7401,7 @@
   "2908": {
    "numero_inventario": "2004.549",
    "titulo_museo": "Bird Finial",
-   "fecha": "siglos 10–16 d. hacia ",
+   "fecha": "siglos 10–16 d. C.",
    "fecha_museo": "10th–16th century",
    "fecha_inicio": 875,
    "fecha_fin": 1625,
@@ -7625,7 +7436,7 @@
   "2909": {
    "numero_inventario": "1979.206.369",
    "titulo_museo": "Bird Head Hacha",
-   "fecha": "siglos 7–9 d. hacia ",
+   "fecha": "siglos 7–9 d. C.",
    "fecha_museo": "7th–9th century",
    "fecha_inicio": 600,
    "fecha_fin": 900,
@@ -7660,7 +7471,7 @@
   "2910": {
    "numero_inventario": "1979.206.869",
    "titulo_museo": "Bird Ornament",
-   "fecha": "siglos 11–16 d. hacia ",
+   "fecha": "siglos 11–16 d. C.",
    "fecha_museo": "11th–16th century",
    "fecha_inicio": 1000,
    "fecha_fin": 1600,
@@ -7796,7 +7607,7 @@
   "2914": {
    "numero_inventario": "1979.206.1137",
    "titulo_museo": "Bird Pendant",
-   "fecha": "siglos 4–8 d. hacia ",
+   "fecha": "siglos 4–8 d. C.",
    "fecha_museo": "4th–8th century",
    "fecha_inicio": 300,
    "fecha_fin": 800,
@@ -7862,7 +7673,7 @@
   "2916": {
    "numero_inventario": "1979.206.840",
    "titulo_museo": "Bird-celt Pendant",
-   "fecha": "siglos 5–12 d. hacia ",
+   "fecha": "siglos 5–12 d. C.",
    "fecha_museo": "5th–12th century",
    "fecha_inicio": 400,
    "fecha_fin": 1200,
@@ -7894,7 +7705,7 @@
   "2917": {
    "numero_inventario": "1994.35.432",
    "titulo_museo": "Blade",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -7926,7 +7737,7 @@
   "2918": {
    "numero_inventario": "1994.35.433",
    "titulo_museo": "Blade",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -7958,7 +7769,7 @@
   "2919": {
    "numero_inventario": "1994.35.518",
    "titulo_museo": "Boat Ornament",
-   "fecha": "siglos 10–4 a. hacia ",
+   "fecha": "siglos 10–4 a. C.",
    "fecha_museo": "10th–4th century BCE",
    "fecha_inicio": -1000,
    "fecha_fin": -300,
@@ -7990,7 +7801,7 @@
   "2920": {
    "numero_inventario": "2004.284",
    "titulo_museo": "Bone Trumpet",
-   "fecha": "siglos 2–5 d. hacia ",
+   "fecha": "siglos 2–5 d. C.",
    "fecha_museo": "2nd–5th century",
    "fecha_inicio": 100,
    "fecha_fin": 500,
@@ -8026,7 +7837,7 @@
   "2921": {
    "numero_inventario": "1979.410",
    "titulo_museo": "Bow Drill",
-   "fecha": "siglo 10 d. hacia ",
+   "fecha": "siglo 10 d. C.",
    "fecha_museo": "10th century",
    "fecha_inicio": 900,
    "fecha_fin": 1000,
@@ -8060,7 +7871,7 @@
   "2922": {
    "numero_inventario": "1974.271.53",
    "titulo_museo": "Bowl (?)",
-   "fecha": "siglos 10–16 d. hacia ",
+   "fecha": "siglos 10–16 d. C.",
    "fecha_museo": "10th–16th century",
    "fecha_inicio": 900,
    "fecha_fin": 1600,
@@ -8092,7 +7903,7 @@
   "2924": {
    "numero_inventario": "1987.394.593",
    "titulo_museo": "Box Ornament",
-   "fecha": "siglos 4–7 d. hacia ",
+   "fecha": "siglos 4–7 d. C.",
    "fecha_museo": "4th–7th century",
    "fecha_inicio": 300,
    "fecha_fin": 700,
@@ -8160,7 +7971,7 @@
   "2926": {
    "numero_inventario": "1994.35.131",
    "titulo_museo": "Cap",
-   "fecha": "siglos 10–14 d. hacia ",
+   "fecha": "siglos 10–14 d. C.",
    "fecha_museo": "10th–14th century",
    "fecha_inicio": 900,
    "fecha_fin": 1400,
@@ -8195,7 +8006,7 @@
   "2927": {
    "numero_inventario": "1994.35.132",
    "titulo_museo": "Cap",
-   "fecha": "siglos 10–14 d. hacia ",
+   "fecha": "siglos 10–14 d. C.",
    "fecha_museo": "10th–14th century",
    "fecha_inicio": 900,
    "fecha_fin": 1400,
@@ -8230,7 +8041,7 @@
   "2928": {
    "numero_inventario": "1994.35.134",
    "titulo_museo": "Cap",
-   "fecha": "siglos 10–14 d. hacia ",
+   "fecha": "siglos 10–14 d. C.",
    "fecha_museo": "10th–14th century",
    "fecha_inicio": 900,
    "fecha_fin": 1400,
@@ -8266,7 +8077,7 @@
   "2929": {
    "numero_inventario": "1994.35.135",
    "titulo_museo": "Cap",
-   "fecha": "siglos 10–14 d. hacia ",
+   "fecha": "siglos 10–14 d. C.",
    "fecha_museo": "10th–14th century",
    "fecha_inicio": 900,
    "fecha_fin": 1400,
@@ -8301,7 +8112,7 @@
   "2930": {
    "numero_inventario": "1994.35.133",
    "titulo_museo": "Cap with Feathers",
-   "fecha": "siglos 10–14 d. hacia ",
+   "fecha": "siglos 10–14 d. C.",
    "fecha_museo": "10th–14th century",
    "fecha_inicio": 900,
    "fecha_fin": 1400,
@@ -8336,7 +8147,7 @@
   "2931": {
    "numero_inventario": "1994.35.440",
    "titulo_museo": "Celt",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -8368,7 +8179,7 @@
   "2932": {
    "numero_inventario": "1994.35.443",
    "titulo_museo": "Celt",
-   "fecha": "siglos 10–4 a. hacia ",
+   "fecha": "siglos 10–4 a. C.",
    "fecha_museo": "10th–4th century BCE",
    "fecha_inicio": -1000,
    "fecha_fin": -300,
@@ -8400,7 +8211,7 @@
   "2933": {
    "numero_inventario": "1979.206.835",
    "titulo_museo": "Celt Pendant",
-   "fecha": "siglos 5–12 d. hacia ",
+   "fecha": "siglos 5–12 d. C.",
    "fecha_museo": "5th–12th century",
    "fecha_inicio": 400,
    "fecha_fin": 1200,
@@ -8468,7 +8279,7 @@
   "2945": {
    "numero_inventario": "2011.154.100",
    "titulo_museo": "Chair Seat",
-   "fecha": "mid-siglo 19 d. hacia ",
+   "fecha": "mid-siglo 19 d. C.",
    "fecha_museo": "mid-19th century",
    "fecha_inicio": 1830,
    "fecha_fin": 1870,
@@ -8503,7 +8314,7 @@
   "2935": {
    "numero_inventario": "1980.34.31",
    "titulo_museo": "Ceramic Staff with Profile Figure",
-   "fecha": "siglos 6–11 d. hacia ",
+   "fecha": "siglos 6–11 d. C.",
    "fecha_museo": "6th–11th century",
    "fecha_inicio": 500,
    "fecha_fin": 1100,
@@ -8537,7 +8348,7 @@
   "2936": {
    "numero_inventario": "1979.206.1205",
    "titulo_museo": "Ceremonial Axe",
-   "fecha": "siglo 2 a. hacia –siglo 3 d. hacia ",
+   "fecha": "siglo 2 a. C.–siglo 3 d. C.",
    "fecha_museo": "2nd century BCE–3rd century CE",
    "fecha_inicio": -200,
    "fecha_fin": 300,
@@ -8569,7 +8380,7 @@
   "2937": {
    "numero_inventario": "1994.35.456",
    "titulo_museo": "Ceremonial Axe",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -8601,7 +8412,7 @@
   "2938": {
    "numero_inventario": "1979.206.1132",
    "titulo_museo": "Ceremonial Handle (?)",
-   "fecha": "siglos 7–9 d. hacia ",
+   "fecha": "siglos 7–9 d. C.",
    "fecha_museo": "7th–9th century",
    "fecha_inicio": 600,
    "fecha_fin": 900,
@@ -8635,7 +8446,7 @@
   "2939": {
    "numero_inventario": "1979.206.482",
    "titulo_museo": "Ceremonial Metate",
-   "fecha": "siglos 4–8 d. hacia ",
+   "fecha": "siglos 4–8 d. C.",
    "fecha_museo": "4th–8th century",
    "fecha_inicio": 300,
    "fecha_fin": 800,
@@ -8669,7 +8480,7 @@
   "2940": {
    "numero_inventario": "1979.206.429",
    "titulo_museo": "Ceremonial Metate",
-   "fecha": "siglos 4–8 d. hacia ",
+   "fecha": "siglos 4–8 d. C.",
    "fecha_museo": "4th–8th century",
    "fecha_inicio": 300,
    "fecha_fin": 800,
@@ -8704,7 +8515,7 @@
   "2941": {
    "numero_inventario": "1978.412.94",
    "titulo_museo": "Ceremonial Metate",
-   "fecha": "siglos 10–11 d. hacia ",
+   "fecha": "siglos 10–11 d. C.",
    "fecha_museo": "10th–11th century",
    "fecha_inicio": 900,
    "fecha_fin": 1100,
@@ -8738,7 +8549,7 @@
   "2942": {
    "numero_inventario": "1979.206.887",
    "titulo_museo": "Ceremonial Metate",
-   "fecha": "siglos 10–11 d. hacia ",
+   "fecha": "siglos 10–11 d. C.",
    "fecha_museo": "10th–11th century",
    "fecha_inicio": 900,
    "fecha_fin": 1100,
@@ -8772,7 +8583,7 @@
   "2943": {
    "numero_inventario": "1979.206.482",
    "titulo_museo": "Ceremonial Metate",
-   "fecha": "siglos 4–8 d. hacia ",
+   "fecha": "siglos 4–8 d. C.",
    "fecha_museo": "4th–8th century",
    "fecha_inicio": 300,
    "fecha_fin": 800,
@@ -8806,7 +8617,7 @@
   "2944": {
    "numero_inventario": "1994.35.457",
    "titulo_museo": "Ceremonial Stone Axe",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -8875,7 +8686,7 @@
   "2947": {
    "numero_inventario": "69.237",
    "titulo_museo": "Closed Yoke",
-   "fecha": "siglos 4–7 d. hacia ",
+   "fecha": "siglos 4–7 d. C.",
    "fecha_museo": "4th–7th century",
    "fecha_inicio": 300,
    "fecha_fin": 700,
@@ -8912,7 +8723,7 @@
   "2948": {
    "numero_inventario": "1994.35.724",
    "titulo_museo": "Club",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -8944,7 +8755,7 @@
   "2949": {
    "numero_inventario": "1978.412.239",
    "titulo_museo": "Coatimundi Pendant",
-   "fecha": "siglo 2 a. hacia –siglo 3 d. hacia ",
+   "fecha": "siglo 2 a. C.–siglo 3 d. C.",
    "fecha_museo": "2nd century BCE–3rd century CE",
    "fecha_inicio": -200,
    "fecha_fin": 300,
@@ -8978,7 +8789,7 @@
   "2950": {
    "numero_inventario": "1978.412.241",
    "titulo_museo": "Coatimundi Pendant",
-   "fecha": "siglo 3 a. hacia –siglo 2 d. hacia ",
+   "fecha": "siglo 3 a. C.–siglo 2 d. C.",
    "fecha_museo": "3rd century BCE–2nd century CE",
    "fecha_inicio": -300,
    "fecha_fin": 200,
@@ -9076,7 +8887,7 @@
   "2953": {
    "numero_inventario": "1979.206.389-.390",
    "titulo_museo": "Cradle Frame Pieces (?)",
-   "fecha": "siglos 12–15 d. hacia ",
+   "fecha": "siglos 12–15 d. C.",
    "fecha_museo": "12th–15th century",
    "fecha_inicio": 1100,
    "fecha_fin": 1500,
@@ -9108,7 +8919,7 @@
   "2954": {
    "numero_inventario": "1978.412.135",
    "titulo_museo": "Dart Socket",
-   "fecha": "siglo 10 d. hacia ",
+   "fecha": "siglo 10 d. C.",
    "fecha_museo": "10th century",
    "fecha_inicio": 900,
    "fecha_fin": 1000,
@@ -9251,7 +9062,7 @@
   "2958": {
    "numero_inventario": "1979.206.368",
    "titulo_museo": "Deity Head",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -9283,7 +9094,7 @@
   "2959": {
    "numero_inventario": "1991.362.2",
    "titulo_museo": "Deity Head Pendant",
-   "fecha": "siglos 5–6 d. hacia ",
+   "fecha": "siglos 5–6 d. C.",
    "fecha_museo": "5th–6th century",
    "fecha_inicio": 400,
    "fecha_fin": 600,
@@ -9317,7 +9128,7 @@
   "2960": {
    "numero_inventario": "00.5.1439",
    "titulo_museo": "Deity Vessel",
-   "fecha": "siglos 10–13 d. hacia ",
+   "fecha": "siglos 10–13 d. C.",
    "fecha_museo": "10th–13th century",
    "fecha_inicio": 900,
    "fecha_fin": 1300,
@@ -9455,7 +9266,7 @@
   "2965": {
    "numero_inventario": "1979.206.537",
    "titulo_museo": "Face Mask",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -9551,7 +9362,7 @@
   "2968": {
    "numero_inventario": "2010.177",
    "titulo_museo": "Figure Pendant",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1175,
    "fecha_fin": 1525,
@@ -9587,7 +9398,7 @@
   "2969": {
    "numero_inventario": "1982.48.6",
    "titulo_museo": "Figure",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -9621,7 +9432,7 @@
   "2970": {
    "numero_inventario": "1979.206.938",
    "titulo_museo": "Figure",
-   "fecha": "siglo 1 a. hacia –siglo 4 d. hacia ",
+   "fecha": "siglo 1 a. C.–siglo 4 d. C.",
    "fecha_museo": "1st century BCE–4th century CE",
    "fecha_inicio": -100,
    "fecha_fin": 400,
@@ -9653,7 +9464,7 @@
   "2971": {
    "numero_inventario": "1979.206.877",
    "titulo_museo": "Figure Pendant",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -9685,7 +9496,7 @@
   "2972": {
    "numero_inventario": "1982.48.5",
    "titulo_museo": "Figure Pendant",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -9719,7 +9530,7 @@
   "2973": {
    "numero_inventario": "1982.48.7",
    "titulo_museo": "Figure Pendant",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -9754,7 +9565,7 @@
   "2974": {
    "numero_inventario": "1983.544.4",
    "titulo_museo": "Figure Pendant",
-   "fecha": "siglos 10–15 d. hacia ",
+   "fecha": "siglos 10–15 d. C.",
    "fecha_museo": "10th–15th century",
    "fecha_inicio": 900,
    "fecha_fin": 1500,
@@ -9823,7 +9634,7 @@
   "2976": {
    "numero_inventario": "1982.486.2",
    "titulo_museo": "Figure Pestle",
-   "fecha": "siglos 10–15 d. hacia ",
+   "fecha": "siglos 10–15 d. C.",
    "fecha_museo": "10th–15th century",
    "fecha_inicio": 900,
    "fecha_fin": 1500,
@@ -9857,7 +9668,7 @@
   "2977": {
    "numero_inventario": "1991.419.51",
    "titulo_museo": "Figure Whistle",
-   "fecha": "siglos 3–7 d. hacia ",
+   "fecha": "siglos 3–7 d. C.",
    "fecha_museo": "3rd–7th century",
    "fecha_inicio": 200,
    "fecha_fin": 700,
@@ -9960,7 +9771,7 @@
   "2980": {
    "numero_inventario": "1994.35.564",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -9992,7 +9803,7 @@
   "2981": {
    "numero_inventario": "1994.35.565",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -10024,7 +9835,7 @@
   "2982": {
    "numero_inventario": "1994.35.566",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -10056,7 +9867,7 @@
   "2983": {
    "numero_inventario": "1994.35.567",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -10088,7 +9899,7 @@
   "2984": {
    "numero_inventario": "1994.35.568",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -10120,7 +9931,7 @@
   "2985": {
    "numero_inventario": "1994.35.569",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -10152,7 +9963,7 @@
   "2986": {
    "numero_inventario": "1994.35.570",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -10184,7 +9995,7 @@
   "2987": {
    "numero_inventario": "1994.35.571",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -10216,7 +10027,7 @@
   "2988": {
    "numero_inventario": "1994.35.572",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -10248,7 +10059,7 @@
   "2989": {
    "numero_inventario": "1994.35.573",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -10280,7 +10091,7 @@
   "2990": {
    "numero_inventario": "1994.35.574",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -10312,7 +10123,7 @@
   "2991": {
    "numero_inventario": "1994.35.575",
    "titulo_museo": "Finger Grip",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -10344,7 +10155,7 @@
   "2992": {
    "numero_inventario": "1979.8.2",
    "titulo_museo": "Finial",
-   "fecha": "siglo 10 d. hacia ",
+   "fecha": "siglo 10 d. C.",
    "fecha_museo": "10th century",
    "fecha_inicio": 900,
    "fecha_fin": 1000,
@@ -10445,7 +10256,7 @@
   "2995": {
    "numero_inventario": "1979.206.1179",
    "titulo_museo": "Flat Stamp",
-   "fecha": "siglos 5–6 d. hacia ",
+   "fecha": "siglos 5–6 d. C.",
    "fecha_museo": "5th–6th century",
    "fecha_inicio": 400,
    "fecha_fin": 600,
@@ -10479,7 +10290,7 @@
   "2996": {
    "numero_inventario": "1991.436.4",
    "titulo_museo": "Flat Stamp",
-   "fecha": "siglos 8–12 d. hacia ",
+   "fecha": "siglos 8–12 d. C.",
    "fecha_museo": "8th–12th century",
    "fecha_inicio": 700,
    "fecha_fin": 1200,
@@ -10511,7 +10322,7 @@
   "2997": {
    "numero_inventario": "1993.458.7",
    "titulo_museo": "Flat Stamp",
-   "fecha": "siglos 7–2 a. hacia ",
+   "fecha": "siglos 7–2 a. C.",
    "fecha_museo": "7th–2nd century BCE",
    "fecha_inicio": -700,
    "fecha_fin": -100,
@@ -10545,7 +10356,7 @@
   "2998": {
    "numero_inventario": "00.5.1158",
    "titulo_museo": "Flat stamp with geometric lines",
-   "fecha": "siglos 10–15 d. hacia ",
+   "fecha": "siglos 10–15 d. C.",
    "fecha_museo": "10th–15th century",
    "fecha_inicio": 900,
    "fecha_fin": 1500,
@@ -10577,7 +10388,7 @@
   "2999": {
    "numero_inventario": "1986.200",
    "titulo_museo": "Flying Panel Metate",
-   "fecha": "siglos 1–5 d. hacia ",
+   "fecha": "siglos 1–5 d. C.",
    "fecha_museo": "1st–5th century",
    "fecha_inicio": 100,
    "fecha_fin": 500,
@@ -10643,7 +10454,7 @@
   "3001": {
    "numero_inventario": "1989.314.25",
    "titulo_museo": "Footed Vessel",
-   "fecha": "siglos 14–15 d. hacia (?)",
+   "fecha": "siglos 14–15 d. C.(?)",
    "fecha_museo": "14th–15th century (?)",
    "fecha_inicio": 1300,
    "fecha_fin": 1500,
@@ -10675,7 +10486,7 @@
   "3002": {
    "numero_inventario": "1994.35.164",
    "titulo_museo": "Four-Cornered Hat",
-   "fecha": "siglos 4–8 d. hacia ",
+   "fecha": "siglos 4–8 d. C.",
    "fecha_museo": "4th–8th century",
    "fecha_inicio": 300,
    "fecha_fin": 800,
@@ -10710,7 +10521,7 @@
   "3003": {
    "numero_inventario": "1983.497.8",
    "titulo_museo": "Four-Cornered Hat",
-   "fecha": "siglos 7–9 d. hacia ",
+   "fecha": "siglos 7–9 d. C.",
    "fecha_museo": "7th–9th century",
    "fecha_inicio": 600,
    "fecha_fin": 900,
@@ -10746,7 +10557,7 @@
   "3004": {
    "numero_inventario": "1994.35.159",
    "titulo_museo": "Four-Cornered Hat",
-   "fecha": "siglos 5–9 d. hacia ",
+   "fecha": "siglos 5–9 d. C.",
    "fecha_museo": "5th–9th century",
    "fecha_inicio": 400,
    "fecha_fin": 900,
@@ -10781,7 +10592,7 @@
   "3005": {
    "numero_inventario": "1994.35.160",
    "titulo_museo": "Four-Cornered Hat",
-   "fecha": "siglos 7–9 d. hacia ",
+   "fecha": "siglos 7–9 d. C.",
    "fecha_museo": "7th–9th century",
    "fecha_inicio": 600,
    "fecha_fin": 900,
@@ -10815,7 +10626,7 @@
   "3006": {
    "numero_inventario": "1994.35.161",
    "titulo_museo": "Four-Cornered Hat",
-   "fecha": "siglos 7–9 d. hacia ",
+   "fecha": "siglos 7–9 d. C.",
    "fecha_museo": "7th–9th century",
    "fecha_inicio": 600,
    "fecha_fin": 900,
@@ -10850,7 +10661,7 @@
   "3007": {
    "numero_inventario": "1994.35.162",
    "titulo_museo": "Four-Cornered Hat",
-   "fecha": "siglos 7–9 d. hacia ",
+   "fecha": "siglos 7–9 d. C.",
    "fecha_museo": "7th–9th century",
    "fecha_inicio": 700,
    "fecha_fin": 900,
@@ -10885,7 +10696,7 @@
   "3008": {
    "numero_inventario": "1994.35.163",
    "titulo_museo": "Four-Cornered Hat",
-   "fecha": "siglos 4–8 d. hacia ",
+   "fecha": "siglos 4–8 d. C.",
    "fecha_museo": "4th–8th century",
    "fecha_inicio": 300,
    "fecha_fin": 800,
@@ -10920,7 +10731,7 @@
   "3009": {
    "numero_inventario": "1994.35.166",
    "titulo_museo": "Four-Cornered Hat",
-   "fecha": "siglos 10–12 d. hacia ",
+   "fecha": "siglos 10–12 d. C.",
    "fecha_museo": "10th–12th century",
    "fecha_inicio": 900,
    "fecha_fin": 1200,
@@ -10955,7 +10766,7 @@
   "3010": {
    "numero_inventario": "1994.35.167",
    "titulo_museo": "Four-Cornered Hat",
-   "fecha": "siglos 7–9 d. hacia ",
+   "fecha": "siglos 7–9 d. C.",
    "fecha_museo": "7th–9th century",
    "fecha_inicio": 600,
    "fecha_fin": 900,
@@ -10990,7 +10801,7 @@
   "3011": {
    "numero_inventario": "2001.489",
    "titulo_museo": "Bag with fringe",
-   "fecha": "siglos 12–16 d. hacia ",
+   "fecha": "siglos 12–16 d. C.",
    "fecha_museo": "12th–16th century",
    "fecha_inicio": 1075,
    "fecha_fin": 1625,
@@ -11024,7 +10835,7 @@
   "3012": {
    "numero_inventario": "00.5.1238",
    "titulo_museo": "Frog",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -11056,7 +10867,7 @@
   "3013": {
    "numero_inventario": "00.5.1239",
    "titulo_museo": "Frog",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -11088,7 +10899,7 @@
   "3014": {
    "numero_inventario": "00.5.1242",
    "titulo_museo": "Frog",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -11160,7 +10971,7 @@
   "3016": {
    "numero_inventario": "1979.206.605a",
    "titulo_museo": "Funerary Mask",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -11262,7 +11073,7 @@
   "3019": {
    "numero_inventario": "1994.35.736",
    "titulo_museo": "Gadrooned Onyx Vessel",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -11294,7 +11105,7 @@
   "3020": {
    "numero_inventario": "1979.206.482",
    "titulo_museo": "Ceremonial Metate",
-   "fecha": "siglos 4–8 d. hacia ",
+   "fecha": "siglos 4–8 d. C.",
    "fecha_museo": "4th–8th century",
    "fecha_inicio": 300,
    "fecha_fin": 800,
@@ -11328,7 +11139,7 @@
   "3021": {
    "numero_inventario": "1978.412.18",
    "titulo_museo": "Hacha",
-   "fecha": "siglos 7–9 d. hacia ",
+   "fecha": "siglos 7–9 d. C.",
    "fecha_museo": "7th–9th century",
    "fecha_inicio": 600,
    "fecha_fin": 900,
@@ -11394,7 +11205,7 @@
   "3023": {
    "numero_inventario": "1970.45.75",
    "titulo_museo": "Harpoon Head",
-   "fecha": "siglos 4–6 d. hacia ",
+   "fecha": "siglos 4–6 d. C.",
    "fecha_museo": "4th–6th century",
    "fecha_inicio": 300,
    "fecha_fin": 600,
@@ -11426,7 +11237,7 @@
   "3024": {
    "numero_inventario": "1979.206.1139",
    "titulo_museo": "Head from a Figure",
-   "fecha": "siglos 13–14 d. hacia ",
+   "fecha": "siglos 13–14 d. C.",
    "fecha_museo": "13th–14th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1400,
@@ -11494,7 +11305,7 @@
   "3026": {
    "numero_inventario": "1979.206.620",
    "titulo_museo": "Head Lime Container",
-   "fecha": "siglos 6–9 d. hacia ",
+   "fecha": "siglos 6–9 d. C.",
    "fecha_museo": "6th–9th century",
    "fecha_inicio": 500,
    "fecha_fin": 900,
@@ -11529,7 +11340,7 @@
   "3027": {
    "numero_inventario": "00.5.58",
    "titulo_museo": "Head",
-   "fecha": "12th–early siglo 16 d. hacia ",
+   "fecha": "12th–early siglo 16 d. C.",
    "fecha_museo": "12th–early 16th century",
    "fecha_inicio": 1100,
    "fecha_fin": 1600,
@@ -11563,7 +11374,7 @@
   "3028": {
    "numero_inventario": "1988.409.1",
    "titulo_museo": "Head",
-   "fecha": "siglos 6–2 a. hacia ",
+   "fecha": "siglos 6–2 a. C.",
    "fecha_museo": "6th–2nd century BCE",
    "fecha_inicio": -600,
    "fecha_fin": -100,
@@ -11627,7 +11438,7 @@
   "3030": {
    "numero_inventario": "1991.228.2",
    "titulo_museo": "Head",
-   "fecha": "siglos 2–4 d. hacia ",
+   "fecha": "siglos 2–4 d. C.",
    "fecha_museo": "2nd–4th century",
    "fecha_inicio": 100,
    "fecha_fin": 400,
@@ -11662,7 +11473,7 @@
   "3031": {
    "numero_inventario": "1979.206.587",
    "titulo_museo": "Head, Fragment",
-   "fecha": "siglos 6–9 d. hacia ",
+   "fecha": "siglos 6–9 d. C.",
    "fecha_museo": "6th–9th century",
    "fecha_inicio": 500,
    "fecha_fin": 900,
@@ -11694,7 +11505,7 @@
   "3032": {
    "numero_inventario": "64.228.743",
    "titulo_museo": "Incised Bone Spatula",
-   "fecha": "8th–mid-siglo 16 d. hacia ",
+   "fecha": "8th–mid-siglo 16 d. C.",
    "fecha_museo": "8th–mid-16th century",
    "fecha_inicio": 700,
    "fecha_fin": 1580,
@@ -11726,7 +11537,7 @@
   "3033": {
    "numero_inventario": "2001.487",
    "titulo_museo": "Loincloth",
-   "fecha": "12th–early siglo 16 d. hacia ",
+   "fecha": "12th–early siglo 16 d. C.",
    "fecha_museo": "12th–early 16th century",
    "fecha_inicio": 1075,
    "fecha_fin": 1550,
@@ -11758,7 +11569,7 @@
   "3034": {
    "numero_inventario": "1979.206.1146",
    "titulo_museo": "Mace Head, Bird",
-   "fecha": "siglos 5–12 d. hacia ",
+   "fecha": "siglos 5–12 d. C.",
    "fecha_museo": "5th–12th century",
    "fecha_inicio": 400,
    "fecha_fin": 1200,
@@ -11790,7 +11601,7 @@
   "3035": {
    "numero_inventario": "2000.160.25",
    "titulo_museo": "Tunic",
-   "fecha": "15th–early siglo 16 d. hacia ",
+   "fecha": "15th–early siglo 16 d. C.",
    "fecha_museo": "15th–early 16th century",
    "fecha_inicio": 1375,
    "fecha_fin": 1550,
@@ -11997,7 +11808,7 @@
   "3041": {
    "numero_inventario": "1979.206.723",
    "titulo_museo": "Mask",
-   "fecha": "siglos 13–14 d. hacia ",
+   "fecha": "siglos 13–14 d. C.",
    "fecha_museo": "13th–14th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1400,
@@ -12029,7 +11840,7 @@
   "3042": {
    "numero_inventario": "1979.206.1073",
    "titulo_museo": "Mask",
-   "fecha": "siglos 12–9 a. hacia ",
+   "fecha": "siglos 12–9 a. C.",
    "fecha_museo": "12th–9th century BCE",
    "fecha_inicio": -1200,
    "fecha_fin": -800,
@@ -12095,7 +11906,7 @@
   "3044": {
    "numero_inventario": "1996.73.1",
    "titulo_museo": "Mask",
-   "fecha": "siglos 12–9 a. hacia ",
+   "fecha": "siglos 12–9 a. C.",
    "fecha_museo": "12th–9th century BCE",
    "fecha_inicio": -1200,
    "fecha_fin": -800,
@@ -12127,7 +11938,7 @@
   "3047": {
    "numero_inventario": "1979.206.527",
    "titulo_museo": "Mask",
-   "fecha": "siglos 3–7 d. hacia ",
+   "fecha": "siglos 3–7 d. C.",
    "fecha_museo": "3rd–7th century",
    "fecha_inicio": 200,
    "fecha_fin": 700,
@@ -12161,7 +11972,7 @@
   "3048": {
    "numero_inventario": "1979.206.720",
    "titulo_museo": "Mask",
-   "fecha": "siglos 13–14 d. hacia ",
+   "fecha": "siglos 13–14 d. C.",
    "fecha_museo": "13th–14th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1400,
@@ -12193,7 +12004,7 @@
   "3049": {
    "numero_inventario": "1979.206.721",
    "titulo_museo": "Mask",
-   "fecha": "siglos 13–14 d. hacia ",
+   "fecha": "siglos 13–14 d. C.",
    "fecha_museo": "13th–14th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1400,
@@ -12225,7 +12036,7 @@
   "3050": {
    "numero_inventario": "1979.206.722",
    "titulo_museo": "Mask",
-   "fecha": "siglos 13–14 d. hacia ",
+   "fecha": "siglos 13–14 d. C.",
    "fecha_museo": "13th–14th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1400,
@@ -12257,7 +12068,7 @@
   "3051": {
    "numero_inventario": "1983.132",
    "titulo_museo": "Mask",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -12289,7 +12100,7 @@
   "3052": {
    "numero_inventario": "1991.436.3",
    "titulo_museo": "Mask",
-   "fecha": "siglos 1–5 d. hacia ",
+   "fecha": "siglos 1–5 d. C.",
    "fecha_museo": "1st–5th century",
    "fecha_inicio": 100,
    "fecha_fin": 500,
@@ -12321,7 +12132,7 @@
   "3053": {
    "numero_inventario": "1994.389.7",
    "titulo_museo": "Mask",
-   "fecha": "siglos 1–5 d. hacia ",
+   "fecha": "siglos 1–5 d. C.",
    "fecha_museo": "1st–5th century",
    "fecha_inicio": 100,
    "fecha_fin": 500,
@@ -12353,7 +12164,7 @@
   "3054": {
    "numero_inventario": "1979.206.621",
    "titulo_museo": "Masked Figure",
-   "fecha": "siglo 2 a. hacia –siglo 3 d. hacia ",
+   "fecha": "siglo 2 a. C.–siglo 3 d. C.",
    "fecha_museo": "2nd century BCE–3rd century CE",
    "fecha_inicio": -200,
    "fecha_fin": 300,
@@ -12385,7 +12196,7 @@
   "3055": {
    "numero_inventario": "1994.429",
    "titulo_museo": "Masked Figure Pendant",
-   "fecha": "siglos 4–8 d. hacia ",
+   "fecha": "siglos 4–8 d. C.",
    "fecha_museo": "4th–8th century",
    "fecha_inicio": 300,
    "fecha_fin": 800,
@@ -12419,7 +12230,7 @@
   "3056": {
    "numero_inventario": "1979.206.855",
    "titulo_museo": "Masked Figure Pendant",
-   "fecha": "siglos 4–8 d. hacia ",
+   "fecha": "siglos 4–8 d. C.",
    "fecha_museo": "4th–8th century",
    "fecha_inicio": 300,
    "fecha_fin": 800,
@@ -12453,7 +12264,7 @@
   "3059": {
    "numero_inventario": "1993.79.1",
    "titulo_museo": "Metate",
-   "fecha": "siglos 1–5 d. hacia ",
+   "fecha": "siglos 1–5 d. C.",
    "fecha_museo": "1st–5th century",
    "fecha_inicio": 1,
    "fecha_fin": 500,
@@ -12487,7 +12298,7 @@
   "3061": {
    "numero_inventario": "1994.35.53",
    "titulo_museo": "Miniature Bowl",
-   "fecha": "siglos 3–8 d. hacia ",
+   "fecha": "siglos 3–8 d. C.",
    "fecha_museo": "3rd–8th century",
    "fecha_inicio": 200,
    "fecha_fin": 800,
@@ -12519,7 +12330,7 @@
   "3062": {
    "numero_inventario": "2001.49",
    "titulo_museo": "Mirror Pendant",
-   "fecha": "siglos 2–7 d. hacia ",
+   "fecha": "siglos 2–7 d. C.",
    "fecha_museo": "2nd–7th century",
    "fecha_inicio": 75,
    "fecha_fin": 725,
@@ -12585,7 +12396,7 @@
   "3065": {
    "numero_inventario": "00.5.1148a, b",
    "titulo_museo": "Mold for Female Figure",
-   "fecha": "siglos 10–13 d. hacia ",
+   "fecha": "siglos 10–13 d. C.",
    "fecha_museo": "10th–13th century",
    "fecha_inicio": 900,
    "fecha_fin": 1300,
@@ -12619,7 +12430,7 @@
   "3066": {
    "numero_inventario": "1979.206.1208",
    "titulo_museo": "Monkey Figure",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -12688,7 +12499,7 @@
   "3068": {
    "numero_inventario": "64.228.727",
    "titulo_museo": "Necklace of Stone and Shell Beads",
-   "fecha": "1st–mid-siglo 16 d. hacia ",
+   "fecha": "1st–mid-siglo 16 d. C.",
    "fecha_museo": "1st–mid-16th century",
    "fecha_inicio": 100,
    "fecha_fin": 1570,
@@ -12720,7 +12531,7 @@
   "3069": {
    "numero_inventario": "64.228.715",
    "titulo_museo": "Necklace of Stone Beads",
-   "fecha": "1st–mid-siglo 16 d. hacia ",
+   "fecha": "1st–mid-siglo 16 d. C.",
    "fecha_museo": "1st–mid-16th century",
    "fecha_inicio": 100,
    "fecha_fin": 1570,
@@ -12752,7 +12563,7 @@
   "3070": {
    "numero_inventario": "89.25.3",
    "titulo_museo": "Nose Ornament",
-   "fecha": "siglos 13–16 d. hacia ",
+   "fecha": "siglos 13–16 d. C.",
    "fecha_museo": "13th–16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -12786,7 +12597,7 @@
   "3071": {
    "numero_inventario": "89.25.4",
    "titulo_museo": "Nose Ornament",
-   "fecha": "siglos 13–16 d. hacia ",
+   "fecha": "siglos 13–16 d. C.",
    "fecha_museo": "13th–16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -12820,7 +12631,7 @@
   "3072": {
    "numero_inventario": "91.33.1",
    "titulo_museo": "Nose ornament",
-   "fecha": "siglos 13–16 d. hacia ",
+   "fecha": "siglos 13–16 d. C.",
    "fecha_museo": "13th–16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -12854,7 +12665,7 @@
   "3073": {
    "numero_inventario": "91.37.56",
    "titulo_museo": "Nose ornament",
-   "fecha": "siglos 13–16 d. hacia ",
+   "fecha": "siglos 13–16 d. C.",
    "fecha_museo": "13th–16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -12886,7 +12697,7 @@
   "3074": {
    "numero_inventario": "X.105.27",
    "titulo_museo": "Nose Ornament or Bracelet",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -12950,7 +12761,7 @@
   "3076": {
    "numero_inventario": "1991.419.48",
    "titulo_museo": "Nose Ornament with Snakes",
-   "fecha": "siglo 2 a. hacia –siglo 2 d. hacia ",
+   "fecha": "siglo 2 a. C.–siglo 2 d. C.",
    "fecha_museo": "2nd century BCE–2nd century CE",
    "fecha_inicio": -200,
    "fecha_fin": 200,
@@ -12982,7 +12793,7 @@
   "3078": {
    "numero_inventario": "1994.35.744",
    "titulo_museo": "Onyx Bowl (Tecomate)",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -13014,7 +12825,7 @@
   "3079": {
    "numero_inventario": "2008.569.8",
    "titulo_museo": "Ornamental Disk",
-   "fecha": "siglos 10–15 d. hacia ",
+   "fecha": "siglos 10–15 d. C.",
    "fecha_museo": "10th–15th century",
    "fecha_inicio": 875,
    "fecha_fin": 1525,
@@ -13046,7 +12857,7 @@
   "3080": {
    "numero_inventario": "2008.569.20",
    "titulo_museo": "Ornamental Knife",
-   "fecha": "siglos 14–16 d. hacia ",
+   "fecha": "siglos 14–16 d. C.",
    "fecha_museo": "14th–16th century",
    "fecha_inicio": 1275,
    "fecha_fin": 1625,
@@ -13216,7 +13027,7 @@
   "3085": {
    "numero_inventario": "2007.215.9",
    "titulo_museo": "Palma",
-   "fecha": "siglos 7–10 d. hacia ",
+   "fecha": "siglos 7–10 d. C.",
    "fecha_museo": "7th–10th century",
    "fecha_inicio": 575,
    "fecha_fin": 1025,
@@ -13250,7 +13061,7 @@
   "3086": {
    "numero_inventario": "00.5.102",
    "titulo_museo": "Palma",
-   "fecha": "siglos 7–10 d. hacia ",
+   "fecha": "siglos 7–10 d. C.",
    "fecha_museo": "7th–10th century",
    "fecha_inicio": 700,
    "fecha_fin": 1000,
@@ -13284,7 +13095,7 @@
   "3087": {
    "numero_inventario": "00.5.105",
    "titulo_museo": "Palma",
-   "fecha": "siglos 7–10 d. hacia ",
+   "fecha": "siglos 7–10 d. C.",
    "fecha_museo": "7th–10th century",
    "fecha_inicio": 700,
    "fecha_fin": 1000,
@@ -13355,7 +13166,7 @@
   "3089": {
    "numero_inventario": "00.5.56",
    "titulo_museo": "Palma",
-   "fecha": "siglos 7–10 d. hacia ",
+   "fecha": "siglos 7–10 d. C.",
    "fecha_museo": "7th–10th century",
    "fecha_inicio": 700,
    "fecha_fin": 1000,
@@ -13425,7 +13236,7 @@
   "3091": {
    "numero_inventario": "1994.39",
    "titulo_museo": "Peccary Head Hacha",
-   "fecha": "siglos 10–12 d. hacia ",
+   "fecha": "siglos 10–12 d. C.",
    "fecha_museo": "10th–12th century",
    "fecha_inicio": 900,
    "fecha_fin": 1200,
@@ -13459,7 +13270,7 @@
   "3092": {
    "numero_inventario": "1985.260",
    "titulo_museo": "Pendant Figure",
-   "fecha": "siglo 2 a. hacia –siglo 3 d. hacia ",
+   "fecha": "siglo 2 a. C.–siglo 3 d. C.",
    "fecha_museo": "2nd century BCE–3rd century CE",
    "fecha_inicio": -200,
    "fecha_fin": 300,
@@ -13493,7 +13304,7 @@
   "3093": {
    "numero_inventario": "1997.35.3",
    "titulo_museo": "Pendant Figure",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -13527,7 +13338,7 @@
   "3094": {
    "numero_inventario": "1979.206.456",
    "titulo_museo": "Pendant",
-   "fecha": "siglos 10–13 d. hacia ",
+   "fecha": "siglos 10–13 d. C.",
    "fecha_museo": "10th–13th century",
    "fecha_inicio": 900,
    "fecha_fin": 1300,
@@ -13593,7 +13404,7 @@
   "3096": {
    "numero_inventario": "1977.187.21",
    "titulo_museo": "Pendant",
-   "fecha": "siglos 4–10 d. hacia ",
+   "fecha": "siglos 4–10 d. C.",
    "fecha_museo": "4th–10th century",
    "fecha_inicio": 300,
    "fecha_fin": 1000,
@@ -13728,7 +13539,7 @@
   "3100": {
    "numero_inventario": "1979.206.763",
    "titulo_museo": "Plate",
-   "fecha": "antes de siglo 15 d. hacia ",
+   "fecha": "antes de siglo 15 d. C.",
    "fecha_museo": "before 15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -13794,7 +13605,7 @@
   "3102": {
    "numero_inventario": "1994.35.427",
    "titulo_museo": "Pointed Stone Blade",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -13826,7 +13637,7 @@
   "3103": {
    "numero_inventario": "1994.35.772",
    "titulo_museo": "Polisher",
-   "fecha": "antes de siglo 16 d. hacia (?)",
+   "fecha": "antes de siglo 16 d. C.(?)",
    "fecha_museo": "before 16th century (?)",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -13892,7 +13703,7 @@
   "3105": {
    "numero_inventario": "00.5.38",
    "titulo_museo": "Relief",
-   "fecha": "15th–early siglo 16 d. hacia ",
+   "fecha": "15th–early siglo 16 d. C.",
    "fecha_museo": "15th–early 16th century",
    "fecha_inicio": 1400,
    "fecha_fin": 1550,
@@ -13926,7 +13737,7 @@
   "3106": {
    "numero_inventario": "1994.35.528",
    "titulo_museo": "Reworked Olmec celt",
-   "fecha": "siglo 2 a. hacia –siglo 5 d. hacia ",
+   "fecha": "siglo 2 a. C.–siglo 5 d. C.",
    "fecha_museo": "2nd century BCE–5th century CE",
    "fecha_inicio": -200,
    "fecha_fin": 500,
@@ -13958,7 +13769,7 @@
   "3107": {
    "numero_inventario": "1994.35.625",
    "titulo_museo": "Scepter",
-   "fecha": "antes de siglo 16 d. hacia ",
+   "fecha": "antes de siglo 16 d. C.",
    "fecha_museo": "before 16th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1600,
@@ -13990,7 +13801,7 @@
   "3108": {
    "numero_inventario": "1979.206.828",
    "titulo_museo": "Seated Figure",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -14022,7 +13833,7 @@
   "3109": {
    "numero_inventario": "1994.35.723",
    "titulo_museo": "Slate Scorpion (?) Ornament",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -14089,7 +13900,7 @@
   "3111": {
    "numero_inventario": "1982.48.4",
    "titulo_museo": "Spatula (Vomitivo), Lizard",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -14124,7 +13935,7 @@
   "3112": {
    "numero_inventario": "1995.550.1",
    "titulo_museo": "Standing Ceramic Female Figure",
-   "fecha": "siglos 3–7 d. hacia ",
+   "fecha": "siglos 3–7 d. C.",
    "fecha_museo": "3rd–7th century",
    "fecha_inicio": 200,
    "fecha_fin": 700,
@@ -14193,7 +14004,7 @@
   "3114": {
    "numero_inventario": "00.5.970",
    "titulo_museo": "Standing Male Figure",
-   "fecha": "siglos 5–10 d. hacia ",
+   "fecha": "siglos 5–10 d. C.",
    "fecha_museo": "5th–10th century",
    "fecha_inicio": 400,
    "fecha_fin": 1000,
@@ -14259,7 +14070,7 @@
   "3116": {
    "numero_inventario": "1987.394.720",
    "titulo_museo": "Stone Animal Figure",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -14291,7 +14102,7 @@
   "3117": {
    "numero_inventario": "1979.206.767",
    "titulo_museo": "Stone Animal Mace Head",
-   "fecha": "siglos 1–5 d. hacia ",
+   "fecha": "siglos 1–5 d. C.",
    "fecha_museo": "1st–5th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -14325,7 +14136,7 @@
   "3118": {
    "numero_inventario": "1987.394.733",
    "titulo_museo": "Stone Animal Pendant",
-   "fecha": "siglos 9–15 d. hacia ",
+   "fecha": "siglos 9–15 d. C.",
    "fecha_museo": "9th–15th century",
    "fecha_inicio": 800,
    "fecha_fin": 1500,
@@ -14357,7 +14168,7 @@
   "3119": {
    "numero_inventario": "1987.394.734",
    "titulo_museo": "Stone Animal Pendant",
-   "fecha": "siglos 9–15 d. hacia ",
+   "fecha": "siglos 9–15 d. C.",
    "fecha_museo": "9th–15th century",
    "fecha_inicio": 800,
    "fecha_fin": 1500,
@@ -14389,7 +14200,7 @@
   "3120": {
    "numero_inventario": "1987.394.738",
    "titulo_museo": "Stone Animal Pendant",
-   "fecha": "siglos 9–15 d. hacia ",
+   "fecha": "siglos 9–15 d. C.",
    "fecha_museo": "9th–15th century",
    "fecha_inicio": 800,
    "fecha_fin": 1500,
@@ -14421,7 +14232,7 @@
   "3121": {
    "numero_inventario": "1994.35.721",
    "titulo_museo": "Stone Figure Cutout",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -14489,7 +14300,7 @@
   "3123": {
    "numero_inventario": "1987.243.1",
    "titulo_museo": "Architectural Model",
-   "fecha": "siglos 1–8 d. hacia ",
+   "fecha": "siglos 1–8 d. C.",
    "fecha_museo": "1st–8th century",
    "fecha_inicio": 1,
    "fecha_fin": 800,
@@ -14521,7 +14332,7 @@
   "3124": {
    "numero_inventario": "1979.206.860",
    "titulo_museo": "Three Ornaments",
-   "fecha": "siglos 4–8 d. hacia ",
+   "fecha": "siglos 4–8 d. C.",
    "fecha_museo": "4th–8th century",
    "fecha_inicio": 300,
    "fecha_fin": 800,
@@ -14589,7 +14400,7 @@
   "3126": {
    "numero_inventario": "1983.543.1",
    "titulo_museo": "Three-Cornered Stone (Trigonolito) with Face",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -14626,7 +14437,7 @@
   "3127": {
    "numero_inventario": "1979.206.521",
    "titulo_museo": "Throwing Stick (?)",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -14661,7 +14472,7 @@
   "3128": {
    "numero_inventario": "1987.394.651",
    "titulo_museo": "Tree",
-   "fecha": "siglos 12–14 d. hacia ",
+   "fecha": "siglos 12–14 d. C.",
    "fecha_museo": "12th–14th century",
    "fecha_inicio": 1100,
    "fecha_fin": 1400,
@@ -14693,7 +14504,7 @@
   "3129": {
    "numero_inventario": "1979.206.427",
    "titulo_museo": "Tripod Bowl",
-   "fecha": "siglos 15–16 d. hacia ",
+   "fecha": "siglos 15–16 d. C.",
    "fecha_museo": "15th–16th century",
    "fecha_inicio": 1400,
    "fecha_fin": 1600,
@@ -14725,7 +14536,7 @@
   "3130": {
    "numero_inventario": "1989.314.26",
    "titulo_museo": "Tripod Bowl",
-   "fecha": "siglos 10–13 d. hacia ",
+   "fecha": "siglos 10–13 d. C.",
    "fecha_museo": "10th–13th century",
    "fecha_inicio": 900,
    "fecha_fin": 1400,
@@ -14824,7 +14635,7 @@
   "3133": {
    "numero_inventario": "1979.206.943",
    "titulo_museo": "Wrist Ornament",
-   "fecha": "siglos 11–15 d. hacia ",
+   "fecha": "siglos 11–15 d. C.",
    "fecha_museo": "11th–15th century",
    "fecha_inicio": 1000,
    "fecha_fin": 1500,
@@ -14891,7 +14702,7 @@
   "3135": {
    "numero_inventario": "1984.519.1",
    "titulo_museo": "Yoke",
-   "fecha": "siglos 13–15 d. hacia ",
+   "fecha": "siglos 13–15 d. C.",
    "fecha_museo": "13th–15th century",
    "fecha_inicio": 1200,
    "fecha_fin": 1500,
@@ -14923,7 +14734,7 @@
   "3136": {
    "numero_inventario": "1979.206.337",
    "titulo_museo": "Zoomorphic Stone Figure",
-   "fecha": "siglo 5 a. hacia –siglo 13 d. hacia ",
+   "fecha": "siglo 5 a. C.–siglo 13 d. C.",
    "fecha_museo": "5th century BCE–13th century CE",
    "fecha_inicio": -500,
    "fecha_fin": 1300,
@@ -15867,7 +15678,7 @@
    "fecha_museo": "c. 900–300 BCE",
    "fecha_inicio": -900,
    "fecha_fin": -300,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Olmec",
    "cultura_museo": "Mesoamerica, Mexico, Olmec",
    "lugar_origen": "Mesoamerica, Mexico",
    "lugar_hallazgo": null,
@@ -16013,7 +15824,7 @@
    "fecha_museo": "692",
    "fecha_inicio": 692,
    "fecha_fin": 692,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Maya",
    "cultura_museo": "Mesoamerica, Guatemala, Department of the Petén, El Perú (also known as Waka'), Maya (250-900), Classic period (200-1000)",
    "lugar_origen": "Guatemala, Department of the Petén, El Perú (also known as Waka')",
    "lugar_hallazgo": "Guatemala, Department of the Petén, El Perú (also known as Waka')",
@@ -16523,7 +16334,7 @@
    "fecha_museo": "c. 600–1100 (Thermoluminescence date, 995–1395)",
    "fecha_inicio": 600,
    "fecha_fin": 1100,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Nicoya",
    "cultura_museo": "Costa Rica, Southern Nicoya region",
    "lugar_origen": "Southern Nicoya region",
    "lugar_hallazgo": null,
@@ -16868,7 +16679,7 @@
    "fecha_museo": "1000–1550",
    "fecha_inicio": 1000,
    "fecha_fin": 1550,
-   "estilo_cultura": "Ica",
+   "estilo_cultura": "Veraguas",
    "cultura_museo": "Isthmian Region, Panama-Costa Rica, Veraguas-Chiriquí style, 11th century-16th century",
    "lugar_origen": "Isthmian Region, Panama-Costa Rica",
    "lugar_hallazgo": null,

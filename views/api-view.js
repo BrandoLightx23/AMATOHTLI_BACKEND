@@ -161,7 +161,7 @@ function mapRowToObject(f, idioma = 'es') {
     ? [Number(f.lon), Number(f.lat)]
     : getCoordinatesForRegion(f.lugar_origen, cultura);
   const ubicacionPrecision = f.ubicacion_precision
-    || (hasOwnCoordinates ? 'region' : (coordinates ? 'pais' : null));
+    || (hasOwnCoordinates ? 'registrada' : (coordinates ? 'pais' : null));
   const museo = f.museum_enrichment || {};
   const translatedFields = ['en', 'es'].includes(idioma) ? f.translated_fields || {} : {};
   const localized = (field, source) =>
