@@ -11,6 +11,9 @@ const {
 const { applyLocations } = require('../lib/locations');
 const { pickDescription } = require('../lib/descriptions');
 const { applyDuplicates, COLLECTION_COUNT_DELTAS } = require('../lib/duplicates');
+const {
+  normalizeSearchText, searchValues, matchesSearchQuery, matchesSearchText,
+} = require('../lib/search');
 
 // ─── URL helpers & caché ──────────────────────────────────────────────────────
 
@@ -152,16 +155,40 @@ function withCatalog(rows, idioma = 'es', virtualCollectionId = null) {
   return applyDuplicates(catalog, idioma);
 }
 
-function matchesTextFilters(f, { cultura, material, region, q } = {}) {
-  const low = (v) => String(v || '').toLowerCase();
-  if (cultura && low(normalizeCulture(f.estilo_cultura)) !== low(normalizeCulture(cultura))) return false;
-  if (material && !low(f.material_tecnica).includes(low(material))) return false;
-  if (region && !low(f.lugar_origen).includes(low(region))) return false;
+function matchesTextFilters(f, { cultura, material, region, q } = {}, idioma = 'es') {
+  if (cultura
+    && normalizeSearchText(normalizeCulture(f.estilo_cultura)) !== normalizeSearchText(normalizeCulture(cultura))) {
+    return false;
+  }
+  if (material
+    && !matchesSearchText(f.material_tecnica, material)
+    && !matchesSearchText(f.material_original, material)
+    && !matchesSearchText(f.museum_enrichment?.material_original, material)) {
+    return false;
+  }
+  if (region && !matchesSearchText(f.lugar_origen, region)) return false;
   if (q) {
-    const needle = low(String(q).trim());
-    const haystack = [f.titulo, f.lugar_origen, f.estilo_cultura, f.material_tecnica, f.numero_inventario]
-      .map(low).join(' ');
-    if (!haystack.includes(needle)) return false;
+    // Índice sobre el objeto ya mapeado (metadatos directos + descripción
+    // sustantiva), no sobre la descripción plantilla suprimida; la fila
+    // cruda aporta el título/material/tipo sin traducir y el material
+    // original del museo cuando existe. Ver lib/search.js.
+    const museo = f.museum_enrichment || {};
+    const values = searchValues(mapRowToObject(f, idioma), [
+      f.titulo,
+      f.titulo_en,
+      f.estilo_cultura,
+      f.material_tecnica,
+      f.material_original,
+      museo.material_original,
+      f.tipo_objeto,
+      f.otras_denominaciones,
+      museo.cultura_museo,
+      museo.lugar_hallazgo,
+      museo.fecha_museo,
+      museo.clave_museo,
+      museo.numero_inventario,
+    ]);
+    if (!matchesSearchQuery(values, q)) return false;
   }
   return true;
 }
@@ -336,7 +363,7 @@ exports.obtenerTodos = async (req, res) => {
     `;
     const { rows } = await pool.query(query, [...params, idioma]);
     const filas = withCatalog(rows, idioma, hasCollectionId ? collectionId : null)
-      .filter((f) => matchesTextFilters(f, { cultura, material, region, q }));
+      .filter((f) => matchesTextFilters(f, { cultura, material, region, q }, idioma));
 
     let filtrados = filas;
     const yMin = year_min !== undefined ? Number(year_min) : null;
@@ -496,18 +523,22 @@ exports.buscar = async (req, res) => {
     if (!q) return res.json({ total: 0, archivos: [] });
 
     const idioma = req.query.idioma === 'en' ? 'en' : 'es';
+    // coleccion_nombre/slug como en obtenerTodos: sin el join la búsqueda
+    // no podía indexar la colección y la respuesta la servía en null.
     const query = `
       SELECT o.id, o.coleccion_id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
              o.tipo_objeto, o.material_tecnica, o.numero_inventario, o.dimensiones, o.creditos,
              o.otras_denominaciones, o.imagen_url, o.imagen_local, o.thumbnail_local, o.thumb_url, o.lat, o.lon,
              o.descripcion, o.commons_title,
+             c.nombre AS coleccion_nombre, c.slug AS coleccion_slug,
              t.campos AS translated_fields
       FROM objetos o
+      LEFT JOIN colecciones c ON c.id = o.coleccion_id
       LEFT JOIN objeto_traducciones t
         ON t.objeto_id = o.id AND t.idioma = $1
     `;
     const { rows } = await pool.query(query, [idioma]);
-    const filas = withCatalog(rows, idioma).filter((f) => matchesTextFilters(f, { q }));
+    const filas = withCatalog(rows, idioma).filter((f) => matchesTextFilters(f, { q }, idioma));
 
     const archivos = filas.map(f => mapRowToObject(f, idioma));
 
