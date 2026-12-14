@@ -79,6 +79,8 @@ test('decisiones editoriales: distintos que no se fusionan', () => {
 test('valores completos con geografía errónea/redundante', () => {
   assert.equal(normalizeCulture('Teotihuacan, Michoacán'), 'Teotihuacán');
   assert.equal(normalizeCulture('Honduras; Maya'), 'Maya');
+  assert.equal(normalizeCulture('Honduras; Maya (?)'), 'Maya');
+  assert.equal(normalizeCulture('Peru; north coast (?)'), 'North Coast');
   assert.equal(normalizeCulture('Peru; North Coast'), 'North Coast');
   assert.equal(normalizeCulture('Peru Or Ecuador'), 'Ecuador o Peru');
   assert.equal(normalizeCulture('Ecuador Or Peru'), 'Ecuador o Peru');
