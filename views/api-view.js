@@ -6,6 +6,7 @@ const { applyCorrections, isExcluded, EXCLUDED_INVENTORIES } = require('../lib/c
 const { applyMuseumEnrichment, virtualRows, VIRTUAL_COLLECTION } = require('../lib/museum-enrichment');
 const { applyLocations } = require('../lib/locations');
 const { pickDescription } = require('../lib/descriptions');
+const { applyDuplicates, COLLECTION_COUNT_DELTAS } = require('../lib/duplicates');
 
 // ─── URL helpers & caché ──────────────────────────────────────────────────────
 
@@ -136,8 +137,13 @@ exports.inicio = (req, res) => {
 // importaciones virtuales Cleveland; correcciones curadas al final (ganan).
 function withCatalog(rows, idioma = 'es', includeVirtual = true) {
   const enriched = applyCorrections(applyLocations(applyMuseumEnrichment(rows)));
-  if (!includeVirtual) return enriched;
-  return [...enriched, ...applyCorrections(applyLocations(virtualRows(idioma)))];
+  const catalog = includeVirtual
+    ? [...enriched, ...applyCorrections(applyLocations(virtualRows(idioma)))]
+    : enriched;
+  // Duplicados/fotos repetidas (lib/duplicates.js): fusiona segundas fotos
+  // del mismo museo+inventario, excluye fotos de sala y divide la foto
+  // doble id2830 en sus dos figurines. Reversible, sin borrar filas.
+  return applyDuplicates(catalog, idioma);
 }
 
 function matchesTextFilters(f, { cultura, material, region, q } = {}) {
@@ -271,6 +277,12 @@ exports.obtenerColecciones = async (req, res) => {
         slug: VIRTUAL_COLLECTION.slug,
         total: virtual.length,
       });
+    }
+    // La SQL cuenta filas de BD; la fusión/exclusión/división de
+    // lib/duplicates.js ocurre al leer, así que el total publicado se
+    // ajusta con los deltas auditados (1,097 -> 1,073).
+    for (const c of colecciones) {
+      if (COLLECTION_COUNT_DELTAS[c.id]) c.total += COLLECTION_COUNT_DELTAS[c.id];
     }
     res.json(colecciones);
   } catch (e) {

@@ -44,6 +44,7 @@ const db = require('../config/db');
 const { normalizeCulture } = require('../lib/cultures');
 const { correctionFor } = require('../lib/corrections');
 const { isImportedAccession } = require('../lib/museum-enrichment');
+const { isExcludedCommonsTitle, isSplitAccession } = require('../lib/duplicates');
 
 // ── Config ──────────────────────────────────────────────────────────────────
 const API_URL = 'https://commons.wikimedia.org/w/api.php';
@@ -1036,6 +1037,11 @@ async function saveObject(pool, coleccionId, item) {
   // Piezas Cleveland importadas vía API del museo: no duplicarlas si una
   // categoría Commons las trae en otra colección.
   if (isImportedAccession(inventario) && process.env.MUSEUM_IMPORTS_IN_DB !== '1') return 'unchanged';
+  // Duplicados/fotos repetidas (lib/duplicates.js): fotos de sala excluidas
+  // y la foto doble ya dividida no se reinsertan; los inventarios de la
+  // división viven como piezas virtuales desde la API de Cleveland.
+  if (isExcludedCommonsTitle(item.title)) return 'unchanged';
+  if (isSplitAccession(inventario)) return 'unchanged';
   if (curated?.fecha) item.fecha = curated.fecha;
   if (curated?.estilo_cultura) item.estilo_cultura = curated.estilo_cultura;
   const client = await pool.connect();
@@ -1059,9 +1065,10 @@ async function saveObject(pool, coleccionId, item) {
       ? rows.find(row => row.numero_inventario === inventario && row.coleccion_id === coleccionId)
       : null;
 
-    if (byTitle && byInventory && byTitle.id !== byInventory.id) {
-      throw new Error(`El título Commons y el inventario ${inventario} apuntan a objetos distintos`);
-    }
+    // Segunda foto conocida del mismo objeto (lib/duplicates.js): el
+    // título Commons manda y actualiza su propia fila; la fusión al leer
+    // la absorbe en la principal. Sin byTitle, un inventario ya asociado
+    // a otro commons_title sigue siendo error (abajo).
 
     const existing = byTitle || byInventory;
     if (existing?.commons_title && existing.commons_title !== item.title) {
