@@ -45,6 +45,7 @@ const { normalizeCulture } = require('../lib/cultures');
 const { correctionFor } = require('../lib/corrections');
 const { isImportedAccession } = require('../lib/museum-enrichment');
 const { isExcludedCommonsTitle, isSplitAccession } = require('../lib/duplicates');
+const { isManualImportedAccession, isManualImportedCommonsTitle } = require('../lib/manual-museums');
 
 // ── Config ──────────────────────────────────────────────────────────────────
 const API_URL = 'https://commons.wikimedia.org/w/api.php';
@@ -1042,6 +1043,7 @@ async function saveObject(pool, coleccionId, item) {
   // división viven como piezas virtuales desde la API de Cleveland.
   if (isExcludedCommonsTitle(item.title)) return 'unchanged';
   if (isSplitAccession(inventario)) return 'unchanged';
+  if (isManualImportedAccession(inventario) || isManualImportedCommonsTitle(item.title)) return 'unchanged';
   if (curated?.fecha) item.fecha = curated.fecha;
   if (curated?.estilo_cultura) item.estilo_cultura = curated.estilo_cultura;
   const client = await pool.connect();

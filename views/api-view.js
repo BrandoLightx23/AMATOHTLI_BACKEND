@@ -4,6 +4,10 @@ const { getCountryFromRegion, getCoordinatesForRegion } = require('../lib/geogra
 const { normalizeCulture } = require('../lib/cultures');
 const { applyCorrections, isExcluded, EXCLUDED_INVENTORIES } = require('../lib/corrections');
 const { applyMuseumEnrichment, virtualRows, VIRTUAL_COLLECTION } = require('../lib/museum-enrichment');
+const {
+  applyManualMuseums, manualVirtualRows,
+  VIRTUAL_COLLECTION: MANUAL_VIRTUAL_COLLECTION,
+} = require('../lib/manual-museums');
 const { applyLocations } = require('../lib/locations');
 const { pickDescription } = require('../lib/descriptions');
 const { applyDuplicates, COLLECTION_COUNT_DELTAS } = require('../lib/duplicates');
@@ -135,11 +139,13 @@ exports.inicio = (req, res) => {
 // Catálogo publicado = BD + enriquecimiento de museos + ubicaciones
 // (lib/locations.js: geocodificación a región + precisión honesta) +
 // importaciones virtuales Cleveland; correcciones curadas al final (ganan).
-function withCatalog(rows, idioma = 'es', includeVirtual = true) {
-  const enriched = applyCorrections(applyLocations(applyMuseumEnrichment(rows)));
-  const catalog = includeVirtual
-    ? [...enriched, ...applyCorrections(applyLocations(virtualRows(idioma)))]
-    : enriched;
+function withCatalog(rows, idioma = 'es', virtualCollectionId = null) {
+  const enriched = applyCorrections(applyLocations(applyManualMuseums(applyMuseumEnrichment(rows))));
+  const virtuales = [
+    ...virtualRows(idioma),
+    ...manualVirtualRows(idioma),
+  ].filter((row) => virtualCollectionId === null || row.coleccion_id === virtualCollectionId);
+  const catalog = [...enriched, ...applyCorrections(applyLocations(virtuales))];
   // Duplicados/fotos repetidas (lib/duplicates.js): fusiona segundas fotos
   // del mismo museo+inventario, excluye fotos de sala y divide la foto
   // doble id2830 en sus dos figurines. Reversible, sin borrar filas.
@@ -267,14 +273,17 @@ exports.obtenerColecciones = async (req, res) => {
     `;
     const { rows } = await pool.query(query, [idioma, EXCLUDED_INVENTORIES]);
     const colecciones = rows.map(({ id, nombre, slug, total }) => ({ id, nombre, slug, total }));
-    const virtual = virtualRows(idioma);
-    if (virtual.length) {
-      const existing = colecciones.find((c) => c.slug === VIRTUAL_COLLECTION.slug);
+    for (const [virtual, coleccionVirtual] of [
+      [virtualRows(idioma), VIRTUAL_COLLECTION],
+      [manualVirtualRows(idioma), MANUAL_VIRTUAL_COLLECTION],
+    ]) {
+      if (!virtual.length) continue;
+      const existing = colecciones.find((c) => c.slug === coleccionVirtual.slug);
       if (existing) existing.total += virtual.length;
       else colecciones.push({
-        id: VIRTUAL_COLLECTION.id,
-        nombre: idioma === 'en' ? VIRTUAL_COLLECTION.nombre_en : VIRTUAL_COLLECTION.nombre_es,
-        slug: VIRTUAL_COLLECTION.slug,
+        id: coleccionVirtual.id,
+        nombre: idioma === 'en' ? coleccionVirtual.nombre_en : coleccionVirtual.nombre_es,
+        slug: coleccionVirtual.slug,
         total: virtual.length,
       });
     }
@@ -326,8 +335,7 @@ exports.obtenerTodos = async (req, res) => {
       ${where}
     `;
     const { rows } = await pool.query(query, [...params, idioma]);
-    const includeVirtual = !hasCollectionId || collectionId === VIRTUAL_COLLECTION.id;
-    const filas = withCatalog(rows, idioma, includeVirtual)
+    const filas = withCatalog(rows, idioma, hasCollectionId ? collectionId : null)
       .filter((f) => matchesTextFilters(f, { cultura, material, region, q }));
 
     let filtrados = filas;
@@ -381,8 +389,7 @@ exports.obtenerFiltros = async (req, res) => {
       `SELECT id, coleccion_id, numero_inventario, estilo_cultura, material_tecnica, lugar_origen, tipo_objeto, fecha FROM objetos ${where}`,
       params
     );
-    const includeVirtual = !hasCollectionId || collectionId === VIRTUAL_COLLECTION.id;
-    const filas = withCatalog(rows, 'es', includeVirtual);
+    const filas = withCatalog(rows, 'es', hasCollectionId ? collectionId : null);
     const countBy = (key, transform = (x) => x) => {
       const map = new Map();
       for (const f of filas) {
@@ -520,7 +527,7 @@ exports.wiki = async (req, res) => {
     if (!title) return res.status(400).json({ message: 'Se requiere identificador/inventario' });
     if (isExcluded(title)) return res.status(404).json({ message: 'Imagen no encontrada con el inventario provisto' });
 
-    const virtual = virtualRows('es').find(
+    const virtual = [...virtualRows('es'), ...manualVirtualRows('es')].find(
       (row) => row.numero_inventario === title || row.titulo === title || row.titulo_en === title
     );
     if (virtual) {
