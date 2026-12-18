@@ -2,39 +2,27 @@
 const pool = require('../config/db');
 const { getCountryFromRegion, getCoordinatesForRegion } = require('../lib/geography');
 const { normalizeCulture } = require('../lib/cultures');
-const { applyCorrections, EXCLUDED_INVENTORIES } = require('../lib/corrections');
-const { applyMuseumEnrichment, virtualRows, VIRTUAL_COLLECTION } = require('../lib/museum-enrichment');
+const { EXCLUDED_INVENTORIES } = require('../lib/corrections');
+const { virtualRows, VIRTUAL_COLLECTION } = require('../lib/museum-enrichment');
 const {
-  applyManualMuseums, manualVirtualRows,
+  manualVirtualRows,
   VIRTUAL_COLLECTION: MANUAL_VIRTUAL_COLLECTION,
 } = require('../lib/manual-museums');
-const { applyLocations } = require('../lib/locations');
 const { pickDescription } = require('../lib/descriptions');
-const { applyDuplicates, COLLECTION_COUNT_DELTAS } = require('../lib/duplicates');
+const { COLLECTION_COUNT_DELTAS } = require('../lib/duplicates');
+const { catalogService, enrichCatalog } = require('../lib/catalog-service');
 const {
   normalizeSearchText, searchValues, matchesSearchQuery, matchesSearchText,
 } = require('../lib/search');
+const {
+  ParamValidationError, YEAR_MIN, YEAR_MAX,
+  getQuery, getPathParams, readString, readEnum, readBoolean, readInt, readPathInt, sendParamError,
+} = require('../lib/params');
 
 // Ruta base de prueba
 exports.inicio = (req, res) => {
   res.json({ mensaje: 'API funcionando con Base de Datos SQL Real' });
 };
-
-// Catálogo publicado = BD + enriquecimiento de museos + ubicaciones
-// (lib/locations.js: geocodificación a región + precisión honesta) +
-// importaciones virtuales Cleveland; correcciones curadas al final (ganan).
-function withCatalog(rows, idioma = 'es', virtualCollectionId = null) {
-  const enriched = applyCorrections(applyLocations(applyManualMuseums(applyMuseumEnrichment(rows))));
-  const virtuales = [
-    ...virtualRows(idioma),
-    ...manualVirtualRows(idioma),
-  ].filter((row) => virtualCollectionId === null || row.coleccion_id === virtualCollectionId);
-  const catalog = [...enriched, ...applyCorrections(applyLocations(virtuales))];
-  // Duplicados/fotos repetidas (lib/duplicates.js): fusiona segundas fotos
-  // del mismo museo+inventario, excluye fotos de sala y divide la foto
-  // doble id2830 en sus dos figurines. Reversible, sin borrar filas.
-  return applyDuplicates(catalog, idioma);
-}
 
 function matchesTextFilters(f, { cultura, material, region, q } = {}, idioma = 'es') {
   if (cultura
@@ -168,7 +156,7 @@ function mapRowToObject(f, idioma = 'es') {
 // ------------------------------------------------------------
 exports.obtenerColecciones = async (req, res) => {
   try {
-    const idioma = req.query.idioma === 'en' ? 'en' : 'es';
+    const idioma = readEnum(getQuery(req), 'idioma', ['es', 'en'], { defaultValue: 'es' });
     const query = `
       SELECT c.id, COALESCE(t.nombre, c.nombre) AS nombre, c.slug, COUNT(o.id)::int AS total
       FROM colecciones c
@@ -203,6 +191,7 @@ exports.obtenerColecciones = async (req, res) => {
     }
     res.json(colecciones);
   } catch (e) {
+    if (sendParamError(res, e)) return;
     console.error('Error al obtener las colecciones:', e);
     res.status(500).json({ message: 'Error al obtener las colecciones desde SQL' });
   }
@@ -210,58 +199,37 @@ exports.obtenerColecciones = async (req, res) => {
 
 exports.obtenerTodos = async (req, res) => {
   try {
-    const hasCollectionId = Object.prototype.hasOwnProperty.call(req.query, 'coleccion_id');
-    let collectionId;
-    if (hasCollectionId) {
-      const value = req.query.coleccion_id;
-      if (typeof value !== 'string' || !/^\d+$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value) < 1) {
-        return res.status(400).json({ message: 'coleccion_id inválido' });
-      }
-      collectionId = Number(value);
+    const queryParams = getQuery(req);
+    const collectionId = readInt(queryParams, 'coleccion_id', { min: 1 });
+    const hasCollectionId = collectionId !== undefined;
+    const cultura = readString(queryParams, 'cultura');
+    const material = readString(queryParams, 'material');
+    const region = readString(queryParams, 'region');
+    const q = readString(queryParams, 'q');
+    const idioma = readEnum(queryParams, 'idioma', ['es', 'en'], { defaultValue: 'es' });
+    const yearMin = readInt(queryParams, 'year_min', { min: YEAR_MIN, max: YEAR_MAX });
+    const yearMax = readInt(queryParams, 'year_max', { min: YEAR_MIN, max: YEAR_MAX });
+    if (yearMin !== undefined && yearMax !== undefined && yearMin > yearMax) {
+      throw new ParamValidationError('year_min no puede ser mayor que year_max');
     }
+    const sinFecha = readBoolean(queryParams, 'sin_fecha');
+    const filas = await catalogService.getCatalog({
+      idioma,
+      coleccionId: hasCollectionId ? collectionId : null,
+    });
+    const filtradas = filas.filter((f) => matchesTextFilters(f, { cultura, material, region, q }, idioma));
 
-    const { cultura, material, region, year_min, year_max, sin_fecha, q } = req.query;
-    const idioma = req.query.idioma === 'en' ? 'en' : 'es';
-    const conditions = [];
-    const params = [];
-    const add = (sql, val) => { params.push(val); conditions.push(sql.replace('$?', '$' + params.length)); };
-    if (hasCollectionId) add('o.coleccion_id = $?', collectionId);
-    // cultura/material/region/q se filtran en JS tras el enriquecimiento,
-    // para que los valores de la API del museo también sean buscables.
-    const where = conditions.length ? ' WHERE ' + conditions.join(' AND ') : '';
-    const query = `
-      SELECT o.id, o.coleccion_id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
-             o.tipo_objeto, o.material_tecnica, o.numero_inventario, o.dimensiones, o.creditos,
-             o.otras_denominaciones, o.imagen_url, o.imagen_local, o.thumbnail_local, o.thumb_url, o.lat, o.lon,
-             o.descripcion, o.commons_title,
-             c.nombre AS coleccion_nombre, c.slug AS coleccion_slug,
-             t.campos AS translated_fields
-      FROM objetos o
-      LEFT JOIN colecciones c ON c.id = o.coleccion_id
-      LEFT JOIN objeto_traducciones t
-        ON t.objeto_id = o.id AND t.idioma = $${params.length + 1}
-      ${where}
-    `;
-    const { rows } = await pool.query(query, [...params, idioma]);
-    const filas = withCatalog(rows, idioma, hasCollectionId ? collectionId : null)
-      .filter((f) => matchesTextFilters(f, { cultura, material, region, q }, idioma));
-
-    let filtrados = filas;
-    const yMin = year_min !== undefined ? Number(year_min) : null;
-    const yMax = year_max !== undefined ? Number(year_max) : null;
-    if (yMin !== null || yMax !== null) {
-      if ((yMin !== null && Number.isNaN(yMin)) || (yMax !== null && Number.isNaN(yMax))) {
-        return res.status(400).json({ message: 'year_min/year_max inválidos' });
-      }
+    let filtrados = filtradas;
+    if (yearMin !== undefined || yearMax !== undefined) {
       filtrados = filtrados.filter(f => {
         const y = CAST_YEAR_NATIVO(f.fecha);
         if (y === null) return false;
-        if (yMin !== null && y < yMin) return false;
-        if (yMax !== null && y > yMax) return false;
+        if (yearMin !== undefined && y < yearMin) return false;
+        if (yearMax !== undefined && y > yearMax) return false;
         return true;
       });
     }
-    if (sin_fecha === 'true' || sin_fecha === '1') {
+    if (sinFecha) {
       filtrados = filtrados.filter(f => CAST_YEAR_NATIVO(f.fecha) === null);
     }
 
@@ -272,6 +240,7 @@ exports.obtenerTodos = async (req, res) => {
       archivos
     });
   } catch (e) {
+    if (sendParamError(res, e)) return;
     console.error('Error en la consulta SQL:', e);
     res.status(500).json({ message: 'Error al obtener los datos desde SQL' });
   }
@@ -282,22 +251,15 @@ exports.obtenerTodos = async (req, res) => {
 // ------------------------------------------------------------
 exports.obtenerFiltros = async (req, res) => {
   try {
-    const hasCollectionId = Object.prototype.hasOwnProperty.call(req.query, 'coleccion_id');
-    let collectionId;
-    if (hasCollectionId) {
-      const value = req.query.coleccion_id;
-      if (typeof value !== 'string' || !/^\d+$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value) < 1) {
-        return res.status(400).json({ message: 'coleccion_id inválido' });
-      }
-      collectionId = Number(value);
-    }
+    const collectionId = readInt(getQuery(req), 'coleccion_id', { min: 1 });
+    const hasCollectionId = collectionId !== undefined;
     const where = hasCollectionId ? 'WHERE coleccion_id = $1' : '';
     const params = hasCollectionId ? [collectionId] : [];
     const { rows } = await pool.query(
       `SELECT id, coleccion_id, numero_inventario, estilo_cultura, material_tecnica, lugar_origen, tipo_objeto, fecha FROM objetos ${where}`,
       params
     );
-    const filas = withCatalog(rows, 'es', hasCollectionId ? collectionId : null);
+    const filas = enrichCatalog(rows, 'es', hasCollectionId ? collectionId : null);
     const countBy = (key, transform = (x) => x) => {
       const map = new Map();
       for (const f of filas) {
@@ -320,6 +282,7 @@ exports.obtenerFiltros = async (req, res) => {
       sinFecha,
     });
   } catch (e) {
+    if (sendParamError(res, e)) return;
     console.error('Error al obtener los filtros:', e);
     res.status(500).json({ message: 'Error al obtener los filtros desde SQL' });
   }
@@ -330,12 +293,10 @@ exports.obtenerFiltros = async (req, res) => {
 // ------------------------------------------------------------
 exports.obtenerPorAnio = async (req, res) => {
   try {
-    const year = Number(req.params.year);
-    if (isNaN(year)) return res.status(400).json({ message: 'Año inválido' });
-
+    const year = readPathInt(getPathParams(req), 'year', { min: YEAR_MIN, max: YEAR_MAX });
+    const idioma = readEnum(getQuery(req), 'idioma', ['es', 'en'], { defaultValue: 'es' });
     const sigloFin = year + 99;
 
-    const idioma = req.query.idioma === 'en' ? 'en' : 'es';
     const query = `
       SELECT o.id, o.coleccion_id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
              o.tipo_objeto, o.material_tecnica, o.numero_inventario, o.dimensiones, o.creditos,
@@ -347,7 +308,7 @@ exports.obtenerPorAnio = async (req, res) => {
         ON t.objeto_id = o.id AND t.idioma = $1
     `;
     const { rows } = await pool.query(query, [idioma]);
-    const filas = withCatalog(rows, idioma);
+    const filas = enrichCatalog(rows, idioma);
 
     const filtrados = filas.filter(f => {
       const parsedYear = CAST_YEAR_NATIVO(f.fecha);
@@ -358,6 +319,7 @@ exports.obtenerPorAnio = async (req, res) => {
 
     res.json({ year, total: archivos.length, archivos });
   } catch (e) {
+    if (sendParamError(res, e)) return;
     console.error('Error en la consulta SQL:', e);
     res.status(500).json({ message: 'Error al filtrar por año en SQL' });
   }
@@ -368,19 +330,8 @@ exports.obtenerPorAnio = async (req, res) => {
 // ------------------------------------------------------------
 exports.obtenerDesconocidos = async (req, res) => {
   try {
-    const idioma = req.query.idioma === 'en' ? 'en' : 'es';
-    const query = `
-      SELECT o.id, o.coleccion_id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
-             o.tipo_objeto, o.material_tecnica, o.numero_inventario, o.dimensiones, o.creditos,
-             o.otras_denominaciones, o.imagen_url, o.imagen_local, o.thumbnail_local, o.thumb_url, o.lat, o.lon,
-             o.descripcion, o.commons_title,
-             t.campos AS translated_fields
-      FROM objetos o
-      LEFT JOIN objeto_traducciones t
-        ON t.objeto_id = o.id AND t.idioma = $1
-    `;
-    const { rows } = await pool.query(query, [idioma]);
-    const filas = withCatalog(rows, idioma);
+    const idioma = readEnum(getQuery(req), 'idioma', ['es', 'en'], { defaultValue: 'es' });
+    const filas = await catalogService.getCatalog({ idioma });
 
     const filtrados = filas.filter(f => {
       return CAST_YEAR_NATIVO(f.fecha) === null;
@@ -390,6 +341,7 @@ exports.obtenerDesconocidos = async (req, res) => {
 
     res.json({ total: archivos.length, archivos });
   } catch (e) {
+    if (sendParamError(res, e)) return;
     console.error('Error en la consulta SQL:', e);
     res.status(500).json({ message: 'Error al obtener desconocidos desde SQL' });
   }
@@ -400,31 +352,20 @@ exports.obtenerDesconocidos = async (req, res) => {
 // ------------------------------------------------------------
 exports.buscar = async (req, res) => {
   try {
-    const q = (req.query.q || '').trim();
+    const queryParams = getQuery(req);
+    const rawQ = readString(queryParams, 'q');
+    const idioma = readEnum(queryParams, 'idioma', ['es', 'en'], { defaultValue: 'es' });
+    const q = (rawQ || '').trim();
     if (!q) return res.json({ total: 0, archivos: [] });
 
-    const idioma = req.query.idioma === 'en' ? 'en' : 'es';
-    // coleccion_nombre/slug como en obtenerTodos: sin el join la búsqueda
-    // no podía indexar la colección y la respuesta la servía en null.
-    const query = `
-      SELECT o.id, o.coleccion_id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
-             o.tipo_objeto, o.material_tecnica, o.numero_inventario, o.dimensiones, o.creditos,
-             o.otras_denominaciones, o.imagen_url, o.imagen_local, o.thumbnail_local, o.thumb_url, o.lat, o.lon,
-             o.descripcion, o.commons_title,
-             c.nombre AS coleccion_nombre, c.slug AS coleccion_slug,
-             t.campos AS translated_fields
-      FROM objetos o
-      LEFT JOIN colecciones c ON c.id = o.coleccion_id
-      LEFT JOIN objeto_traducciones t
-        ON t.objeto_id = o.id AND t.idioma = $1
-    `;
-    const { rows } = await pool.query(query, [idioma]);
-    const filas = withCatalog(rows, idioma).filter((f) => matchesTextFilters(f, { q }, idioma));
+    const filas = (await catalogService.getCatalog({ idioma }))
+      .filter((f) => matchesTextFilters(f, { q }, idioma));
 
     const archivos = filas.map(f => mapRowToObject(f, idioma));
 
     res.json({ query: q, total: archivos.length, archivos });
   } catch (e) {
+    if (sendParamError(res, e)) return;
     console.error('Error en la consulta SQL:', e);
     res.status(500).json({ message: 'Error en el motor de búsqueda SQL' });
   }
@@ -438,7 +379,7 @@ exports.regions = async (req, res) => {
     const query = `SELECT id, coleccion_id, numero_inventario, lugar_origen, estilo_cultura FROM objetos WHERE lugar_origen IS NOT NULL AND lugar_origen != 'NULL'`;
     const { rows } = await pool.query(query);
     const listaRegiones = [...new Set(
-      withCatalog(rows, 'es').map((f) => f.lugar_origen).filter(Boolean)
+      enrichCatalog(rows, 'es').map((f) => f.lugar_origen).filter(Boolean)
     )];
     
     res.json({ regions: listaRegiones });
