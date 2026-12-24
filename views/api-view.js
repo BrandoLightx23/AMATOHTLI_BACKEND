@@ -121,7 +121,9 @@ function mapRowToObject(f, idioma = 'es') {
       if (!lugarOrigen) return paisLocalizado || 'Desconocido';
       if (!country || country === 'Desconocido'
         || lugarOrigen === paisLocalizado
-        || lugarOrigen.endsWith(`, ${paisLocalizado}`)) return lugarOrigen;
+        || lugarOrigen.startsWith(`${paisLocalizado}, `)
+        || lugarOrigen.endsWith(`, ${paisLocalizado}`)
+        || lugarOrigen.includes(`, ${paisLocalizado}, `)) return lugarOrigen;
       return `${lugarOrigen}, ${paisLocalizado}`;
     })(),
     descripcion: descripcionCompleta,
