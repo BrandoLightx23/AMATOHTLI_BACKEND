@@ -17,7 +17,6 @@ COPY --chown=node:node config ./config
 COPY --chown=node:node lib ./lib
 COPY --chown=node:node routes ./routes
 COPY --chown=node:node views ./views
-COPY --chown=node:node scripts ./scripts
 
 USER node
 EXPOSE 3000

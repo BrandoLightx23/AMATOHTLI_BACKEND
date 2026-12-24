@@ -10,7 +10,8 @@ const {
 } = require('../lib/manual-museums');
 const { pickDescription } = require('../lib/descriptions');
 const { COLLECTION_COUNT_DELTAS } = require('../lib/duplicates');
-const { catalogService, enrichCatalog } = require('../lib/catalog-service');
+const { catalogService, getCatalogCacheTtlMs } = require('../lib/catalog-service');
+const { createTtlCache } = require('../lib/ttl-cache');
 const {
   normalizeSearchText, searchValues, matchesSearchQuery, matchesSearchText,
 } = require('../lib/search');
@@ -154,9 +155,31 @@ function mapRowToObject(f, idioma = 'es') {
 // ------------------------------------------------------------
 // 1. OBTENER TODOS
 // ------------------------------------------------------------
-exports.obtenerColecciones = async (req, res) => {
+// Caché TTL (misma ventana que el catálogo) para el conteo por colección:
+// evita consultar la BD en cada petición sin servir totales viejos más
+// allá del TTL configurado.
+const coleccionesCache = createTtlCache({ ttlMs: getCatalogCacheTtlMs() });
+const coleccionesInFlight = new Map();
+exports._coleccionesCache = coleccionesCache;
+
+async function loadColecciones(idioma) {
+  const cached = coleccionesCache.get(idioma);
+  if (cached !== undefined) return cached;
+  if (coleccionesInFlight.has(idioma)) return coleccionesInFlight.get(idioma);
+  const promise = (async () => {
+    const colecciones = await queryColecciones(idioma);
+    coleccionesCache.set(idioma, colecciones);
+    return colecciones;
+  })();
+  coleccionesInFlight.set(idioma, promise);
   try {
-    const idioma = readEnum(getQuery(req), 'idioma', ['es', 'en'], { defaultValue: 'es' });
+    return await promise;
+  } finally {
+    coleccionesInFlight.delete(idioma);
+  }
+}
+
+async function queryColecciones(idioma) {
     const query = `
       SELECT c.id, COALESCE(t.nombre, c.nombre) AS nombre, c.slug, COUNT(o.id)::int AS total
       FROM colecciones c
@@ -189,7 +212,13 @@ exports.obtenerColecciones = async (req, res) => {
     for (const c of colecciones) {
       if (COLLECTION_COUNT_DELTAS[c.id]) c.total += COLLECTION_COUNT_DELTAS[c.id];
     }
-    res.json(colecciones);
+    return colecciones;
+}
+
+exports.obtenerColecciones = async (req, res) => {
+  try {
+    const idioma = readEnum(getQuery(req), 'idioma', ['es', 'en'], { defaultValue: 'es' });
+    res.json(await loadColecciones(idioma));
   } catch (e) {
     if (sendParamError(res, e)) return;
     console.error('Error al obtener las colecciones:', e);
@@ -253,13 +282,11 @@ exports.obtenerFiltros = async (req, res) => {
   try {
     const collectionId = readInt(getQuery(req), 'coleccion_id', { min: 1 });
     const hasCollectionId = collectionId !== undefined;
-    const where = hasCollectionId ? 'WHERE coleccion_id = $1' : '';
-    const params = hasCollectionId ? [collectionId] : [];
-    const { rows } = await pool.query(
-      `SELECT id, coleccion_id, numero_inventario, estilo_cultura, material_tecnica, lugar_origen, tipo_objeto, fecha FROM objetos ${where}`,
-      params
-    );
-    const filas = enrichCatalog(rows, 'es', hasCollectionId ? collectionId : null);
+    // Catálogo enriquecido con caché TTL compartida: sin consulta extra a BD.
+    const filas = await catalogService.getCatalog({
+      idioma: 'es',
+      coleccionId: hasCollectionId ? collectionId : null,
+    });
     const countBy = (key, transform = (x) => x) => {
       const map = new Map();
       for (const f of filas) {
@@ -297,18 +324,7 @@ exports.obtenerPorAnio = async (req, res) => {
     const idioma = readEnum(getQuery(req), 'idioma', ['es', 'en'], { defaultValue: 'es' });
     const sigloFin = year + 99;
 
-    const query = `
-      SELECT o.id, o.coleccion_id, o.url_objeto, o.titulo, o.autor, o.lugar_origen, o.estilo_cultura, o.fecha,
-             o.tipo_objeto, o.material_tecnica, o.numero_inventario, o.dimensiones, o.creditos,
-             o.otras_denominaciones, o.imagen_url, o.imagen_local, o.thumbnail_local, o.thumb_url, o.lat, o.lon,
-             o.descripcion, o.commons_title,
-             t.campos AS translated_fields
-      FROM objetos o
-      LEFT JOIN objeto_traducciones t
-        ON t.objeto_id = o.id AND t.idioma = $1
-    `;
-    const { rows } = await pool.query(query, [idioma]);
-    const filas = enrichCatalog(rows, idioma);
+    const filas = await catalogService.getCatalog({ idioma });
 
     const filtrados = filas.filter(f => {
       const parsedYear = CAST_YEAR_NATIVO(f.fecha);
@@ -376,10 +392,9 @@ exports.buscar = async (req, res) => {
 // ------------------------------------------------------------
 exports.regions = async (req, res) => {
   try {
-    const query = `SELECT id, coleccion_id, numero_inventario, lugar_origen, estilo_cultura FROM objetos WHERE lugar_origen IS NOT NULL AND lugar_origen != 'NULL'`;
-    const { rows } = await pool.query(query);
+    const filas = await catalogService.getCatalog({ idioma: 'es' });
     const listaRegiones = [...new Set(
-      enrichCatalog(rows, 'es').map((f) => f.lugar_origen).filter(Boolean)
+      filas.map((f) => f.lugar_origen).filter((v) => v && v !== 'NULL')
     )];
     
     res.json({ regions: listaRegiones });
