@@ -119,3 +119,21 @@ test('artefactos literales cerámicos: slip/fired no son deslizamiento/fuego', (
   assert.equal(localizeTitle('Figura fija', 'es'), 'Figura sentada');
   assert.equal(localizeTitle('Remolques de aves', 'es'), 'Colgantes de aves');
 });
+
+test('fecha: presentación normalizada a un solo estilo', () => {
+  const n = { normalizar: true };
+  assert.equal(localizeDateText('hacia 600–1000 d. C.', 'es', n), 'circa 600 d. C. – 1000 d. C.');
+  assert.equal(localizeDateText('c. 750 CE', 'en', n), 'circa 750 CE');
+  assert.equal(localizeDateText('1000–400 a. C.', 'es', n), '1000 a. C. – 400 a. C.');
+  assert.equal(localizeDateText('900–1100', 'es', n), '900 d. C. – 1100 d. C.');
+  assert.equal(localizeDateText('200 BCE–200 CE', 'en', n), '200 BCE – 200 CE');
+  assert.equal(localizeDateText('600-900 d. C.', 'es', n), '600 d. C. – 900 d. C.');
+  assert.equal(localizeDateText('1300s-1400s', 'es', n), 'siglos XIV–XV d. C.');
+  assert.equal(localizeDateText('1300s-1400s', 'en', n), '14th–15th centuries CE');
+  assert.equal(localizeDateText('12th–early siglo XVI d. C.', 'es', n),
+    'siglos XII–principios del XVI d. C.');
+  assert.equal(localizeDateText('AD 300 – 700', 'en', n), '300 CE – 700 CE');
+  assert.equal(localizeDateText('antes de 1550', 'es', n), 'antes de 1550 d. C.');
+  // Sin la opción, fechaMuseo conserva su presentación de origen.
+  assert.equal(localizeDateText('600–800', 'es'), '600–800');
+});

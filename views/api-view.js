@@ -107,7 +107,7 @@ function mapRowToObject(f, idioma = 'es') {
   const tipoObjeto = localizeType(localized('tipo_objeto', f.tipo_objeto), idioma);
   const dimensiones = localizeDimensions(localized('dimensiones', f.dimensiones), idioma);
   const lugarOrigen = localizePlace(f.lugar_origen, idioma);
-  const fechaLocalizada = localizeDateText(f.fecha, idioma);
+  const fechaLocalizada = localizeDateText(f.fecha, idioma, { normalizar: true });
   // Solo prosa que aporta información adicional; las descripciones
   // redundantes con la tabla de metadatos se sirven como null.
   const descripcionCompleta = localizeDescription(pickDescription({
