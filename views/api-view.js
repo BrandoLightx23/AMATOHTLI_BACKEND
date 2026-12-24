@@ -15,6 +15,7 @@ const {
   localizeCollectionName, localizeAuthor, localizeFindSpot, localizeDescription,
 } = require('../lib/localize');
 const { deriveYear } = require('../lib/years');
+const { isSentinel, cleanDisplayText, cleanTextList, trimDateFromTitle, isPhraseType } = require('../lib/text-clean');
 const { normalizeMaterial, unknownMaterialTerms } = require('../lib/materials');
 const { catalogService, getCatalogCacheTtlMs } = require('../lib/catalog-service');
 const { createTtlCache } = require('../lib/ttl-cache');
@@ -100,11 +101,18 @@ function mapRowToObject(f, idioma = 'es') {
   // tipo/material/otras_denominaciones y solo filas de BD; los overlays de
   // museo pisan material/tipo/lugar/fecha/creditos con texto del museo.
   // lib/localize.js traduce el vocabulario controlado restante al leer.
-  const titulo = localizeTitle(localized('titulo', f.titulo), idioma);
+  const titulo = trimDateFromTitle(localizeTitle(localized('titulo', f.titulo), idioma), Boolean(f.fecha || parsedYear !== null));
   const materialLocalizado = localizeMaterial(localized('material_tecnica', f.material_tecnica), idioma);
   const materialCanonico = normalizeMaterial(materialLocalizado, idioma);
   const material = materialCanonico.display;
-  const tipoObjeto = localizeType(localized('tipo_objeto', f.tipo_objeto), idioma);
+  const tipoCrudo = localized('tipo_objeto', f.tipo_objeto);
+  const tipoObjeto = localizeType(isPhraseType(tipoCrudo) && f.tipo_objeto && !isPhraseType(f.tipo_objeto) ? f.tipo_objeto : tipoCrudo, idioma);
+  const tipoDerivado = tipoObjeto || (() => {
+    const t = titulo.toLowerCase();
+    const reglas = [[/cuchillo|tumi/,'Cuchillo','Knife'],[/vasija|cuenco|copa|qero/,'Vasija','Vessel'],[/máscara|mascara/,'Máscara','Mask'],[/fragmentos textiles|textil/,'Textil','Textile'],[/metate/,'Metate','Metate'],[/pipa/,'Pipa','Pipe'],[/escudo/,'Escudo','Shield'],[/báculo|baculo/,'Báculo','Staff'],[/figura|cabeza|quetzalcoatl|cocijo/,'Figura','Figure']];
+    const r = reglas.find(([re]) => re.test(t));
+    return r ? (idioma === 'en' ? r[2] : r[1]) : '';
+  })();
   const dimensiones = localizeDimensions(localized('dimensiones', f.dimensiones), idioma);
   const lugarOrigen = localizePlace(f.lugar_origen, idioma);
   const fechaLocalizada = localizeDateText(f.fecha, idioma, { normalizar: true });
@@ -122,10 +130,10 @@ function mapRowToObject(f, idioma = 'es') {
     localImage: f.imagen_local || null, // Ruta local: /images/2025.385.jpg
     thumbnail: f.thumbnail_local || f.thumb_url || museo.imagen_museo || f.imagen_url || null,
     year: parsedYear,
-    yearRaw: fechaLocalizada || f.fecha || null,
+    yearRaw: fechaLocalizada || null,
     region: (() => {
       const paisLocalizado = country ? localizePlace(country, idioma) : null;
-      if (!lugarOrigen) return paisLocalizado || 'Desconocido';
+      if (!lugarOrigen) return paisLocalizado || (idioma === 'en' ? 'Unknown' : 'Desconocido');
       // «posiblemente Bolivia» ya nombra el país dudoso: no añadir el
       // país cierto detrás («posiblemente Bolivia, Bolivia»).
       const lugarBase = lugarOrigen.replace(/^(posiblemente|possibly)\s+/i, '');
@@ -149,18 +157,18 @@ function mapRowToObject(f, idioma = 'es') {
     culturaOriginal: culturaRaw && culturaRaw !== cultura
       ? localizeOriginalCulture(culturaRaw, idioma) : null,
     fecha: fechaLocalizada || '',
-    tipo_objeto: tipoObjeto || '',
-    material_tecnica: material || 'N/A',
+    tipo_objeto: tipoDerivado || '',
+    material_tecnica: isSentinel(material) ? null : material,
     // Vocabulario canónico para filtros (lib/materials.js, capa de
     // lectura: aplica también a colecciones futuras sin re-sync).
     materiales: materialCanonico.materiales,
     tecnicas: materialCanonico.tecnicas,
     materialOriginal: materialLocalizado && materialLocalizado !== material
       ? materialLocalizado : null,
-    numero_inventario: f.numero_inventario || 'N/A',
-    dimensiones: dimensiones || 'N/A',
+    numero_inventario: isSentinel(f.numero_inventario) ? null : f.numero_inventario,
+    dimensiones: isSentinel(dimensiones) ? null : dimensiones,
     creditos: localizeCredits(f.creditos || '', idioma),
-    otras_denominaciones: localized('otras_denominaciones', f.otras_denominaciones) || '',
+    otras_denominaciones: cleanDisplayText(localized('otras_denominaciones', f.otras_denominaciones) || ''),
     // Ficha completa (nuevos campos, compatibles hacia atrás)
     descripcionCompleta,
     url_objeto: f.url_objeto || null,
@@ -180,12 +188,12 @@ function mapRowToObject(f, idioma = 'es') {
     culturaMuseo: localizeMuseumCulture(museo.cultura_museo, idioma) || null,
     lugarHallazgo: localizeFindSpot(museo.lugar_hallazgo, idioma) || null,
     descripcionMuseo: localizeDescription(museo.descripcion_museo, idioma) || null,
-    procedencia: museo.procedencia || [],
-    citas: museo.citas || [],
+    procedencia: cleanTextList(museo.procedencia || []),
+    citas: cleanTextList(museo.citas || []),
     wikidataQid: museo.wikidata_qid || null,
     imagenMuseo: museo.imagen_museo || null,
     imagenesAlternas: museo.imagenes_alternas || [],
-    licenciaMuseo: museo.licencia_museo || null,
+    licenciaMuseo: isSentinel(museo.licencia_museo) ? null : cleanDisplayText(museo.licencia_museo),
     fuenteMetadatos: localizeSource(museo.fuente_metadatos, idioma) || null,
     claveMuseo: museo.clave_museo || museo.numero_inventario || null,
     // Fuente de la geocodificación a región / corrección de país, si la hay
@@ -343,7 +351,7 @@ exports.obtenerFiltros = async (req, res) => {
         const v = transform(localizeByKey[key]
           ? (localizeByKey[key]((localizada || '').trim()) || '')
           : (localizada || '').trim());
-        if (!v) continue;
+        if (!v || isSentinel(v)) continue;
         map.set(v, (map.get(v) || 0) + 1);
       }
       return [...map.entries()].map(([valor, total]) => ({ valor, total })).sort((a, b) => b.total - a.total);
@@ -464,7 +472,7 @@ exports.regions = async (req, res) => {
     const filas = await catalogService.getCatalog({ idioma });
     const listaRegiones = [...new Set(
       filas.map((f) => localizePlace(f.lugar_origen, idioma))
-        .filter((v) => v && v !== 'NULL')
+        .filter((v) => v && !isSentinel(v))
     )];
     
     res.json({ regions: listaRegiones });

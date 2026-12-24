@@ -15,7 +15,7 @@ test('Valdivia queda 2300–2000 a. C.', () => {
 test('fechas recuperadas y T-076 presentes', () => {
   assert.equal(CORRECTIONS['2025.618'].fecha, 'alrededor de 3000 a. C.');
   assert.equal(CORRECTIONS['2025.921'].estilo_cultura, 'Cultura Sicán');
-  assert.equal(Object.keys(CORRECTIONS).length, 49);
+  assert.equal(Object.keys(CORRECTIONS).length, 50);
 });
 test('filas sin corrección pasan intactas y sin mutar', () => {
   const row = { numero_inventario: '2025.999', fecha: '100 d. C.' };
