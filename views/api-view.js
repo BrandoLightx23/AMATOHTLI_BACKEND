@@ -115,15 +115,18 @@ function mapRowToObject(f, idioma = 'es') {
     localImage: f.imagen_local || null, // Ruta local: /images/2025.385.jpg
     thumbnail: f.thumbnail_local || f.thumb_url || museo.imagen_museo || f.imagen_url || null,
     year: parsedYear,
-    yearRaw: f.fecha || null,
+    yearRaw: fechaLocalizada || f.fecha || null,
     region: (() => {
       const paisLocalizado = country ? localizePlace(country, idioma) : null;
       if (!lugarOrigen) return paisLocalizado || 'Desconocido';
+      // «posiblemente Bolivia» ya nombra el país dudoso: no añadir el
+      // país cierto detrás («posiblemente Bolivia, Bolivia»).
+      const lugarBase = lugarOrigen.replace(/^(posiblemente|possibly)\s+/i, '');
       if (!country || country === 'Desconocido'
-        || lugarOrigen === paisLocalizado
-        || lugarOrigen.startsWith(`${paisLocalizado}, `)
-        || lugarOrigen.endsWith(`, ${paisLocalizado}`)
-        || lugarOrigen.includes(`, ${paisLocalizado}, `)) return lugarOrigen;
+        || lugarBase === paisLocalizado
+        || lugarBase.startsWith(`${paisLocalizado}, `)
+        || lugarBase.endsWith(`, ${paisLocalizado}`)
+        || lugarBase.includes(`, ${paisLocalizado}, `)) return lugarOrigen;
       return `${lugarOrigen}, ${paisLocalizado}`;
     })(),
     descripcion: descripcionCompleta,

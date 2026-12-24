@@ -15,10 +15,34 @@ test('Valdivia queda 2300–2000 a. C.', () => {
 test('fechas recuperadas y T-076 presentes', () => {
   assert.equal(CORRECTIONS['2025.618'].fecha, 'alrededor de 3000 a. C.');
   assert.equal(CORRECTIONS['2025.921'].estilo_cultura, 'Cultura Sicán');
-  assert.equal(Object.keys(CORRECTIONS).length, 37);
+  assert.equal(Object.keys(CORRECTIONS).length, 49);
 });
 test('filas sin corrección pasan intactas y sin mutar', () => {
   const row = { numero_inventario: '2025.999', fecha: '100 d. C.' };
   const [r] = applyCorrections([row]);
   assert.equal(r, row);
+});
+
+test('títulos recuperados pisan Sin título/Untitled en ES y EN', () => {
+  const row = { id: 2832, numero_inventario: '1940.509', titulo: 'Sin título', translated_fields: { titulo: 'Sin título' } };
+  const [es] = applyCorrections([row], 'es');
+  assert.equal(es.titulo, 'Adorno de frente');
+  assert.equal(es.translated_fields.titulo, 'Adorno de frente');
+  const [en] = applyCorrections([{ ...row, translated_fields: { titulo: 'Untitled' } }], 'en');
+  assert.equal(en.titulo, 'Forehead Ornament');
+  assert.equal(en.translated_fields.titulo, 'Forehead Ornament');
+  // No muta la fila original.
+  assert.equal(row.titulo, 'Sin título');
+});
+test('título recuperado no aplica a otra fila con el mismo inventario', () => {
+  const row = { id: 9999, numero_inventario: '1940.509', titulo: 'Otra pieza' };
+  const [r] = applyCorrections([row], 'es');
+  assert.equal(r, row);
+});
+
+test('artefacto tipo cultura se reemplaza por tipo del museo', () => {
+  const row = { id: 2942, numero_inventario: '1979.206.887', tipo_objeto: 'Maya (?)', translated_fields: { tipo_objeto: 'Maya (?)' } };
+  const [es] = applyCorrections([row], 'es');
+  assert.equal(es.tipo_objeto, 'Metate');
+  assert.equal(es.translated_fields.tipo_objeto, 'Metate');
 });
