@@ -8,6 +8,12 @@ const {
   VIRTUAL_COLLECTION: MANUAL_VIRTUAL_COLLECTION,
 } = require('../lib/manual-museums');
 const { pickDescription } = require('../lib/descriptions');
+const {
+  localizeCulture, localizeMuseumCulture, localizeOriginalCulture,
+  localizePlace, localizeMaterial, localizeType, localizeTitle,
+  localizeDateText, localizeCredits, localizeDimensions, localizeSource,
+  localizeCollectionName, localizeAuthor, localizeFindSpot, localizeDescription,
+} = require('../lib/localize');
 const { deriveYear } = require('../lib/years');
 const { catalogService, getCatalogCacheTtlMs } = require('../lib/catalog-service');
 const { createTtlCache } = require('../lib/ttl-cache');
@@ -26,16 +32,23 @@ exports.inicio = (req, res) => {
 
 function matchesTextFilters(f, { cultura, material, region, q } = {}, idioma = 'es') {
   if (cultura
-    && normalizeSearchText(normalizeCulture(f.estilo_cultura)) !== normalizeSearchText(normalizeCulture(cultura))) {
+    && normalizeSearchText(normalizeCulture(f.estilo_cultura)) !== normalizeSearchText(normalizeCulture(cultura))
+    && normalizeSearchText(localizeCulture(normalizeCulture(f.estilo_cultura), idioma))
+      !== normalizeSearchText(cultura)) {
     return false;
   }
+  const materialLocalizado = localizeMaterial(
+    (f.translated_fields && f.translated_fields.material_tecnica) || f.material_tecnica, idioma);
   if (material
     && !matchesSearchText(f.material_tecnica, material)
+    && !matchesSearchText(materialLocalizado, material)
     && !matchesSearchText(f.material_original, material)
     && !matchesSearchText(f.museum_enrichment?.material_original, material)) {
     return false;
   }
-  if (region && !matchesSearchText(f.lugar_origen, region)) return false;
+  if (region
+    && !matchesSearchText(f.lugar_origen, region)
+    && !matchesSearchText(localizePlace(f.lugar_origen, idioma), region)) return false;
   if (q) {
     // Índice sobre el objeto ya mapeado (metadatos directos + descripción
     // sustantiva), no sobre la descripción plantilla suprimida; la fila
@@ -78,16 +91,22 @@ function mapRowToObject(f, idioma = 'es') {
   const translatedFields = ['en', 'es'].includes(idioma) ? f.translated_fields || {} : {};
   const localized = (field, source) =>
     typeof translatedFields[field] === 'string' ? translatedFields[field] : source;
-  const titulo = localized('titulo', f.titulo);
-  const material = localized('material_tecnica', f.material_tecnica);
-  const tipoObjeto = localized('tipo_objeto', f.tipo_objeto);
-  const dimensiones = localized('dimensiones', f.dimensiones);
+  // objeto_traducciones (pipeline de Isaac) solo cubre titulo/descripcion/
+  // tipo/material/otras_denominaciones y solo filas de BD; los overlays de
+  // museo pisan material/tipo/lugar/fecha/creditos con texto del museo.
+  // lib/localize.js traduce el vocabulario controlado restante al leer.
+  const titulo = localizeTitle(localized('titulo', f.titulo), idioma);
+  const material = localizeMaterial(localized('material_tecnica', f.material_tecnica), idioma);
+  const tipoObjeto = localizeType(localized('tipo_objeto', f.tipo_objeto), idioma);
+  const dimensiones = localizeDimensions(localized('dimensiones', f.dimensiones), idioma);
+  const lugarOrigen = localizePlace(f.lugar_origen, idioma);
+  const fechaLocalizada = localizeDateText(f.fecha, idioma);
   // Solo prosa que aporta información adicional; las descripciones
   // redundantes con la tabla de metadatos se sirven como null.
-  const descripcionCompleta = pickDescription({
+  const descripcionCompleta = localizeDescription(pickDescription({
     descripcionCompleta: localized('descripcion', f.descripcion),
     descripcionMuseo: museo.descripcion_museo,
-  });
+  }), idioma);
   return {
     id: f.id,
     titulo: titulo || (idioma === 'en' ? 'Untitled' : 'Sin título'),
@@ -97,24 +116,32 @@ function mapRowToObject(f, idioma = 'es') {
     thumbnail: f.thumbnail_local || f.thumb_url || museo.imagen_museo || f.imagen_url || null,
     year: parsedYear,
     yearRaw: f.fecha || null,
-    region: f.lugar_origen ? (country && country !== 'Desconocido' ? `${f.lugar_origen}, ${country}` : f.lugar_origen) : (country || 'Desconocido'),
+    region: (() => {
+      const paisLocalizado = country ? localizePlace(country, idioma) : null;
+      if (!lugarOrigen) return paisLocalizado || 'Desconocido';
+      if (!country || country === 'Desconocido'
+        || lugarOrigen === paisLocalizado
+        || lugarOrigen.endsWith(`, ${paisLocalizado}`)) return lugarOrigen;
+      return `${lugarOrigen}, ${paisLocalizado}`;
+    })(),
     descripcion: descripcionCompleta,
     coordinates,
     
     // Metadatos individuales unificados
-    autor: f.autor || 'Desconocido',
-    lugar_origen: f.lugar_origen || '',
+    autor: localizeAuthor(f.autor || 'Desconocido', idioma),
+    lugar_origen: lugarOrigen || '',
     pais: country,
-    estilo_cultura: cultura,
+    estilo_cultura: localizeCulture(cultura, idioma),
     // Valor tal como viene de BD/museo cuando la canonicalización lo cambió
     // (p. ej. «Cultura Maya» -> «Maya», «Aztec» -> «Mexica»); null si igual.
-    culturaOriginal: culturaRaw && culturaRaw !== cultura ? culturaRaw : null,
-    fecha: f.fecha || '',
+    culturaOriginal: culturaRaw && culturaRaw !== cultura
+      ? localizeOriginalCulture(culturaRaw, idioma) : null,
+    fecha: fechaLocalizada || '',
     tipo_objeto: tipoObjeto || '',
     material_tecnica: material || 'N/A',
     numero_inventario: f.numero_inventario || 'N/A',
     dimensiones: dimensiones || 'N/A',
-    creditos: f.creditos || '',
+    creditos: localizeCredits(f.creditos || '', idioma),
     otras_denominaciones: localized('otras_denominaciones', f.otras_denominaciones) || '',
     // Ficha completa (nuevos campos, compatibles hacia atrás)
     descripcionCompleta,
@@ -125,23 +152,23 @@ function mapRowToObject(f, idioma = 'es') {
       ? 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(f.commons_title.replace(/^File:/i, 'File:'))
       : null,
     coleccion_id: f.coleccion_id ?? null,
-    coleccion_nombre: f.coleccion_nombre || null,
+    coleccion_nombre: localizeCollectionName(f.coleccion_nombre, idioma) || null,
     coleccion_slug: f.coleccion_slug || null,
     imagenAltaRes: f.imagen_url || null,
     // Enriquecimiento de API del museo (CC0), campos aditivos
     fechaInicio: museo.fecha_inicio ?? null,
     fechaFin: museo.fecha_fin ?? null,
-    fechaMuseo: museo.fecha_museo || null,
-    culturaMuseo: museo.cultura_museo || null,
-    lugarHallazgo: museo.lugar_hallazgo || null,
-    descripcionMuseo: museo.descripcion_museo || null,
+    fechaMuseo: localizeDateText(museo.fecha_museo, idioma) || null,
+    culturaMuseo: localizeMuseumCulture(museo.cultura_museo, idioma) || null,
+    lugarHallazgo: localizeFindSpot(museo.lugar_hallazgo, idioma) || null,
+    descripcionMuseo: localizeDescription(museo.descripcion_museo, idioma) || null,
     procedencia: museo.procedencia || [],
     citas: museo.citas || [],
     wikidataQid: museo.wikidata_qid || null,
     imagenMuseo: museo.imagen_museo || null,
     imagenesAlternas: museo.imagenes_alternas || [],
     licenciaMuseo: museo.licencia_museo || null,
-    fuenteMetadatos: museo.fuente_metadatos || null,
+    fuenteMetadatos: localizeSource(museo.fuente_metadatos, idioma) || null,
     claveMuseo: museo.clave_museo || museo.numero_inventario || null,
     // Fuente de la geocodificación a región / corrección de país, si la hay
     // (lib/locations-data.json); null para coordenadas heredadas de BD.
@@ -286,10 +313,18 @@ exports.obtenerFiltros = async (req, res) => {
     });
     const countBy = (key, transform = (x) => x) => {
       const map = new Map();
+      const localizeByKey = {
+        estilo_cultura: (v) => localizeCulture(normalizeCulture(v), idioma),
+        material_tecnica: (v) => localizeMaterial(v, idioma),
+        lugar_origen: (v) => localizePlace(v, idioma),
+        tipo_objeto: (v) => localizeType(v, idioma),
+      };
       for (const f of filas) {
         const localizada = f.translated_fields && typeof f.translated_fields[key] === 'string'
           ? f.translated_fields[key] : f[key];
-        const v = transform((localizada || '').trim());
+        const v = transform(localizeByKey[key]
+          ? (localizeByKey[key]((localizada || '').trim()) || '')
+          : (localizada || '').trim());
         if (!v) continue;
         map.set(v, (map.get(v) || 0) + 1);
       }
@@ -299,7 +334,7 @@ exports.obtenerFiltros = async (req, res) => {
     const sinFecha = filas.filter(f => deriveYear(f) === null).length;
     res.json({
       total: filas.length,
-      culturas: countBy('estilo_cultura', normalizeCulture),
+      culturas: countBy('estilo_cultura'),
       materiales: countBy('material_tecnica'),
       regiones: countBy('lugar_origen'),
       tipos: countBy('tipo_objeto'),
@@ -394,7 +429,8 @@ exports.regions = async (req, res) => {
     const idioma = readEnum(getQuery(req), 'idioma', ['es', 'en'], { defaultValue: 'es' });
     const filas = await catalogService.getCatalog({ idioma });
     const listaRegiones = [...new Set(
-      filas.map((f) => f.lugar_origen).filter((v) => v && v !== 'NULL')
+      filas.map((f) => localizePlace(f.lugar_origen, idioma))
+        .filter((v) => v && v !== 'NULL')
     )];
     
     res.json({ regions: listaRegiones });
