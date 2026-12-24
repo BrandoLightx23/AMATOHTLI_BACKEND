@@ -652,3 +652,116 @@ de seguridad; requiere `npm ci` previo.
   `wikidata`/`commons`/`legacy` coherente en cultura/lugar (refresco y
   limpieza solo de campos gestionados por Wikidata) y `descripcion` solo
   se rellena si está vacía.
+
+### 11.1 Rama de Isaac, ajustes y fusión
+
+- Rama `chore/eliminar-rutas-residuales` (Isaac): puntos **3.1–3.7** del
+  plan de seguridad en código + dockerización, evaluada antes de fusionar.
+  3.1–3.5 completos (rutas residuales `/api/proxy`, `/api/check-urls` y
+  `/api/wiki` eliminadas con pruebas 404; estático y scripts locales fuera;
+  validación estricta `lib/params.js` — los 500 conocidos ahora son 400;
+  cabeceras/CORS; errores JSON genéricos sin trazas, independientes de
+  `NODE_ENV`). 3.6/3.7 parciales al evaluar.
+- Ajustes menores previos a la fusión: dependencias huérfanas `cloudinary`
+  y `sharp` retiradas; caché TTL 30 s extendida a `/filters`,
+  `/objects/anio/:year`, `/regions` y `/colecciones`; `scripts/` fuera de
+  la imagen de producción; `engines: node >=24 <25`. `localImage` se
+  conserva porque el front lo usa como fallback.
+- Puntos restantes **3.8 y 4.1–4.4** terminados y fusionados a `main` vía
+  PR #4 (merge `d3fbc86`): consistencia entre endpoints, años negativos
+  (4.1/QA-01), sync acotado (4.2/QA-03), menores (4.3) y suite en verde
+  (4.4). Paginación obligatoria descartada: rompía el front, que filtra el
+  catálogo completo en cliente; el escalado se resuelve con caché TTL,
+  rate limit por IP, pooler de Supabase y, si el volumen lo pide,
+  paginación opcional compatible + caché HTTP/ETag + compresión.
+- Docker: multi-stage `node:24-alpine`, usuario no root, `.env` fuera de
+  la imagen (`.dockerignore`), healthcheck a `/api`, compose con Postgres
+  local opcional sin puerto expuesto y contraseña obligatoria por entorno.
+  **Build no probado**: no hay Docker instalado en la PC de Brando ni
+  daemon en el entorno de trabajo; verificación estática solamente.
+- Verificación local en la PC de Brando (2026-12-24): `npm ci` limpio,
+  **`npm audit`: 0 vulnerabilidades**, suite en verde (158/158 en ese
+  momento; 161/161 tras el arreglo del pipeline de prosa).
+- Pendiente del propietario, fuera de código: **rotación/revocación de la
+  credencial de Cloudinary** en su cuenta (las variables ya salieron de
+  Render el 2026-12-16). Correo a la curaduría de Berna **descartado**
+  por Brando el 2026-12-24; las 9 piezas de Berna quedan como están.
+
+### 11.2 Años negativos y fechas en un solo formato
+
+- Contrato firmado: 271 piezas con año negativo, 17 en cero, 60 sin fecha
+  interpretable (antes 345 nulas y 0 negativos). Valdivia 2025.614:
+  `year=-2150`; `/desconocidos` = 60; `/anio/-400` responde piezas a. C.
+- Presentación normalizada a un solo estilo en capa de lectura
+  (`normalizeDateDisplay`): ES «circa 750 d. C.», «100 a. C. – 700 d. C.»,
+  «siglos I–VIII d. C.»; EN «circa 750 CE», «100 BCE – 700 CE». Era en
+  ambos extremos, raya espaciada, «circa» en vez de hacia/ca./c.
+  `fechaMuseo` intacta: solo se normaliza la presentación.
+- Automático para colecciones futuras: parser (`lib/years.js`) y formato
+  viven en capa de lectura; un formato no reconocido queda sin fecha
+  honesta y reportable en `/api/objects/desconocidos`, nunca inventado.
+
+### 11.3 Traducciones: auditoría, capa de localización y glosario
+
+- Mecanismo de Isaac localizado: el JSON es `objeto_traducciones.campos`
+  (JSONB); su script con LibreTranslate cubría título, descripción, tipo,
+  material y denominaciones. Cultura, lugar, fecha, créditos, dimensiones
+  y campos de museo de los overlays quedaban fuera: de ahí el inglés en
+  modo ES.
+- Nueva capa `lib/localize.js` (vocabulario controlado al leer). Fugas
+  antes → después: título 288 → 20, material 170 → 0, tipo 147 → 0,
+  créditos 348 → 2, fecha de museo 280 → 1.
+- Artefactos literales de MT corregidos en diccionario: *slip* = engobe
+  (no «deslizamiento»), *fired clay* = arcilla cocida (no «de fuego»),
+  *firing* = cocción (no «quema», 138 piezas), colgante (no «remolque»),
+  vasija (no «nave»), figura sentada (no «fija»), martillado, repujado.
+  La figura de Jaina lee «Arcilla cocida con engobe».
+- Glosario de dominio `lib/glosario-museo.tsv` (~263 entradas EN↔ES:
+  cerámica, metalurgia, lítica, textiles, iconografía; `no-traducir`
+  para tumbaga, metate, quipu…) + `lib/glossary.js` y pipeline
+  `scripts/translate-prose.js`. Decisión vigente: **sin Azure por ahora**,
+  LibreTranslate local en PC, manual por colección; detalle completo en
+  `docs/TRADUCCIONES.md`.
+- **Prosa pendiente, a cargo de Isaac** (hizo las traducciones la primera
+  vez; Brando no tiene LibreTranslate en su PC): 72 piezas, 69 textos
+  únicos, 32,835 caracteres de prosa de museo en inglés servida en ES.
+  Comandos exactos y paso de commit en `docs/TRADUCCIONES.md`.
+
+### 11.4 Títulos, incertidumbre y calidad de datos
+
+- «Sin título»/«Untitled»: 7 → 0. Las 7 tenían título real en su museo
+  (1940.509 «Adorno de frente» / "Forehead Ornament", etc.), recuperadas
+  vía overlay curado `RECOVERED_TITLES` en `lib/corrections.js`.
+- Marcador «(?)»: 47 objetos, incertidumbre real de la ficha del museo.
+  Se expresa en palabras sin perder la duda: «Colima (atribución
+  incierta)», «posiblemente Bolivia», «(fecha incierta)»,
+  «(identificación incierta)». En campos principales: 0.
+- Títulos-nombre de archivo: 217 → 0 (WLA, códigos LACMA/BMA, códigos de
+  foto Met). Las 6 WLA recuperaron título y metadatos desde la descripción
+  de Commons / etiqueta LACMA (p. ej. «Flauta de Nopiloa», 300–500 d. C.,
+  M.90.168.46). Una resultó duplicado de otra pieza y se fusionó como
+  foto alterna: **el catálogo pasa de 1,080 a 1,079** (9 colecciones).
+- Guardas generalizadas en capa de lectura (`lib/text-clean.js` +
+  `cleanFilenameTitle`), válidas para colecciones futuras: códigos de
+  foto en título 24 → 0, fecha dentro del título recortada solo si la
+  pieza ya tiene fecha, centinelas `N/A`/`null`/`s/n` 36 → 0 (contrato
+  `null`), entidades `&amp;`/mojibake decodificados 12 → 0, tipo-frase
+  de traducción no tapa el tipo del museo.
+- Cleveland 1952.233 recuperada desde su API CC0: imagen, cultura Chimú,
+  fecha 1185–1275 d. C., material, dimensiones y créditos. Sin imagen: 0.
+- Huecos honestos restantes: descripción vacía 989 (Rietberg no la
+  publica), créditos faltantes 718, cultura desconocida 124, sin fecha
+  54, prosa en inglés 72 piezas (pendiente Isaac, ver 11.3).
+
+### 11.5 Materiales canónicos
+
+- Normalización en backend (fuente de verdad; el front solo exhibe):
+  filtro de material de 195 valores sueltos a **77 materiales canónicos
+  y 20 técnicas** separadas (`lib/materials.js`): Cerámica 434, Piedra
+  192, Fibra natural 76, Concha 70, Oro 59; «AuCu» = «Aleación de oro y
+  cobre». Original conservado en `materialOriginal`; la búsqueda sigue
+  encontrando variantes («roca», «AuCu»). Colección y mapas 2D/3D filtran
+  por el vocabulario canónico.
+- Automático para colecciones futuras (capa de lectura); término
+  desconocido pasa tal cual y aparece en `materialesDesconocidos` de
+  `/api/filters`.

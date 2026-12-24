@@ -128,3 +128,29 @@ cual (no se inventa equivalencia), se registra en log una vez por
 término y aparece en `materialesDesconocidos` de `/api/filters`.
 Al añadirlo a `lib/materials.js` y `lib/glosario-museo.tsv`, todas las
 piezas con ese término quedan normalizadas en la siguiente lectura.
+
+## Pendiente: prosa en inglés, a cargo de Isaac (2026-12-24)
+
+Brando no tiene LibreTranslate en su PC y decidió dejar esta pasada a
+Isaac, que hizo las traducciones la primera vez. Estado medido con
+dry-run el 2026-12-24: **72 piezas, 69 textos únicos, 32,835 caracteres**
+de prosa de museo (overlay `descripcion_museo`, sobre todo Cleveland)
+servida en inglés en modo ES. El pipeline ya la recoge: antes solo veía
+filas de BD y reportaba 0 por traducir.
+
+Pasos para Isaac, con LibreTranslate local encendido:
+
+```powershell
+git pull
+node scripts/translate-prose.js --target es --dry-run
+node scripts/translate-prose.js --target es --qa-sample 10
+git add lib/prose-translations.json
+git commit -m "traducciones: prosa de museo en espanol"
+git push
+```
+
+El commit/push de `lib/prose-translations.json` es necesario: sin eso las
+traducciones quedan solo en la PC que corrió el pipeline y Render no las
+despliega. La capa de lectura sirve la traducción solo si el hash coincide
+con el texto actual; `estado: "revisada"` es intocable y la lista negra de
+artefactos bloquea guardar fichas con errores conocidos.
