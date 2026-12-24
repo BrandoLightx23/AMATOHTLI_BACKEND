@@ -46,3 +46,18 @@ test('artefacto tipo cultura se reemplaza por tipo del museo', () => {
   assert.equal(es.tipo_objeto, 'Metate');
   assert.equal(es.translated_fields.tipo_objeto, 'Metate');
 });
+
+test('flauta de Nopiloa: título-nombre de archivo y metadatos recuperados por id', () => {
+  const row = { id: 2879, numero_inventario: 'N/A', titulo: 'WLA lacma 300 cerámica flauta', translated_fields: { titulo: 'WLA lacma 300 cerámica flauta' } };
+  const [es] = applyCorrections([row], 'es');
+  assert.equal(es.titulo, 'Flauta de Nopiloa');
+  assert.equal(es.numero_inventario, 'M.90.168.46');
+  assert.equal(es.fecha, '300 d. C. – 500 d. C.');
+  assert.equal(es.dimensiones, '35.56 × 17.15 × 10.80 cm');
+  assert.equal(es.material_tecnica, 'Cerámica pintada con engobe');
+  assert.equal(es.translated_fields.material_tecnica, 'Cerámica pintada con engobe');
+  const [en] = applyCorrections([row], 'en');
+  assert.equal(en.titulo, 'Nopiloa Flute');
+  assert.equal(en.material_tecnica, 'Slip-painted ceramic');
+  assert.equal(row.titulo, 'WLA lacma 300 cerámica flauta');
+});

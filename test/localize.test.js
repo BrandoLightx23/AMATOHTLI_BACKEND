@@ -82,6 +82,12 @@ test('título, dimensiones, fuente, colección, autor', () => {
   assert.equal(localizeTitle('Head', 'es'), 'Cabeza');
   assert.equal(localizeTitle('Clevelandart', 'es'), 'Sin título');
   assert.equal(localizeTitle('Clevelandart', 'en'), 'Untitled');
+  // Títulos-nombre de archivo: se retira el artefacto, no se inventa.
+  assert.equal(localizeTitle('WLA lacma 1100 ceramic pipe', 'en'), 'Ceramic pipe');
+  assert.equal(localizeTitle('Hacha pulida LACMA AC1996.146.3', 'es'), 'Hacha pulida');
+  assert.equal(localizeTitle('Vasija cilíndrica BMA', 'es'), 'Vasija cilíndrica');
+  assert.equal(localizeTitle('Hacha MET vs1979 206 1210', 'es'), 'Hacha');
+  assert.equal(localizeTitle('Bag MET DP18716', 'en'), 'Bag');
   assert.equal(localizeTitle('Pachacamac, textile fragments, 600 800 ca. ♪', 'en'),
     'Pachacamac, textile fragments, 600 800 ca.');
   assert.equal(localizeDimensions('Overall: 4.6 x 7.2 cm', 'es'), 'Total: 4.6 x 7.2 cm');
