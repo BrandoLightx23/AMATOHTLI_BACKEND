@@ -56,6 +56,19 @@ node scripts/translate-prose.js --target es --coleccion cleveland-museum-of-art 
 El script anterior de Isaac, `scripts/translate-objects.js`, queda como
 legado; el flujo nuevo es `scripts/translate-prose.js`.
 
+### Prosa de museo de los overlays (descripcion_museo)
+
+La prosa sustantiva de Cleveland no vive en `objetos`: está en
+`lib/museum-enrichment-data.json` (filas de BD enriquecidas y filas
+virtuales de la colección `cleveland-museum-of-art`). El pipeline la
+recoge del catálogo enriquecido, deduplica textos repetidos por
+sha256 y guarda el resultado en `lib/prose-translations.json`, que la
+capa de lectura sirve en ES solo si el hash coincide con el texto
+actual. Tras la corrida hay que **commitear y pushear ese archivo**
+para que Render lo despliegue. `--coleccion` acepta los slugs de la
+API, incluido `cleveland-museum-of-art`. Lo revisado a mano se marca
+`estado: "revisada"` en ese archivo y el pipeline no lo pisa.
+
 ## Proveedores opcionales (no requeridos)
 
 Si en el futuro se quiere MT en la nube, el mismo script acepta:

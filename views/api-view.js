@@ -8,6 +8,7 @@ const {
   VIRTUAL_COLLECTION: MANUAL_VIRTUAL_COLLECTION,
 } = require('../lib/manual-museums');
 const { pickDescription } = require('../lib/descriptions');
+const { translatedMuseumProse } = require('../lib/prose-translations');
 const {
   localizeCulture, localizeMuseumCulture, localizeOriginalCulture,
   localizePlace, localizeMaterial, localizeType, localizeTitle,
@@ -118,9 +119,12 @@ function mapRowToObject(f, idioma = 'es') {
   const fechaLocalizada = localizeDateText(f.fecha, idioma, { normalizar: true });
   // Solo prosa que aporta información adicional; las descripciones
   // redundantes con la tabla de metadatos se sirven como null.
+  // Prosa de museo de los overlays: traducción del pipeline manual
+  // (lib/prose-translations.json) si existe para este texto exacto.
+  const prosaMuseo = translatedMuseumProse(museo.descripcion_museo, idioma);
   const descripcionCompleta = localizeDescription(pickDescription({
     descripcionCompleta: localized('descripcion', f.descripcion),
-    descripcionMuseo: museo.descripcion_museo,
+    descripcionMuseo: prosaMuseo,
   }), idioma);
   return {
     id: f.id,
@@ -187,7 +191,7 @@ function mapRowToObject(f, idioma = 'es') {
     fechaMuseo: localizeDateText(museo.fecha_museo, idioma) || null,
     culturaMuseo: localizeMuseumCulture(museo.cultura_museo, idioma) || null,
     lugarHallazgo: localizeFindSpot(museo.lugar_hallazgo, idioma) || null,
-    descripcionMuseo: localizeDescription(museo.descripcion_museo, idioma) || null,
+    descripcionMuseo: localizeDescription(prosaMuseo, idioma) || null,
     procedencia: cleanTextList(museo.procedencia || []),
     citas: cleanTextList(museo.citas || []),
     wikidataQid: museo.wikidata_qid || null,

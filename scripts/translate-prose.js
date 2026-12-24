@@ -27,7 +27,11 @@
 // una colección ya traducida cuesta 0 caracteres en la siguiente pasada.
 
 const { createHash } = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
 const db = require('../config/db');
+const { buildCatalogQuery, enrichCatalog } = require('../lib/catalog-service');
+const { proseHash, looksEnglish } = require('../lib/prose-translations');
 const {
   loadGlossary,
   applyGlossary,
@@ -213,6 +217,48 @@ async function saveJob(job, target, provider) {
   `, [job.id, target, JSON.stringify(job.translatedFields), job.sourceHash, provider]);
 }
 
+// --- Prosa de museo de los overlays (descripcion_museo) ---
+// No vive en objetos: enriquecimiento Cleveland/Met sobre filas de BD,
+// filas virtuales de la colección amplia (slug cleveland-museum-of-art)
+// y curaduría manual. Se recoge del catálogo ya enriquecido (lo que la
+// API sirve, duplicados fusionados) y se guarda en
+// lib/prose-translations.json por hash del texto fuente; al terminar la
+// corrida hay que commitear y pushear ese archivo para que Render lo
+// sirva. Solo destino es: la fuente ya está en inglés.
+const PROSE_FILE = path.join(__dirname, '..', 'lib', 'prose-translations.json');
+
+function loadProseEntries(file = PROSE_FILE) {
+  try {
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return data.entries || {};
+  } catch { return {}; }
+}
+
+function collectOverlayJobs(catalog, { collection = null, target = 'es', entries = {} } = {}) {
+  const byHash = new Map();
+  let pieces = 0; let unchanged = 0; let reviewed = 0;
+  if (target !== 'es') return { jobs: [], pieces, unchanged, reviewed };
+  for (const row of catalog) {
+    const text = row.museum_enrichment && row.museum_enrichment.descripcion_museo;
+    if (!text || !looksEnglish(text)) continue;
+    if (collection && row.coleccion_slug !== collection) continue;
+    pieces += 1;
+    const hash = proseHash(text);
+    const existing = entries[hash];
+    if (existing && existing.estado === 'revisada') { reviewed += 1; continue; }
+    if (existing && existing.es) { unchanged += 1; continue; }
+    if (!byHash.has(hash)) byHash.set(hash, { hash, text: text.trim(), pieces: [] });
+    byHash.get(hash).pieces.push(row.id);
+  }
+  return { jobs: [...byHash.values()], pieces, unchanged, reviewed };
+}
+
+async function loadCatalog() {
+  const { query, params } = buildCatalogQuery();
+  const { rows } = await db.query(query, [...params, 'es']);
+  return enrichCatalog(rows, 'es');
+}
+
 async function run(argv = process.argv) {
   const args = parseArgs(argv);
   if (args.help) {
@@ -223,6 +269,12 @@ async function run(argv = process.argv) {
   const entries = loadGlossary();
   const direction = directionFor(args.target);
   const rows = await loadRows(args.collection, args.target);
+  const proseEntries = loadProseEntries();
+  const overlay = collectOverlayJobs(await loadCatalog(), {
+    collection: args.collection, target: args.target, entries: proseEntries,
+  });
+  const overlaySelected = overlay.jobs.slice(0, args.limit || overlay.jobs.length);
+  const overlayChars = overlaySelected.reduce((sum, j) => sum + j.text.length, 0);
 
   const jobs = [];
   let skippedReviewed = 0;
@@ -245,7 +297,10 @@ async function run(argv = process.argv) {
     + `sin cambios: ${skippedUnchanged}; revisadas (intocables): ${skippedReviewed}`);
   console.log(`Caracteres de prosa a enviar a MT: ${proseChars} `
     + '(vocabulario controlado resuelto con glosario, 0 caracteres)');
-  if (args.dryRun || !selected.length) {
+  console.log(`Prosa de museo (overlay): ${overlay.pieces} piezas, `
+    + `${overlaySelected.length} textos únicos por traducir (${overlayChars} caracteres), `
+    + `sin cambios: ${overlay.unchanged}, revisadas: ${overlay.reviewed}`);
+  if (args.dryRun || (!selected.length && !overlaySelected.length)) {
     if (args.dryRun) console.log('Dry-run: no se llamó al proveedor ni se modificó la base.');
     return;
   }
@@ -286,6 +341,42 @@ async function run(argv = process.argv) {
     console.log(`Guardadas: ${saved}; marcadas sin guardar: ${flagged}; avance ${Math.min(i + BATCH, selected.length)}/${selected.length}`);
   }
 
+  if (overlaySelected.length) {
+    let overlaySaved = 0; let overlayFlagged = 0;
+    for (let i = 0; i < overlaySelected.length; i += BATCH) {
+      const batch = overlaySelected.slice(i, i + BATCH);
+      const translations = await translateBatch(batch.map(j => j.text), args, entries);
+      batch.forEach((job, index) => {
+        const artifacts = checkArtifacts(translations[index], args.target);
+        if (artifacts.length) {
+          overlayFlagged += 1;
+          console.log(`  ⚠ prosa overlay ${job.hash.slice(0, 8)} NO guardada, artefactos: ${[...new Set(artifacts)].join(', ')}`);
+          return;
+        }
+        proseEntries[job.hash] = {
+          es: translations[index],
+          estado: 'automatica',
+          proveedor: args.provider,
+          piezas: job.pieces,
+          actualizado_en: new Date().toISOString(),
+        };
+        overlaySaved += 1;
+        if (qaPairs.length < args.qaSample) {
+          qaPairs.push({ id: job.pieces[0], source: job.text, translated: translations[index] });
+        }
+      });
+    }
+    const data = {
+      version: 1,
+      descripcion: 'Traducciones de prosa de museo (descripcion_museo de los overlays) '
+        + 'generadas por scripts/translate-prose.js. Clave: sha256 del texto fuente.',
+      entries: proseEntries,
+    };
+    fs.writeFileSync(PROSE_FILE, `${JSON.stringify(data, null, 1)}\n`);
+    console.log(`Prosa overlay guardada en lib/prose-translations.json: ${overlaySaved} textos; `
+      + `marcados sin guardar: ${overlayFlagged}. Commitea y pushea ese archivo para desplegar.`);
+  }
+
   if (qaPairs.length) {
     console.log(`\nQA back-translation (${qaPairs.length} descripciones, ${args.target} -> inverso):`);
     const backArgs = { ...args, target: args.target === 'es' ? 'en' : 'es' };
@@ -307,6 +398,8 @@ if (require.main === module) {
 }
 
 module.exports = {
+  collectOverlayJobs,
+  loadProseEntries,
   CONTROLLED_FIELDS,
   PROSE_FIELDS,
   parseArgs,
