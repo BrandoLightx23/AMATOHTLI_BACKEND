@@ -109,7 +109,7 @@ function mapRowToObject(f, idioma = 'es') {
   const tipoObjeto = localizeType(isPhraseType(tipoCrudo) && f.tipo_objeto && !isPhraseType(f.tipo_objeto) ? f.tipo_objeto : tipoCrudo, idioma);
   const tipoDerivado = tipoObjeto || (() => {
     const t = titulo.toLowerCase();
-    const reglas = [[/cuchillo|tumi/,'Cuchillo','Knife'],[/vasija|cuenco|copa|qero/,'Vasija','Vessel'],[/máscara|mascara/,'Máscara','Mask'],[/fragmentos textiles|textil/,'Textil','Textile'],[/metate/,'Metate','Metate'],[/pipa/,'Pipa','Pipe'],[/escudo/,'Escudo','Shield'],[/báculo|baculo/,'Báculo','Staff'],[/figura|cabeza|quetzalcoatl|cocijo/,'Figura','Figure']];
+    const reglas = [[/cuchillo|tumi/,'Cuchillo','Knife'],[/vasija|cuenco|copa|qero/,'Vasija','Vessel'],[/máscara|mascara/,'Máscara','Mask'],[/fragmentos textiles|textil/,'Textil','Textile'],[/metate/,'Metate','Metate'],[/pipa/,'Pipa','Pipe'],[/escudo/,'Escudo','Shield'],[/báculo|baculo/,'Báculo','Staff'],[/mortero|mortar/,'Mortero','Mortar'],[/pedernal|flint/,'Pedernal','Flint'],[/celta|celt/,'Celta','Celt'],[/vessel|bowl/,'Vasija','Vessel'],[/mask/,'Máscara','Mask'],[/pipe/,'Pipa','Pipe'],[/figura|figure|cabeza|head|quetzalcoatl|cocijo|lord/,'Figura','Figure']];
     const r = reglas.find(([re]) => re.test(t));
     return r ? (idioma === 'en' ? r[2] : r[1]) : '';
   })();
