@@ -1,0 +1,270 @@
+# Glosario de dominio AMATOHTLI EN->ES (2026-12-24)
+# Columnas: en	es	categoria	tipo
+# tipo: termino | no-traducir (nombre propio/cultura, se conserva tal cual)
+# Regla: vocabulario controlado (material/tipo/cultura/fecha/creditos) se
+# resuelve con este diccionario, nunca con MT. La prosa va a MT con estos
+# terminos como diccionario dinamico (Azure) o glosario (DeepL).
+en	es	categoria	tipo
+slip	engobe	ceramica	termino
+fired clay	arcilla cocida	ceramica	termino
+earthenware	cerámica	ceramica	termino
+firing	cocción	ceramica	termino
+burnished	bruñido	ceramica	termino
+burnishing	bruñido	ceramica	termino
+vessel	vasija	ceramica	termino
+stirrup vessel	vasija de estribo	ceramica	termino
+whistling vessel	vasija silbadora	ceramica	termino
+bridge-spout vessel	vasija de pico puente	ceramica	termino
+double-spout vessel	vasija de doble pico	ceramica	termino
+effigy vessel	vasija efigie	ceramica	termino
+portrait vessel	vasija retrato	ceramica	termino
+bowl	cuenco	ceramica	termino
+jar	jarra	ceramica	termino
+jug	cántaro	ceramica	termino
+bottle	botella	ceramica	termino
+cup	vaso	ceramica	termino
+beaker	vaso	ceramica	termino
+plate	plato	ceramica	termino
+dish	plato	ceramica	termino
+tripod vessel	vasija trípode	ceramica	termino
+tetrapod vessel	vasija tetrápode	ceramica	termino
+cylinder vessel	vasija cilíndrica	ceramica	termino
+lime container	recipiente para cal	ceramica	termino
+lime spoon	cucharilla para cal	ceramica	termino
+incense burner	incensario	ceramica	termino
+censer	incensario	ceramica	termino
+urn	urna	ceramica	termino
+funerary urn	urna funeraria	ceramica	termino
+figurine	figurilla	ceramica	termino
+stamp	sello	ceramica	termino
+roller stamp	sello cilíndrico	ceramica	termino
+negative painting	pintura en negativo	ceramica	termino
+resist painting	pintura con reserva	ceramica	termino
+polychrome	policromo	ceramica	termino
+monochrome	monocromo	ceramica	termino
+bichrome	bicromo	ceramica	termino
+glaze	vidriado	ceramica	termino
+paste	pasta	ceramica	termino
+temper	desgrasante	ceramica	termino
+coil-built	modelado por rollos	ceramica	termino
+mold-made	hecho en molde	ceramica	termino
+hand-modeled	modelado a mano	ceramica	termino
+appliqué	aplicación	ceramica	termino
+incised	inciso	ceramica	termino
+excised	esciso	ceramica	termino
+impressed	impreso	ceramica	termino
+punctate	punteado	ceramica	termino
+painted	pintado	ceramica	termino
+redware	cerámica roja	ceramica	termino
+blackware	cerámica negra	ceramica	termino
+orangeware	cerámica naranja	ceramica	termino
+hammered	martillado	metalurgia	termino
+cast	fundido	metalurgia	termino
+casting	fundición	metalurgia	termino
+lost-wax casting	fundición a la cera perdida	metalurgia	termino
+embossed	repujado	metalurgia	termino
+repoussé	repujado	metalurgia	termino
+sheet gold	lámina de oro	metalurgia	termino
+gold sheet	lámina de oro	metalurgia	termino
+alloy	aleación	metalurgia	termino
+gold alloy	aleación de oro	metalurgia	termino
+copper alloy	aleación de cobre	metalurgia	termino
+tumbaga	tumbaga	metalurgia	no-traducir
+ear spool	orejera	metalurgia	termino
+earflare	orejera	metalurgia	termino
+nose ornament	ornamento nasal	metalurgia	termino
+pectoral	pectoral	metalurgia	termino
+pendant	colgante	metalurgia	termino
+bell	cascabel	metalurgia	termino
+tweezers	pinzas	metalurgia	termino
+needle	aguja	metalurgia	termino
+awl	punzón	metalurgia	termino
+chisel	cincel	metalurgia	termino
+axe	hacha	metalurgia	termino
+axe money	hacha moneda	metalurgia	termino
+ingot	lingote	metalurgia	termino
+gilded	dorado	metalurgia	termino
+depletion gilding	dorado por oxidación	metalurgia	termino
+soldering	soldadura	metalurgia	termino
+annealing	recocido	metalurgia	termino
+celt	hacha pulida	litica	termino
+eccentric flint	pedernal excéntrico	litica	termino
+chipped	tallado	litica	termino
+ground stone	piedra pulida	litica	termino
+metate	metate	litica	no-traducir
+mano	mano de metate	litica	termino
+obsidian	obsidiana	litica	termino
+jade	jade	litica	termino
+jadeite	jadeíta	litica	termino
+greenstone	piedra verde	litica	termino
+flint	pedernal	litica	termino
+chert	sílex	litica	termino
+basalt	basalto	litica	termino
+andesite	andesita	litica	termino
+diorite	diorita	litica	termino
+granite	granito	litica	termino
+slate	pizarra	litica	termino
+alabaster	alabastro	litica	termino
+onyx marble	mármol de ónix	litica	termino
+travertine	travertino	litica	termino
+turquoise	turquesa	litica	termino
+shell	concha	materiales	termino
+mother-of-pearl	nácar	materiales	termino
+bone	hueso	materiales	termino
+antler	asta	materiales	termino
+wood	madera	materiales	termino
+fiber	fibra	materiales	termino
+cotton	algodón	materiales	termino
+wool	lana	materiales	termino
+feather	pluma	materiales	termino
+feathers	plumas	materiales	termino
+resin	resina	materiales	termino
+copal	copal	materiales	no-traducir
+rubber	caucho	materiales	termino
+leather	cuero	materiales	termino
+hide	piel	materiales	termino
+cane	caña	materiales	termino
+reed	junco	materiales	termino
+weaving	tejeduría	textiles	termino
+woven	tejido	textiles	termino
+knitting	punto	textiles	termino
+knotting	anudado	textiles	termino
+fringe	fleco	textiles	termino
+slit tapestry	tapiz con ranuras	textiles	termino
+tapestry	tapiz	textiles	termino
+embroidery	bordado	textiles	termino
+brocade	brocado	textiles	termino
+warp	urdimbre	textiles	termino
+weft	trama	textiles	termino
+plain weave	tejido plano	textiles	termino
+twill	sarga	textiles	termino
+gauze	gasa	textiles	termino
+tunic	túnica	textiles	termino
+mantle	manto	textiles	termino
+headband	banda para la cabeza	textiles	termino
+bag	bolsa	textiles	termino
+standing figure	figura de pie	escultura	termino
+seated figure	figura sentada	escultura	termino
+kneeling figure	figura arrodillada	escultura	termino
+reclining figure	figura reclinada	escultura	termino
+figure	figura	escultura	termino
+head	cabeza	escultura	termino
+mask	máscara	escultura	termino
+finial	remate	escultura	termino
+plaque	placa	escultura	termino
+stela	estela	escultura	termino
+altar	altar	escultura	termino
+yoke	yugo	escultura	termino
+hacha	hacha	escultura	no-traducir
+palma	palma	escultura	no-traducir
+ballgame	juego de pelota	iconografia	termino
+ballplayer	jugador de pelota	iconografia	termino
+freehand	a mano alzada	iconografia	termino
+glyph	glifo	iconografia	termino
+hieroglyph	jeroglífico	iconografia	termino
+codex	códice	iconografia	termino
+deity	deidad	iconografia	termino
+ancestor	ancestro	iconografia	termino
+offering	ofrenda	iconografia	termino
+cache	escondrijo	iconografia	termino
+burial	entierro	iconografia	termino
+tomb	tumba	iconografia	termino
+shaman	chamán	iconografia	termino
+transformation	transformación	iconografia	termino
+were-jaguar	jaguar antropomorfo	iconografia	termino
+bead	cuenta	joyeria	termino
+beads	cuentas	joyeria	termino
+necklace	collar	joyeria	termino
+bracelet	pulsera	joyeria	termino
+ring	anillo	joyeria	termino
+labret	bezote	joyeria	termino
+nose ring	argolla nasal	joyeria	termino
+forehead ornament	adorno de frente	joyeria	termino
+headdress	tocado	joyeria	termino
+mirror	espejo	joyeria	termino
+spindle whorl	malacate	textiles	termino
+whorl	malacate	textiles	termino
+loom	telar	textiles	termino
+backstrap loom	telar de cintura	textiles	termino
+pipe	pipa	uso	termino
+spoon	cuchara	uso	termino
+knife	cuchillo	uso	termino
+blade	hoja	uso	termino
+spear thrower	propulsor	uso	termino
+atlatl	átlatl	uso	no-traducir
+dart	dardo	uso	termino
+shield	escudo	uso	termino
+club	maza	uso	termino
+mace	maza	uso	termino
+rattle	sonaja	uso	termino
+flute	flauta	uso	termino
+whistle	silbato	uso	termino
+drum	tambor	uso	termino
+trumpet	trompeta	uso	termino
+accession number	número de inventario	museo	termino
+inventory number	número de inventario	museo	termino
+credit line	línea de crédito	museo	termino
+gift of	donación de	museo	termino
+bequest of	legado de	museo	termino
+purchase	adquisición	museo	termino
+provenance	procedencia	museo	termino
+find spot	lugar de hallazgo	museo	termino
+dimensions	dimensiones	museo	termino
+medium	medio	museo	termino
+unknown	desconocido	museo	termino
+attributed to	atribuido a	museo	termino
+circa	hacia	museo	termino
+century	siglo	museo	termino
+BCE	a. C.	museo	termino
+CE	d. C.	museo	termino
+culture	cultura	museo	termino
+people	pueblo	museo	termino
+style	estilo	museo	termino
+period	periodo	museo	termino
+region	región	museo	termino
+north coast	costa norte	geografia	termino
+south coast	costa sur	geografia	termino
+central coast	costa central	geografia	termino
+highlands	tierras altas	geografia	termino
+lowlands	tierras bajas	geografia	termino
+central Andes	Andes centrales	geografia	termino
+Gulf Coast	Costa del Golfo	geografia	termino
+Mesoamerica	Mesoamérica	geografia	termino
+Central America	América Central	geografia	termino
+Maya	maya	culturas	no-traducir
+Olmec	olmeca	culturas	termino
+Mixtec	mixteca	culturas	termino
+Zapotec	zapoteca	culturas	termino
+Toltec	tolteca	culturas	termino
+Aztec	mexica	culturas	termino
+Mexica	mexica	culturas	no-traducir
+Chimu	chimú	culturas	termino
+Chavin	chavín	culturas	termino
+Nazca	nazca	culturas	no-traducir
+Wari	wari	culturas	no-traducir
+Tiwanaku	tiwanaku	culturas	no-traducir
+Inca	inca	culturas	no-traducir
+Moche	moche	culturas	no-traducir
+Sican	sicán	culturas	termino
+Lambayeque	lambayeque	culturas	no-traducir
+Teotihuacan	teotihuacán	culturas	termino
+Mezcala	mezcala	culturas	no-traducir
+Colima	colima	culturas	no-traducir
+Jalisco	jalisco	culturas	no-traducir
+Nayarit	nayarit	culturas	no-traducir
+Veracruz	veracruz	culturas	no-traducir
+Huastec	huasteca	culturas	termino
+Totonac	totonaca	culturas	termino
+Purepecha	purépecha	culturas	termino
+Diaguita	diaguita	culturas	no-traducir
+Cupisnique	cupisnique	culturas	no-traducir
+Recuay	recuay	culturas	no-traducir
+Salasaca	salasaca	culturas	no-traducir
+Quipu	quipu	culturas	no-traducir
+kero	quero	culturas	termino
+chemamull	chemamüll	culturas	no-traducir
+gold	oro	materiales	termino
+silver	plata	materiales	termino
+copper	cobre	materiales	termino
+clay	arcilla	materiales	termino
+stone	piedra	materiales	termino

@@ -1,0 +1,87 @@
+# Traducciones AMATOHTLI: glosario y pipeline
+
+## Decisión vigente (2026-12-24)
+
+Sin Azure por ahora. La ruta principal es **LibreTranslate local** en la PC
+de quien corre el pipeline, con el glosario de dominio aplicado. Azure y
+DeepL quedan como proveedores **opcionales** ya soportados por el script,
+sin registro como requisito; se activan solo si algún día el volumen o la
+calidad lo piden.
+
+## Cómo funciona
+
+Tres capas, en este orden:
+
+1. **Vocabulario controlado, nunca MT.** `tipo_objeto` y
+   `material_tecnica` se resuelven con `lib/glosario-museo.tsv` (EN↔ES,
+   cerámica, metalurgia, lítica, textiles, iconografía, joyería, uso,
+   museo, geografía y culturas; los nombres de cultura marcados
+   `no-traducir` se conservan). Así *slip* es siempre **engobe** y
+   *fired clay* **arcilla cocida**, sin depender del motor.
+2. **Prosa con MT + glosario.** Solo `titulo`, `descripcion` y
+   `otras_denominaciones` van al proveedor. Con LibreTranslate el glosario
+   se aplica como post-corrección terminológica; con Azure como
+   diccionario dinámico por petición; con DeepL como glosario subido.
+3. **QA.** Lista negra de artefactos (`deslizamiento`, `arcilla de fuego`,
+   `arcilla, quema`, `oro martillo`, `figura fija`, `remolques`…): una
+   ficha que los contenga **no se guarda** y se reporta. `--qa-sample N`
+   retraduce N descripciones en sentido inverso para comparar contra el
+   original; divergencias de término = entrada nueva al glosario.
+
+El resto de metadatos (cultura, lugar, fecha, créditos, dimensiones) ya lo
+localiza `lib/localize.js` al leer; este pipeline no los toca.
+
+## Uso en la PC (por colección, una pasada)
+
+Requisitos: LibreTranslate local escuchando en `http://127.0.0.1:5000`
+(o `LIBRETRANSLATE_URL` en el `.env` local) y las credenciales de BD que ya
+usa el backend. Ninguna clave va al repo ni a Render.
+
+```powershell
+# 1. Estimar sin gastar ni guardar: caracteres de prosa de la colección
+node scripts/translate-prose.js --target es --coleccion cleveland-museum-of-art --dry-run
+
+# 2. Traducir la colección con QA de muestra
+node scripts/translate-prose.js --target es --coleccion cleveland-museum-of-art --qa-sample 30
+```
+
+- `--coleccion SLUG` (alias `--collection`): una pasada por colección.
+- `--target es|en`, `--limit N`, `--dry-run` (solo estima caracteres).
+- **Idempotente:** salta `estado='revisada'` y fichas cuyo `source_hash`
+  no cambió. Re-correr una colección ya traducida cuesta 0 caracteres;
+  solo se retraduce lo que cambió en la fuente.
+- Lo aprobado a mano se marca `estado='revisada'` en
+  `objeto_traducciones` y el pipeline nunca lo pisa.
+
+El script anterior de Isaac, `scripts/translate-objects.js`, queda como
+legado; el flujo nuevo es `scripts/translate-prose.js`.
+
+## Proveedores opcionales (no requeridos)
+
+Si en el futuro se quiere MT en la nube, el mismo script acepta:
+
+- `--provider azure` con `AZURE_TRANSLATOR_KEY` y
+  `AZURE_TRANSLATOR_REGION` en el `.env` local. El nivel F0 da
+  2.000.000 de caracteres/mes gratis; sería prudente si el catálogo
+  crece a miles de objetos y se quiere una pasada rápida por colección
+  sin depender de la PC. Hoy no hace falta registrarse.
+- `--provider deepl` con `DEEPL_API_KEY` (y `DEEPL_GLOSSARY_ID` si se
+  sube el glosario; `lib/glossary.js` exporta `deeplGlossaryTsv`).
+
+## Escala: matemática de caracteres
+
+Medido sobre el catálogo actual (1.080 piezas): todos los campos de texto
+suman ≈141.000 caracteres en un sentido (≈131 por pieza) y la prosa
+pendiente ≈37.000 (≈34 por pieza). Como el vocabulario controlado ya no
+viaja al MT, el costo por pieza nueva es solo su prosa.
+
+| Escala | Prosa aprox. | LibreTranslate local | Azure F0 (2M/mes, opcional) |
+|---|---:|---|---|
+| 1.080 piezas (hoy) | ≈37 mil pendiente | minutos en local | 2 % del mes |
+| 5.000 piezas | ≈0,65 millones | una tarde por lotes | 1/3 del mes |
+| 10.000 piezas | ≈1,3 millones | varias sesiones | cabe en un mes |
+| 15.000 piezas | ≈2 millones | varias sesiones | justo un mes |
+
+Con una pasada por colección y la idempotencia por `source_hash`, el
+costo recurrente es solo el de las piezas nuevas o modificadas, no el
+del catálogo completo.
