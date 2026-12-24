@@ -102,3 +102,20 @@ test('descripción: solo artefactos puntuales, prosa intacta', () => {
   const prose = 'Greenstone ornaments were part of Maya nobles’ regalia.';
   assert.equal(localizeDescription(prose, 'es'), prose);
 });
+
+test('artefactos literales cerámicos: slip/fired no son deslizamiento/fuego', () => {
+  assert.equal(localizeMaterial('Arcilla de fuego y deslizamiento', 'es'),
+    'Arcilla cocida con engobe');
+  assert.equal(localizeMaterial('Arcilla de fuego', 'es'), 'Arcilla cocida');
+  assert.equal(localizeMaterial('Fired clay and slip', 'es'),
+    'Arcilla cocida con engobe');
+  assert.equal(localizeMaterial('Cerámica, deslizamiento, pigmento', 'es'),
+    'Cerámica con engobe y pigmento');
+  assert.equal(localizeMaterial('Oro martillo', 'es'), 'Oro martillado');
+  assert.equal(localizeMaterial('arcilla, quema', 'es'), 'arcilla, cocción');
+  assert.equal(localizeTitle('Nave de estribo con Jaguar', 'es'),
+    'Vasija de estribo con Jaguar');
+  assert.equal(localizeTitle('Gráfico permanente', 'es'), 'Figura de pie');
+  assert.equal(localizeTitle('Figura fija', 'es'), 'Figura sentada');
+  assert.equal(localizeTitle('Remolques de aves', 'es'), 'Colgantes de aves');
+});
