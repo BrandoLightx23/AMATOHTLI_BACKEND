@@ -15,6 +15,7 @@ const {
   localizeCollectionName, localizeAuthor, localizeFindSpot, localizeDescription,
 } = require('../lib/localize');
 const { deriveYear } = require('../lib/years');
+const { normalizeMaterial, unknownMaterialTerms } = require('../lib/materials');
 const { catalogService, getCatalogCacheTtlMs } = require('../lib/catalog-service');
 const { createTtlCache } = require('../lib/ttl-cache');
 const {
@@ -39,9 +40,13 @@ function matchesTextFilters(f, { cultura, material, region, q } = {}, idioma = '
   }
   const materialLocalizado = localizeMaterial(
     (f.translated_fields && f.translated_fields.material_tecnica) || f.material_tecnica, idioma);
+  const materialCanonico = normalizeMaterial(materialLocalizado, idioma);
   if (material
     && !matchesSearchText(f.material_tecnica, material)
     && !matchesSearchText(materialLocalizado, material)
+    && !matchesSearchText(materialCanonico.display, material)
+    && !materialCanonico.materiales.some((m) => matchesSearchText(m, material))
+    && !materialCanonico.tecnicas.some((m) => matchesSearchText(m, material))
     && !matchesSearchText(f.material_original, material)
     && !matchesSearchText(f.museum_enrichment?.material_original, material)) {
     return false;
@@ -96,7 +101,9 @@ function mapRowToObject(f, idioma = 'es') {
   // museo pisan material/tipo/lugar/fecha/creditos con texto del museo.
   // lib/localize.js traduce el vocabulario controlado restante al leer.
   const titulo = localizeTitle(localized('titulo', f.titulo), idioma);
-  const material = localizeMaterial(localized('material_tecnica', f.material_tecnica), idioma);
+  const materialLocalizado = localizeMaterial(localized('material_tecnica', f.material_tecnica), idioma);
+  const materialCanonico = normalizeMaterial(materialLocalizado, idioma);
+  const material = materialCanonico.display;
   const tipoObjeto = localizeType(localized('tipo_objeto', f.tipo_objeto), idioma);
   const dimensiones = localizeDimensions(localized('dimensiones', f.dimensiones), idioma);
   const lugarOrigen = localizePlace(f.lugar_origen, idioma);
@@ -144,6 +151,12 @@ function mapRowToObject(f, idioma = 'es') {
     fecha: fechaLocalizada || '',
     tipo_objeto: tipoObjeto || '',
     material_tecnica: material || 'N/A',
+    // Vocabulario canónico para filtros (lib/materials.js, capa de
+    // lectura: aplica también a colecciones futuras sin re-sync).
+    materiales: materialCanonico.materiales,
+    tecnicas: materialCanonico.tecnicas,
+    materialOriginal: materialLocalizado && materialLocalizado !== material
+      ? materialLocalizado : null,
     numero_inventario: f.numero_inventario || 'N/A',
     dimensiones: dimensiones || 'N/A',
     creditos: localizeCredits(f.creditos || '', idioma),
@@ -335,12 +348,28 @@ exports.obtenerFiltros = async (req, res) => {
       }
       return [...map.entries()].map(([valor, total]) => ({ valor, total })).sort((a, b) => b.total - a.total);
     };
+    const countMateriales = (kind) => {
+      const map = new Map();
+      for (const f of filas) {
+        const localizada = f.translated_fields
+          && typeof f.translated_fields.material_tecnica === 'string'
+          ? f.translated_fields.material_tecnica : f.material_tecnica;
+        const canonico = normalizeMaterial(localizeMaterial(localizada, idioma), idioma);
+        for (const valor of canonico[kind]) map.set(valor, (map.get(valor) || 0) + 1);
+      }
+      return [...map.entries()].map(([valor, total]) => ({ valor, total }))
+        .sort((a, b) => b.total - a.total);
+    };
     const years = filas.map(f => deriveYear(f)).filter(y => y !== null);
     const sinFecha = filas.filter(f => deriveYear(f) === null).length;
     res.json({
       total: filas.length,
       culturas: countBy('estilo_cultura'),
-      materiales: countBy('material_tecnica'),
+      materiales: countMateriales('materiales'),
+      tecnicas: countMateriales('tecnicas'),
+      // Términos fuera del diccionario: pasan tal cual, reportables para
+      // añadirlos al glosario (lib/materials.js).
+      materialesDesconocidos: unknownMaterialTerms(),
       regiones: countBy('lugar_origen'),
       tipos: countBy('tipo_objeto'),
       fechaMin: years.length ? Math.min(...years) : null,

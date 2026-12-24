@@ -85,3 +85,33 @@ viaja al MT, el costo por pieza nueva es solo su prosa.
 Con una pasada por colección y la idempotencia por `source_hash`, el
 costo recurrente es solo el de las piezas nuevas o modificadas, no el
 del catálogo completo.
+
+## Colecciones futuras: qué es automático y qué requiere pipeline
+
+La normalización vive en la **capa de lectura** (`lib/localize.js` +
+`lib/materials.js`), no en la ingesta: una colección nueva que entre por
+el archivo de sincronización queda correcta al servirse, sin re-sync ni
+migración, siempre que sus términos estén en el diccionario.
+
+**Automático por diccionario (sin pasada de pipeline):**
+
+- `material_tecnica`: se clasifica en `materiales[]` y `tecnicas[]`
+  canónicos ES/EN (arcilla + cocción = Cerámica; roca = Piedra;
+  AuCu = aleación de oro y cobre), frase de exhibición con separadores
+  consistentes y `materialOriginal` cuando cambia. Los filtros de
+  `/api/filters` y del front usan el vocabulario canónico.
+- `tipo_objeto`, cultura, lugar, fecha, créditos y dimensiones:
+  vocabulario controlado localizado al leer.
+
+**Requiere pasada del pipeline de prosa por colección**
+(`scripts/translate-prose.js --coleccion SLUG`, ver arriba):
+
+- `titulo`, `descripcion` y `otras_denominaciones`: es prosa, va a MT
+  con glosario y QA. Sin la pasada, se sirven en el idioma de origen
+  salvo vocabulario genérico de título que cubre el diccionario.
+
+**Términos desconocidos:** un material fuera del diccionario pasa tal
+cual (no se inventa equivalencia), se registra en log una vez por
+término y aparece en `materialesDesconocidos` de `/api/filters`.
+Al añadirlo a `lib/materials.js` y `lib/glosario-museo.tsv`, todas las
+piezas con ese término quedan normalizadas en la siguiente lectura.
