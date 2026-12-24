@@ -53,7 +53,7 @@ node scripts/translate-prose.js --target es --coleccion cleveland-museum-of-art 
 - Lo aprobado a mano se marca `estado='revisada'` en
   `objeto_traducciones` y el pipeline nunca lo pisa.
 
-El script anterior de Isaac, `scripts/translate-objects.js`, queda como
+El script anterior de traducciones, `scripts/translate-objects.js`, queda como
 legado; el flujo nuevo es `scripts/translate-prose.js`.
 
 ### Prosa de museo de los overlays (descripcion_museo)
@@ -129,16 +129,16 @@ término y aparece en `materialesDesconocidos` de `/api/filters`.
 Al añadirlo a `lib/materials.js` y `lib/glosario-museo.tsv`, todas las
 piezas con ese término quedan normalizadas en la siguiente lectura.
 
-## Pendiente: prosa en inglés, a cargo de Isaac (2026-12-24)
+## Pendiente: prosa en inglés (2026-12-24)
 
-Brando no tiene LibreTranslate en su PC y decidió dejar esta pasada a
-Isaac, que hizo las traducciones la primera vez. Estado medido con
+Esta pasada queda a cargo de la persona responsable de traducciones,
+con LibreTranslate local. Estado medido con
 dry-run el 2026-12-24: **72 piezas, 69 textos únicos, 32,835 caracteres**
 de prosa de museo (overlay `descripcion_museo`, sobre todo Cleveland)
 servida en inglés en modo ES. El pipeline ya la recoge: antes solo veía
 filas de BD y reportaba 0 por traducir.
 
-Pasos para Isaac, con LibreTranslate local encendido:
+Pasos, con LibreTranslate local encendido:
 
 ```powershell
 git pull

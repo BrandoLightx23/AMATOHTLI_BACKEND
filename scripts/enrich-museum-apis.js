@@ -23,7 +23,7 @@ const DATA = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'lib', 'museum-enrichment-data.json'), 'utf8')
 );
 const REFRESH = process.argv.includes('--refresh');
-const UA = 'AMATOHTLI museum metadata enrichment (contact: github.com/BrandoLightx23/AMATOHTLI_BACKEND)';
+const UA = 'AMATOHTLI museum metadata enrichment (contact: repositorio del proyecto)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function fetchJson(url, cacheFile, delayMs) {

@@ -10,14 +10,14 @@
 // como diccionario dinámico (Azure) o glosario (DeepL).
 //
 // Proveedores: --provider libretranslate|azure|deepl (def. libretranslate).
-// Decisión de Brando (2026-12-24): sin Azure por ahora; la ruta principal es
+// Decisión vigente (2026-12-24): sin Azure por ahora; la ruta principal es
 // LibreTranslate local con glosario aplicado. Azure/DeepL quedan como
 // proveedores opcionales documentados, sin registro como requisito.
 // Claves SOLO por entorno, nunca en el repo ni en logs:
 //   AZURE_TRANSLATOR_KEY, AZURE_TRANSLATOR_REGION
 //   DEEPL_API_KEY, DEEPL_GLOSSARY_ID (opcional)
 //   LIBRETRANSLATE_URL, LIBRETRANSLATE_API_KEY (opcional)
-// Uso en la PC de Brando, por colección (LibreTranslate local en :5000):
+// Uso en un equipo local, por colección (LibreTranslate local en :5000):
 //   node scripts/translate-prose.js --target es \
 //     --coleccion cleveland-museum-of-art --dry-run
 //   node scripts/translate-prose.js --target es \

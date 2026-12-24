@@ -27,7 +27,7 @@ test('glosario carga y parsea TSV con comentarios y encabezado', () => {
   assert.deepEqual(parsed, [{ en: 'slip', es: 'engobe', categoria: 'ceramica', tipo: 'termino' }]);
 });
 
-test('términos del caso Beat y artefactos conocidos', () => {
+test('términos de revisión editorial y artefactos conocidos', () => {
   assert.equal(applyGlossary('fired clay and slip', entries), 'arcilla cocida and engobe');
   assert.equal(applyGlossary('hammered gold pendant', entries), 'martillado oro colgante');
   assert.equal(applyGlossary('seated figure', entries), 'figura sentada');

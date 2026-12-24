@@ -1,7 +1,7 @@
 # Sincronización de nuevas colecciones (Birmingham + Cleveland)
 
 Rama: `feat/commons-sync-collections`
-Autor del cambio: Brando (preparado con asistencia de Rumi, revisado por Brando).
+Cambio preparado y revisado por el equipo de desarrollo.
 
 ## Colecciones revisadas en Commons (2026-11-27)
 

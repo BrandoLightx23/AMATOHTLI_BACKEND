@@ -127,7 +127,7 @@ npm run audit-cultures -- --culture Calima
 
 ## 10. Mejora de datos y búsqueda (2026-12-14)
 
-> Nota para el equipo (Isaac): esta sección documenta en detalle todo lo que
+> Nota para el equipo: esta sección documenta en detalle todo lo que
 > cambió en el backend el 2026-12-14, por qué se hizo como capas de lectura
 > (overlays) en vez de `UPDATE`s directos, y cómo trabajar con esas capas sin
 > romperlas. Si solo necesitas el resumen: el catálogo pasó de 1,064 piezas /
@@ -265,7 +265,7 @@ Existen scripts idempotentes con respaldo para bajar las capas a la BD, pero
   `MANUAL_IMPORTS_IN_DB=1` para las importadas manuales si algún día se
   materializan.
 
-Si corres alguno, coordínalo con Brando y actualiza esta sección.
+Si corres alguno, coordínalo con el equipo y actualiza esta sección.
 
 ### 10.3 Correcciones verificadas — `lib/corrections.js` (`b1e5d3f`)
 
@@ -366,7 +366,7 @@ descripción ni procedencia; no se inventaron.
 
 ### 10.5 Descripciones — `lib/descriptions.js` (`fe92dac`)
 
-Problema (captura de Brando, Rietberg 2025.1172): la ficha mostraba un párrafo
+Problema (captura de revisión, Rietberg 2025.1172): la ficha mostraba un párrafo
 «Cultura: … Material: … Dimensiones: … Inventario: …» y debajo la tabla de
 metadatos repetía lo mismo. Causa raíz: la API **generaba** `descripcion`
 concatenando campos en `views/api-view.js`, para las 1,097 piezas de entonces;
@@ -523,7 +523,7 @@ código + foto, sin inventar: lo no confirmado quedó tal cual y listado.
   tolteca 0663 (900–1200) y espejo de antracita chavín 0563 (900–200 a. C.).
   Ubicación honesta: centroide de región donde la ficha da área, sin
   coordenadas donde no hay origen oficial. Ninguna procedencia arqueológica
-  asumida (criterio de Beat).
+  asumida (criterio de revisión editorial).
 - **Cotejo visual** de las 3 en espera, foto Commons contra imagen oficial:
   quipu **MCHAP 0780** confirmado (mismo óvalo de cordón, abanicos radiales y
   manojo blanco central; Horizonte Inka, 1470–1532 según ficha Colección; la
@@ -558,7 +558,7 @@ Verificado contra el catálogo vivo de 1,080: `chancay` 39, `fibra natural` 72,
 `2025.1172` 1, `cosijo` 1 (antes 0), `MCHAP 1640` 1, `teotihuacan` /
 `Teotihuacán` 43/43, `Peru` / `Perú` 260/260.
 
-### 10.10 Cómo trabajar con esto (guía para Isaac)
+### 10.10 Cómo trabajar con esto (guía para el equipo)
 
 **Añadir una corrección nueva.** Edita `lib/corrections.js`: entrada en
 `CORRECTIONS` con clave `numero_inventario`, campos a pisar (`fecha`,
@@ -653,9 +653,9 @@ de seguridad; requiere `npm ci` previo.
   limpieza solo de campos gestionados por Wikidata) y `descripcion` solo
   se rellena si está vacía.
 
-### 11.1 Rama de Isaac, ajustes y fusión
+### 11.1 Rama de seguridad, ajustes y fusión
 
-- Rama `chore/eliminar-rutas-residuales` (Isaac): puntos **3.1–3.7** del
+- Rama `chore/eliminar-rutas-residuales` puntos **3.1–3.7** del
   plan de seguridad en código + dockerización, evaluada antes de fusionar.
   3.1–3.5 completos (rutas residuales `/api/proxy`, `/api/check-urls` y
   `/api/wiki` eliminadas con pruebas 404; estático y scripts locales fuera;
@@ -677,15 +677,15 @@ de seguridad; requiere `npm ci` previo.
 - Docker: multi-stage `node:24-alpine`, usuario no root, `.env` fuera de
   la imagen (`.dockerignore`), healthcheck a `/api`, compose con Postgres
   local opcional sin puerto expuesto y contraseña obligatoria por entorno.
-  **Build no probado**: no hay Docker instalado en la PC de Brando ni
+  **Build no probado**: no hay Docker instalado en el equipo local ni
   daemon en el entorno de trabajo; verificación estática solamente.
-- Verificación local en la PC de Brando (2026-12-24): `npm ci` limpio,
+- Verificación en equipo local (2026-12-24): `npm ci` limpio,
   **`npm audit`: 0 vulnerabilidades**, suite en verde (158/158 en ese
   momento; 161/161 tras el arreglo del pipeline de prosa).
-- Pendiente del propietario, fuera de código: **rotación/revocación de la
-  credencial de Cloudinary** en su cuenta (las variables ya salieron de
-  Render el 2026-12-16). Correo a la curaduría de Berna **descartado**
-  por Brando el 2026-12-24; las 9 piezas de Berna quedan como están.
+- Credencial antigua de Cloudinary **desactivada** el 2026-12-24 por la
+  persona propietaria de la cuenta (las variables ya habían salido de
+  Render el 2026-12-16; el servicio ya no se usa). Correo a la curaduría de Berna **descartado**
+  por decisión del equipo el 2026-12-24; las 9 piezas de Berna quedan como están.
 
 ### 11.2 Años negativos y fechas en un solo formato
 
@@ -703,7 +703,7 @@ de seguridad; requiere `npm ci` previo.
 
 ### 11.3 Traducciones: auditoría, capa de localización y glosario
 
-- Mecanismo de Isaac localizado: el JSON es `objeto_traducciones.campos`
+- Mecanismo de traducciones localizado: el JSON es `objeto_traducciones.campos`
   (JSONB); su script con LibreTranslate cubría título, descripción, tipo,
   material y denominaciones. Cultura, lugar, fecha, créditos, dimensiones
   y campos de museo de los overlays quedaban fuera: de ahí el inglés en
@@ -722,8 +722,8 @@ de seguridad; requiere `npm ci` previo.
   `scripts/translate-prose.js`. Decisión vigente: **sin Azure por ahora**,
   LibreTranslate local en PC, manual por colección; detalle completo en
   `docs/TRADUCCIONES.md`.
-- **Prosa pendiente, a cargo de Isaac** (hizo las traducciones la primera
-  vez; Brando no tiene LibreTranslate en su PC): 72 piezas, 69 textos
+- **Prosa pendiente, a cargo de la persona responsable de traducciones**
+  (con LibreTranslate local): 72 piezas, 69 textos
   únicos, 32,835 caracteres de prosa de museo en inglés servida en ES.
   Comandos exactos y paso de commit en `docs/TRADUCCIONES.md`.
 
@@ -751,7 +751,7 @@ de seguridad; requiere `npm ci` previo.
   fecha 1185–1275 d. C., material, dimensiones y créditos. Sin imagen: 0.
 - Huecos honestos restantes: descripción vacía 989 (Rietberg no la
   publica), créditos faltantes 718, cultura desconocida 124, sin fecha
-  54, prosa en inglés 72 piezas (pendiente Isaac, ver 11.3).
+  54, prosa en inglés 72 piezas (pendiente de traducción, ver 11.3).
 
 ### 11.5 Materiales canónicos
 

@@ -98,7 +98,7 @@ function mapRowToObject(f, idioma = 'es') {
   const translatedFields = ['en', 'es'].includes(idioma) ? f.translated_fields || {} : {};
   const localized = (field, source) =>
     typeof translatedFields[field] === 'string' ? translatedFields[field] : source;
-  // objeto_traducciones (pipeline de Isaac) solo cubre titulo/descripcion/
+  // objeto_traducciones (pipeline de traducciones) solo cubre titulo/descripcion/
   // tipo/material/otras_denominaciones y solo filas de BD; los overlays de
   // museo pisan material/tipo/lugar/fecha/creditos con texto del museo.
   // lib/localize.js traduce el vocabulario controlado restante al leer.

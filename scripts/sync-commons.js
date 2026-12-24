@@ -50,7 +50,7 @@ const { isManualImportedAccession, isManualImportedCommonsTitle } = require('../
 // ── Config ──────────────────────────────────────────────────────────────────
 const API_URL = 'https://commons.wikimedia.org/w/api.php';
 const WIKIDATA_API_URL = 'https://www.wikidata.org/w/api.php';
-const USER_AGENT = 'AMATOHTLI-sync/1.0 (hackathon; contacto: BrandoLightx23)';
+const USER_AGENT = 'AMATOHTLI-sync/1.0 (hackathon; contacto: equipo del proyecto)';
 const BATCH_SIZE = 50;          // imageinfo acepta hasta 50 títulos por llamada
 const THUMB_WIDTH = 800;        // thumburl para galería
 const MAX_RETRIES = 4;          // reintentos ante 429 / errores de red
