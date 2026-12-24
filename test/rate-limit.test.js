@@ -53,7 +53,7 @@ test('el rate limiting global devuelve 429 JSON al exceder el límite', async ()
     assert.equal(limited.headers.get('ratelimit-limit'), '2');
     assert.equal(limited.headers.get('ratelimit-remaining'), '0');
     assert.ok(Number(limited.headers.get('retry-after')) >= 1);
-    assert.deepEqual(await limited.json(), { error: 'Too Many Requests' });
+    assert.deepEqual(await limited.json(), { error: 'Too Many Requests', message: 'Too Many Requests' });
   } finally {
     await stopApp(server);
   }

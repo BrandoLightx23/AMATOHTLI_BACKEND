@@ -17,6 +17,8 @@ const {
   readPathInt,
 } = require('../lib/params');
 const apiRouter = require('../routes/api');
+const { catalogService } = require('../lib/catalog-service');
+const { _coleccionesCache } = require('../views/api-view');
 
 let server;
 let baseUrl;
@@ -212,6 +214,8 @@ test('las consultas válidas equivalentes al frontend siguen respondiendo 200', 
 });
 
 test('los parámetros válidos llegan intactos a los handlers', async () => {
+  catalogService.cache.clear();
+  _coleccionesCache.clear();
   const calls = [];
   pool.query = async (...args) => {
     calls.push(args);
@@ -228,10 +232,11 @@ test('los parámetros válidos llegan intactos a los handlers', async () => {
   res = await fetch(baseUrl + '/api/filters?coleccion_id=7');
   assert.equal(res.status, 200);
   await res.json();
-  assert.match(calls[0][0], /WHERE coleccion_id = \$1/);
-  assert.deepEqual(calls[0][1], [7]);
+  assert.match(calls[0][0], /WHERE o\.coleccion_id = \$1/);
+  assert.deepEqual(calls[0][1], [7, 'es']);
 
   calls.length = 0;
+  catalogService.cache.clear();
   res = await fetch(baseUrl + '/api/objects/anio/1500?idioma=en');
   assert.equal(res.status, 200);
   const body = await res.json();

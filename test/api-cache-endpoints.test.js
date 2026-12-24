@@ -86,6 +86,7 @@ test('filtros, año y regiones reutilizan la caché del catálogo sin consultas 
 
 test('colecciones se cachea por idioma dentro del TTL', async () => {
   _coleccionesCache.clear();
+  catalogService.cache.clear();
   let queries = 0;
   pool.query = async () => {
     queries += 1;
@@ -100,11 +101,12 @@ test('colecciones se cachea por idioma dentro del TTL', async () => {
     const second = response();
     await obtenerColecciones({ query: {} }, second);
     assert.deepEqual(second.body, first.body);
-    assert.equal(queries, 1);
+    // Primera carga: metadatos + catálogo; segunda: caché, sin consultas.
+    assert.equal(queries, 2);
 
     const english = response();
     await obtenerColecciones({ query: { idioma: 'en' } }, english);
-    assert.equal(queries, 2);
+    assert.equal(queries, 4);
   } finally {
     pool.query = originalQuery;
     _coleccionesCache.clear();

@@ -225,7 +225,9 @@ test('saveObject inserts a new item', async () => {
   const insert = pool.calls.find(call => call.sql.startsWith('INSERT INTO objetos'));
   assert.ok(insert);
   assert.match(insert.sql, /estilo_cultura_source, lugar_origen_source/);
-  assert.match(insert.sql, /'wikidata', 'wikidata'\)$/);
+  // Sin valores de cultura/lugar no se etiqueta procedencia wikidata.
+  assert.equal(insert.values[19], 'legacy');
+  assert.equal(insert.values[20], 'legacy');
 });
 
 test('saveObject only replaces and clears culture fields managed by Wikidata', async () => {
@@ -239,8 +241,29 @@ test('saveObject only replaces and clears culture fields managed by Wikidata', a
 
   assert.equal(await saveObject(pool, 3, { ...syncItem, estilo_cultura: null, lugar_origen: null }), 'updated');
   const update = pool.calls.find(call => call.sql.startsWith('UPDATE objetos SET'));
-  assert.match(update.sql, /CASE WHEN lugar_origen_source = 'wikidata' THEN \$13::varchar ELSE lugar_origen END/);
-  assert.match(update.sql, /CASE WHEN estilo_cultura_source = 'wikidata' THEN \$14::varchar ELSE estilo_cultura END/);
-  assert.match(update.sql, /lugar_origen_source = 'wikidata' AND lugar_origen IS DISTINCT FROM \$13::varchar/);
-  assert.match(update.sql, /estilo_cultura_source = 'wikidata' AND estilo_cultura IS DISTINCT FROM \$14::varchar/);
+  assert.match(update.sql, /CASE WHEN lugar_origen_source = 'wikidata' AND \$22::text = 'wikidata' THEN \$13::varchar/);
+  assert.match(update.sql, /CASE WHEN estilo_cultura_source = 'wikidata' AND \$23::text = 'wikidata' THEN \$14::varchar/);
+  assert.match(update.sql, /lugar_origen_source = 'wikidata' AND \$22::text = 'wikidata' AND lugar_origen IS DISTINCT FROM \$13::varchar/);
+  assert.match(update.sql, /estilo_cultura_source = 'wikidata' AND \$23::text = 'wikidata' AND estilo_cultura IS DISTINCT FROM \$14::varchar/);
+  // descripcion solo se rellena si está vacía (sin update perpetuo).
+  assert.match(update.sql, /\(descripcion IS NULL OR descripcion = ''\) AND \$21::text IS NOT NULL/);
+});
+
+test('saveObject permite segunda foto del mismo museo sin rellenar inventario', async () => {
+  const pool = fakePool([
+    { id: 8, coleccion_id: 13, commons_title: syncItem.title, numero_inventario: null },
+    { id: 9, coleccion_id: 13, commons_title: 'File:Otra.jpg', numero_inventario: '2025.352.2' },
+  ]);
+  assert.equal(await saveObject(pool, 13, syncItem), 'updated');
+  const update = pool.calls.find(call => call.sql.startsWith('UPDATE objetos SET'));
+  assert.equal(update.values[0], 8);
+  assert.equal(update.values[6], null);
+});
+
+test('saveObject rechaza conflicto con otro inventario en la fila del título', async () => {
+  const pool = fakePool([
+    { id: 8, coleccion_id: 13, commons_title: syncItem.title, numero_inventario: '9999.1' },
+    { id: 9, coleccion_id: 13, commons_title: null, numero_inventario: '2025.352.2' },
+  ]);
+  await assert.rejects(saveObject(pool, 13, syncItem), /apuntan a objetos distintos/);
 });

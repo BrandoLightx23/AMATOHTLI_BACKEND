@@ -10,9 +10,9 @@ const { createRateLimiter } = require('./lib/rate-limit');
 const DEFAULT_PORT = 3000;
 
 function resolvePort(env = process.env) {
-  const raw = env.PORT;
+  const raw = typeof env.PORT === 'string' ? env.PORT.trim() : env.PORT;
   if (raw === undefined || raw === '') return DEFAULT_PORT;
-  const port = Number(raw);
+  const port = /^\d+$/.test(String(raw)) ? Number(raw) : NaN;
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new RangeError('PORT debe ser un entero entre 1 y 65535');
   }
@@ -58,7 +58,7 @@ function accessLogFormat(tokens, req, res) {
 }
 
 function notFoundHandler(req, res) {
-  res.status(404).json({ error: 'Not Found' });
+  res.status(404).json({ error: 'Not Found', message: 'Not Found' });
 }
 
 function getErrorStatus(error) {
@@ -73,7 +73,7 @@ function errorHandler(error, req, res, next) {
   }
   const status = getErrorStatus(error);
   const message = STATUS_CODES[status] || (status >= 500 ? 'Internal Server Error' : 'Bad Request');
-  res.status(status).json({ error: message });
+  res.status(status).json({ error: message, message });
 }
 
 function resolveTrustProxy(env = process.env) {

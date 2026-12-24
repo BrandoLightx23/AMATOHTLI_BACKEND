@@ -44,7 +44,7 @@ const db = require('../config/db');
 const { normalizeCulture } = require('../lib/cultures');
 const { correctionFor } = require('../lib/corrections');
 const { isImportedAccession } = require('../lib/museum-enrichment');
-const { isExcludedCommonsTitle, isSplitAccession } = require('../lib/duplicates');
+const { isExcludedCommonsTitle, isSplitAccession, MUSEUM_BY_COLLECTION } = require('../lib/duplicates');
 const { isManualImportedAccession, isManualImportedCommonsTitle } = require('../lib/manual-museums');
 
 // ── Config ──────────────────────────────────────────────────────────────────
@@ -1067,15 +1067,32 @@ async function saveObject(pool, coleccionId, item) {
       ? rows.find(row => row.numero_inventario === inventario && row.coleccion_id === coleccionId)
       : null;
 
-    // Segunda foto conocida del mismo objeto (lib/duplicates.js): el
-    // título Commons manda y actualiza su propia fila; la fusión al leer
-    // la absorbe en la principal. Sin byTitle, un inventario ya asociado
-    // a otro commons_title sigue siendo error (abajo).
+    // Excepción acotada de segunda foto (QA-03): título e inventario solo
+    // pueden señalar filas distintas si ambas son del mismo museo
+    // (MUSEUM_BY_COLLECTION) y la fila del título no trae otro inventario.
+    // Cualquier otro conflicto se rechaza con reversión, sin actualizar
+    // una fila ajena en silencio.
+    const sameMuseum = byTitle && byInventory
+      && MUSEUM_BY_COLLECTION[byTitle.coleccion_id]
+      && MUSEUM_BY_COLLECTION[byTitle.coleccion_id] === MUSEUM_BY_COLLECTION[byInventory.coleccion_id];
+    const knownSecondPhoto = Boolean(sameMuseum
+      && (!byTitle.numero_inventario || byTitle.numero_inventario === inventario));
+    if (byTitle && byInventory && byTitle.id !== byInventory.id && !knownSecondPhoto) {
+      throw new Error(
+        `El título Commons y el inventario ${inventario} apuntan a objetos distintos `
+        + `(título en fila ${byTitle.id}/colección ${byTitle.coleccion_id}, `
+        + `inventario en fila ${byInventory.id}/colección ${byInventory.coleccion_id})`);
+    }
 
     const existing = byTitle || byInventory;
     if (existing?.commons_title && existing.commons_title !== item.title) {
       throw new Error(`El inventario ${inventario} ya está asociado a ${existing.commons_title}`);
     }
+    // En una segunda foto conocida con inventario nulo en la misma
+    // colección que la principal, no rellenar el inventario: chocaría
+    // con el índice único (coleccion_id, numero_inventario).
+    const inventoryToWrite = knownSecondPhoto && !byTitle.numero_inventario
+      && byTitle.coleccion_id === byInventory.coleccion_id ? null : inventario;
 
     const title = cleanTitle(item.title);
     const repairLegacyTitle = isLegacyGeneratedTitle(existing?.titulo, item.title);
@@ -1109,8 +1126,8 @@ async function saveObject(pool, coleccionId, item) {
           item.url_objeto ?? null,
           item.lat ?? null,
           item.lon ?? null,
-          item.estilo_cultura_source || 'wikidata',
-          item.lugar_origen_source || 'wikidata',
+          item.estilo_cultura ? (item.estilo_cultura_source || 'wikidata') : 'legacy',
+          item.lugar_origen ? (item.lugar_origen_source || 'wikidata') : 'legacy',
           item.descripcion ?? null,
         ]
       );
@@ -1131,15 +1148,25 @@ async function saveObject(pool, coleccionId, item) {
          image_height = COALESCE($10::integer, image_height),
          mime = COALESCE($11::text, mime),
          dimensiones = COALESCE($12::varchar, dimensiones),
-         lugar_origen = COALESCE(NULLIF(lugar_origen, ''), $13::varchar),
-         estilo_cultura = COALESCE(NULLIF(estilo_cultura, ''), $14::varchar),
+         lugar_origen = CASE WHEN lugar_origen_source = 'wikidata' AND $22::text = 'wikidata' THEN $13::varchar
+                             WHEN lugar_origen IS NULL OR lugar_origen = '' THEN $13::varchar
+                             ELSE lugar_origen END,
+         lugar_origen_source = CASE WHEN lugar_origen_source = 'wikidata' AND $22::text = 'wikidata' THEN 'wikidata'
+                                    WHEN lugar_origen IS NULL OR lugar_origen = '' THEN $22::text
+                                    ELSE lugar_origen_source END,
+         estilo_cultura = CASE WHEN estilo_cultura_source = 'wikidata' AND $23::text = 'wikidata' THEN $14::varchar
+                               WHEN estilo_cultura IS NULL OR estilo_cultura = '' THEN $14::varchar
+                               ELSE estilo_cultura END,
+         estilo_cultura_source = CASE WHEN estilo_cultura_source = 'wikidata' AND $23::text = 'wikidata' THEN 'wikidata'
+                                      WHEN estilo_cultura IS NULL OR estilo_cultura = '' THEN $23::text
+                                      ELSE estilo_cultura_source END,
          fecha = COALESCE($15::varchar, fecha),
          tipo_objeto = COALESCE($16::varchar, tipo_objeto),
          material_tecnica = COALESCE($17::text, material_tecnica),
          url_objeto = COALESCE($18::text, url_objeto),
          lat = COALESCE($19::double precision, lat),
          lon = COALESCE($20::double precision, lon),
-         descripcion = COALESCE(descripcion, $21::text)
+         descripcion = COALESCE(NULLIF(descripcion, ''), $21::text)
        WHERE id = $1 AND (
          commons_title IS DISTINCT FROM $2::text
          OR ($3::boolean AND titulo IS DISTINCT FROM $8::varchar)
@@ -1151,7 +1178,9 @@ async function saveObject(pool, coleccionId, item) {
          OR ($10::integer IS NOT NULL AND image_height IS DISTINCT FROM $10::integer)
          OR ($11::text IS NOT NULL AND mime IS DISTINCT FROM $11::text)
          OR ($12::varchar IS NOT NULL AND dimensiones IS DISTINCT FROM $12::varchar)
+         OR (lugar_origen_source = 'wikidata' AND $22::text = 'wikidata' AND lugar_origen IS DISTINCT FROM $13::varchar)
          OR ((lugar_origen IS NULL OR lugar_origen = '') AND $13::varchar IS NOT NULL)
+         OR (estilo_cultura_source = 'wikidata' AND $23::text = 'wikidata' AND estilo_cultura IS DISTINCT FROM $14::varchar)
          OR ((estilo_cultura IS NULL OR estilo_cultura = '') AND $14::varchar IS NOT NULL)
          OR ($15::varchar IS NOT NULL AND fecha IS DISTINCT FROM $15::varchar)
          OR ($16::varchar IS NOT NULL AND tipo_objeto IS DISTINCT FROM $16::varchar)
@@ -1159,7 +1188,7 @@ async function saveObject(pool, coleccionId, item) {
          OR ($18::text IS NOT NULL AND url_objeto IS DISTINCT FROM $18::text)
          OR ($19::double precision IS NOT NULL AND lat IS DISTINCT FROM $19::double precision)
          OR ($20::double precision IS NOT NULL AND lon IS DISTINCT FROM $20::double precision)
-         OR ($21::text IS NOT NULL AND descripcion IS DISTINCT FROM $21::text)
+         OR ((descripcion IS NULL OR descripcion = '') AND $21::text IS NOT NULL)
        )
        RETURNING id`,
       [
@@ -1169,7 +1198,7 @@ async function saveObject(pool, coleccionId, item) {
         item.pageid ?? null,
         item.thumburl ?? null,
         item.url ?? null,
-        inventario,
+        inventoryToWrite,
         title,
         item.width ?? null,
         item.height ?? null,
@@ -1184,6 +1213,8 @@ async function saveObject(pool, coleccionId, item) {
         item.lat ?? null,
         item.lon ?? null,
         item.descripcion ?? null,
+        item.lugar_origen ? (item.lugar_origen_source || 'wikidata') : 'wikidata',
+        item.estilo_cultura ? (item.estilo_cultura_source || 'wikidata') : 'wikidata',
       ]
     );
 

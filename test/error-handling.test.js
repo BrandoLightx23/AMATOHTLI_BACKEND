@@ -75,7 +75,7 @@ test('las rutas inexistentes responden 404 en JSON', async () => {
       const res = await fetch(baseUrl + path);
       assert.equal(res.status, 404, path);
       assert.match(res.headers.get('content-type') || '', /application\/json/, path);
-      assert.deepEqual(await res.json(), { error: 'Not Found' }, path);
+      assert.deepEqual(await res.json(), { error: 'Not Found', message: 'Not Found' }, path);
     }
   } finally {
     await stopApp(server);
@@ -125,14 +125,14 @@ test('los errores no controlados responden JSON genérico en default y productio
         assert.match(res.headers.get('content-type') || '', /application\/json/);
         let raw = await res.text();
         assert.doesNotMatch(raw, /detalle-sensible-stack|detalle-sensible-400|stack/i);
-        assert.deepEqual(JSON.parse(raw), { error: 'Internal Server Error' });
+        assert.deepEqual(JSON.parse(raw), { error: 'Internal Server Error', message: 'Internal Server Error' });
 
         res = await fetch(`${baseUrl}/__error400?token=secreto`);
         assert.equal(res.status, 400);
         assert.match(res.headers.get('content-type') || '', /application\/json/);
         raw = await res.text();
         assert.doesNotMatch(raw, /detalle-sensible/);
-        assert.deepEqual(JSON.parse(raw), { error: 'Bad Request' });
+        assert.deepEqual(JSON.parse(raw), { error: 'Bad Request', message: 'Bad Request' });
 
         res = await fetch(`${baseUrl}/api/objects?token=secreto`, {
           method: 'POST',
@@ -143,7 +143,7 @@ test('los errores no controlados responden JSON genérico en default y productio
         assert.match(res.headers.get('content-type') || '', /application\/json/);
         raw = await res.text();
         assert.doesNotMatch(raw, /SyntaxError|JSON|roto|stack/i);
-        assert.deepEqual(JSON.parse(raw), { error: 'Bad Request' });
+        assert.deepEqual(JSON.parse(raw), { error: 'Bad Request', message: 'Bad Request' });
 
         const logs = await waitForLog(log, /GET \/__error 500/);
         assert.match(logs, /GET \/__error 500/);
