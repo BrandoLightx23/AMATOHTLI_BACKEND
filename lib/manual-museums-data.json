@@ -163,7 +163,7 @@
    "fecha": "200 a. C.–500 d. C.",
    "fecha_museo": "200 BCE–500 CE",
    "fecha_inicio": -200,
-   "fecha_fin": -500,
+   "fecha_fin": 500,
    "cultura_museo": "Colima",
    "lugar_origen": "Mexico, Colima",
    "tipo_objeto": "Ceramics",

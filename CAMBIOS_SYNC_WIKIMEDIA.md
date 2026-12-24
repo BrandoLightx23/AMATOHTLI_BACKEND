@@ -581,17 +581,18 @@ consulta las capas antes de insertar/actualizar: salta inventarios excluidos
 en `corrections.js`, accesos importados de Cleveland/Chileno
 (`isImportedAccession`, `isManualImportedAccession`), títulos Commons
 excluidos/divididos (`isExcludedCommonsTitle`) e inventarios de la división
-(`isSplitAccession`); una segunda foto conocida actualiza su fila sin chocar
-con la principal fusionada. Si añades una exclusión/importación nueva a una
+(`isSplitAccession`); una segunda foto del mismo museo (título e inventario en filas distintas
+solo si ambas colecciones son del mismo museo y la fila del título no trae
+otro inventario) actualiza su fila sin chocar con la principal fusionada;
+cualquier otro conflicto título/inventario se rechaza con reversión. Si añades una exclusión/importación nueva a una
 capa, verifica que el sync la respete (y añade el chequeo si es un mecanismo
 nuevo). Prueba primero con `--dry-run --limit N`.
 
 **Tests.** `npm test` (`node --test`). Cada capa tiene su archivo:
 `test/corrections.test.js`, `museum-enrichment`, `descriptions`, `cultures`,
 `locations`, `duplicates`, `manual-museums`, `search`. Al tocar una capa,
-corre su test y añade caso para el comportamiento nuevo. Nota: hay fallos
-preexistentes por entorno local sin `node_modules` (`dotenv` ausente en
-`api-colecciones`, `culture-audit`, `sync-commons`); no son de estas capas.
+corre su test y añade caso para el comportamiento nuevo. Suite en verde al 2026-12-24 (120/120) tras cerrar 3.8 y 4.1–4.4 del plan
+de seguridad; requiere `npm ci` previo.
 
 **Qué no tocar sin discutirlo:**
 
@@ -634,3 +635,20 @@ preexistentes por entorno local sin `node_modules` (`dotenv` ausente en
 | `8c24e45` | Quipu y coatí MCHAP tras cotejo visual |
 | `617ac2c` | Búsqueda por metadatos sin acentos, tokens AND |
 | `982f893` | Registro breve de este día (expandido en esta sección) |
+
+
+## 11. Cierre del plan de seguridad en código (2026-12-24)
+
+- **Años con signo (QA-01):** `lib/years.js` deriva `year` como entero
+  firmado (negativo a. C., punto medio del intervalo) desde el texto
+  `fecha` corregido, con `fechaInicio/fechaFin` de museo como respaldo y
+  mando en dataciones abiertas/cualificadas. `/desconocidos` queda solo
+  con piezas sin fecha interpretable; `/anio/:year` acepta negativos.
+- **Consistencia (3.8/4.3):** `coleccion_nombre` localizado en todos los
+  endpoints, `idioma` respetado en `/filters` y `/regions`, totales de
+  `/colecciones` derivados del catálogo fusionado (sin deltas fijos),
+  errores con claves `error` y `message` en transición, puerto estricto.
+- **Sync acotado (QA-03):** ver regla de segunda foto arriba; procedencia
+  `wikidata`/`commons`/`legacy` coherente en cultura/lugar (refresco y
+  limpieza solo de campos gestionados por Wikidata) y `descripcion` solo
+  se rellena si está vacía.

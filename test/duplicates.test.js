@@ -3,7 +3,6 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const {
   applyDuplicates, isExcludedCommonsTitle, isSplitAccession,
-  COLLECTION_COUNT_DELTAS,
 } = require('../lib/duplicates');
 
 test('fusiona segunda foto del mismo museo+inventario como alterna', () => {
@@ -51,8 +50,4 @@ test('sync: títulos excluidos e inventarios de la división', () => {
   assert.equal(isExcludedCommonsTitle('File:Met, sala degli ori precolombiani.JPG'), true);
   assert.equal(isSplitAccession('1955.374'), true);
   assert.equal(isSplitAccession('1962.32'), false);
-});
-
-test('deltas de conteo auditados suman -24 (1,097 -> 1,073)', () => {
-  assert.equal(Object.values(COLLECTION_COUNT_DELTAS).reduce((a, b) => a + b, 0), -24);
 });
